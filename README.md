@@ -23,14 +23,14 @@ same section, and the slide after it shows our own recorded run of it.
 | 1 · From a model to an agent | The model on its own; one tool; the reply as a request; four tools; the loop as a flowchart and as code; the bug-fix run round by round; checking its work |
 | 2 · Inside one run | What the model reads each round; the instructions; notes that outlast a run |
 | 3 · The same agent, other jobs | Tidy a messy folder; check supplier invoices against orders; the same loop in real products; how much freedom each job should get |
-| 4 · How agents fail | Errors that add up; a file with hidden instructions; approvals, a safe list and a sandbox; a step limit; an eval on two model sizes |
+| 4 · How agents fail | Errors that add up; a file with hidden instructions; a person approves risky commands; an eval on two model sizes |
 | 5 · Agents in your organisation | Workflow or agent; should this task be an agent; raising autonomy in steps; cost; what changes for a team |
 
 ## The notebook
 
 `notebook/agents.ipynb` builds the agent from scratch in plain Python, with no framework, and runs every example in
 the talk. It uses Google's open model **Gemma 4** through [Ollama](https://ollama.com), so it needs no key and no
-account: in Colab, choose a T4 GPU and run the cells (the first one installs Ollama and downloads the model, about
+account: in Colab, choose a T4 GPU and run the cells (the first setup cell installs Ollama and downloads the model, about
 8 GB). On a laptop, install Ollama and run the same notebook. To use a hosted model instead, set
 `BACKEND = "gemini"` and supply a Gemini API key.
 

@@ -34,15 +34,7 @@ D['compound'] = {
     'task_checked': round(task(P, N, True), 4), 'n_long': N_LONG, 'task_long': round(task(P, N_LONG), 4),
     'slider': {'p_min': 0.80, 'p_max': 0.995, 'p_step': 0.005, 'n_min': 1, 'n_max': 50},
 }
-# The three-line printout of notebook 4.1 (notebook/agents.py): the whole task's chance for three step rates and four
-# task lengths. The notebook slide builds its code from these lists, and its notes quote the rows.
 SRC = (ROOT / 'notebook' / 'agents.py').read_text()
-loop = re.search(r'for p in \(([\d., ]+)\):\n\s+print\(.*for n in \(([\d, ]+)\)', SRC)
-assert loop, 'notebook 4.1 no longer prints the table of step rates and task lengths'
-TABLE_P, TABLE_N = [float(x) for x in loop.group(1).split(',')], [int(x) for x in loop.group(2).split(',')]
-D['compound']['table'] = {'p': TABLE_P, 'n': TABLE_N,
-                          'rows': [[round(task(p, n), 4) for n in TABLE_N] for p in TABLE_P]}
-assert P in TABLE_P and N in TABLE_N and N_LONG in TABLE_N
 assert round(task(P, N) * 100) == 36                     # the slide's answer to "95% a step, 20 steps"
 assert round(task(P, N, True) * 100) == 95               # checking brings it back to about 95%
 assert task(P, N_LONG) < 0.1
@@ -50,7 +42,7 @@ assert task(P, N_LONG) < 0.1
 # ---------------------------------------------------------------------------------------- the guard in our loop
 # The real needs_approval, run here on the commands the slides talk about. The slide shows a simplified version of it.
 m = re.search(r'^SAFE_COMMANDS = .*?^def ask_human', SRC, re.S | re.M)
-assert m, 'needs_approval is no longer where section 1.6 had it'
+assert m, 'needs_approval is no longer in the notebook, before ask_human'
 ns = {'json': json, 're': re}
 exec(m.group(0).rsplit('def ask_human', 1)[0], ns)
 safe, protected, needs_approval = ns['SAFE_COMMANDS'], ns['PROTECTED'], ns['needs_approval']

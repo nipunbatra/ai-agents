@@ -1,18 +1,17 @@
 // Part 4: how agents fail. We break the agent of Parts 1 to 3, and add what stops each failure. Small errors add up
-// (a question, then a live figure; notebook 4.1). A supplier's note with a paragraph written for the assistant makes
-// the agent print a secret (4.2, then ten runs in 4.3), why that works, and the lethal trifecta. Then the reveal: the
-// guard was in our loop all along (the map, then needs_approval), a risky command a person allows (4.4), and what a
-// safe list cannot do. A step limit (4.5), two real failures on the map, and an eval on two model sizes (4.6).
+// (one question). A supplier's note with a paragraph written for the assistant makes the agent print a secret
+// (notebook 4.1), and why that works. The same request with a person who says no, and the check that asked: it was in
+// our loop all along. A risky command a person allows (4.2). An eval on two model sizes (4.3, run after the talk).
 // Recorded runs: data/traces.json. Computed and published facts: data/p4.json (scripts/sci/p4.py).
 import {S_,cols,at,only,data,need,css,esc,word,Word,num,big,kY,kT,kR,kG,
  fig,label,line,arrow,path,dot,gat,gonly,panel,COL,MUTED,icon,iconHTML,chip,loopMap,
  widget,register,slider,nb,nbRun,partBreak,recap,chap,
  editor,term,tree,toolCall,toolBack,says,request,loopStrip,firstSentence} from '../kit.js';
 
-const T=need(await data('traces'),'injection','injection_trials','approval','steplimit','evals','model','date_text'),
- D=need(await data('p4'),'compound','guard','failures','attacks','trifecta');
-const INJ=T.injection,OPEN=INJ.open,GATED=INJ.gated,TR=T.injection_trials,AP=T.approval,LIM=T.steplimit,G=D.guard,F=D.failures;
-const CP=D.compound,SL=CP.slider,TB=need(CP,'table').table;
+const T=need(await data('traces'),'injection','approval','evals','model','date_text'),
+ D=need(await data('p4'),'compound','guard');
+const INJ=T.injection,OPEN=INJ.open,GATED=INJ.gated,AP=T.approval,G=D.guard;
+const CP=D.compound;
 const RUN=`${T.date_text} (${esc(T.model)})`;
 
 // ---------------------------------------------------------------------------------------- what the recorded runs say
@@ -96,19 +95,17 @@ const slot=html=>`<div class="state-slot">${html}</div>`;
 const onMap=(map,ic,col,what)=>`<div class="p4-map">${loopMap(map)}<p class="p4-what">${iconHTML(ic,col,30)}<span>${what}</span></p></div>`;
 
 partBreak(4,'How agents fail','Our agent fixed a test, tidied a folder and checked invoices. Now we break it, and add what stops each failure.',
- ['Small errors add up','A file with hidden instructions','A person approves, and a step limit','An eval on two models'],
+ ['Small errors add up','A file with hidden instructions','A person approves risky commands','An eval on two models'],
  {img:'part-risk.jpg',alt:'Illustration: a small helper at a desk with a torn task card, an envelope on a hook, and a person with a hand on a stop button',nb:nb('nb-4-1'),
   line:'Key question: what must be in place before an agent touches anything that matters?',
   ask:'Has software ever done something you did not mean it to? What stopped the damage?',
   expected:'Autocorrect, an email to the wrong list, a script that deleted files. Usually an undo, a backup, or a person who noticed in time.',
   transition:'Start with a little arithmetic.',source:'Illustration: generated (Gemini image model).'});
 
-// ---------------------------------------------------------------------------------------- 4.1 small errors add up
-chap('4.1','Small errors add up');
+// ---------------------------------------------------------------------------------------- small errors add up
+chap('Small errors add up','');
 const pc=v=>v<.005?'<1%':`${Math.round(v*100)}%`;
-const fpct=v=>`${+(v*100).toFixed(1)}%`;
 const fp=v=>String(+v.toFixed(3));
-const LONG=TB.rows[0][TB.n.indexOf(CP.n_long)];   // the best step rate in the notebook's printout, at the longest task
 
 S_('compound-q','risk',`How often is a ${word(CP.n)}-step task right?`,{builds:2,
  body:`<div class="p4-odds"><div class="p4-tile"><b>Each step is right</b><span class="n" style="color:#374151">${pc(CP.p)}</span><span class="f">of the time</span></div>
@@ -122,61 +119,11 @@ S_('compound-q','risk',`How often is a ${word(CP.n)}-step task right?`,{builds:2
   `For a one-step job, gladly. For a ${word(CP.n)}-step job, they finish cleanly about a third of the time.`],
  point:`Reliability multiplies across steps: right ${pc(CP.p)} of the time per step means a ${word(CP.n)}-step task is right ${pc(CP.task)} of the time.`,
  misconception:`That a model right ${pc(CP.p)} of the time gives tasks right ${pc(CP.p)} of the time. That holds only for one-step tasks. Real steps are not independent, so treat this as a simple model of a real trend.`,
- transition:'The same sum as a curve.',
+ transition:'Those were honest mistakes. Now someone tries to mislead the agent.',
  source:'Computed in scripts/sci/p4.py. The simple model: steps fail independently, and every step must be right.'});
 
-const CW=1152,CH=336,CX=330;
-/** The compounding figure: the whole task's chance on the left, the curve over the number of steps on the right. */
-function compoundSVG({p:q,n,check}){
- const ticksX=[SL.n_min,...Array.from({length:Math.floor(SL.n_max/10)},(_,i)=>(i+1)*10)];
- const {x,y,axes}=panel({ox:CX,W:CW-CX,H:CH,L:72,R:20,T:34,B:54,xMin:SL.n_min,xMax:SL.n_max,yMin:0,yMax:1,
-  ticksX,ticksY:[0,.25,.5,.75,1],fmtY:v=>`${Math.round(v*100)}%`,xLabel:'number of steps',yLabel:'whole task right',fs:19});
- let g='';
- for(const v of [.25,.5,.75,1])g+=line(x(SL.n_min),y(v),x(SL.n_max),y(v),{stroke:'#EEF0F2',w:1});
- g+=axes;
- g+=line(x(SL.n_min),y(q),x(SL.n_max),y(q),{stroke:check?'#C9CED4':MUTED,w:2,dash:'6 6'})+label(x(SL.n_max),y(q)-9,`${check?'one step, no check':'one step'}: ${fpct(q)}`,{size:18,anchor:'end',halo:true,fill:check?'#9CA3AF':MUTED});
- const ks=Array.from({length:SL.n_max-SL.n_min+1},(_,i)=>SL.n_min+i);
- const v=q**n,vc=(1-(1-q)**2)**n;
- g+=line(x(n),y(0),x(n),y(Math.max(q,check?vc:0)),{stroke:'#9CA3AF',w:1.5,dash:'4 4'});
- g+=path(ks.map(k=>[x(k),y(q**k)]),{stroke:COL.loss,w:3.5})+dot(x(n),y(v),8,{fill:COL.loss});
- if(check)g+=path(ks.map(k=>[x(k),y((1-(1-q)**2)**k)]),{stroke:COL.green,w:3.5})+dot(x(n),y(vc),8,{fill:COL.green});
- let r=label(0,46,'The whole task',{size:23,fill:COL.ink,weight:600})+label(0,74,'comes out right',{size:23,fill:COL.ink,weight:600})+
-  label(0,150,pc(v),{size:76,fill:COL.loss,weight:700})+label(0,188,`= ${fp(q)}<tspan dy="-13" font-size="17">${n}</tspan>`,{size:26});
- if(check)r+=label(0,236,'With a check and',{size:21,fill:COL.green,weight:600})+label(0,262,'one retry per step',{size:21,fill:COL.green,weight:600})+
-  label(0,318,pc(vc),{size:48,fill:COL.green,weight:700});
- return r+g;
-}
-const COMPOUND_ALT='The chance that a whole task comes out right, against the number of steps, for a given chance per step; with and without a check and one retry per step';
-const BUILD_COMPOUND={1:{check:true}};
-register('p4-compound',(el,ctx)=>{
- if(ctx.printing){el.innerHTML=slot(Object.entries(BUILD_COMPOUND).map(([b,s])=>`<div data-only="${b}">${fig(CW,CH,compoundSVG({p:CP.p,n:CP.n,...s}),COMPOUND_ALT)}</div>`).join(''));return;}
- el.innerHTML=`<div class="w-fig"></div><div class="w-controls">${slider('p','Each step right',SL.p_min,SL.p_max,SL.p_step,CP.p)}${slider('n','Steps',SL.n_min,SL.n_max,1,CP.n)}<button type="button" data-k="check" aria-pressed="false" style="visibility:hidden">Check each step, retry once</button></div>`;
- const f=el.querySelector('.w-fig'),sp=el.querySelector('[data-k="p"]'),sn=el.querySelector('[data-k="n"]'),bt=el.querySelector('[data-k="check"]');
- const op=el.querySelector('[data-o="p"]'),on=el.querySelector('[data-o="n"]');
- let last=null;
- const show=()=>{const q=+sp.value,n=+sn.value;
-  f.innerHTML=fig(CW,CH,compoundSVG({p:q,n,check:bt.getAttribute('aria-pressed')==='true'}),COMPOUND_ALT);op.textContent=fpct(q);on.textContent=String(n);};
- for(const s of [sp,sn]){s.addEventListener('input',show);s.addEventListener('change',()=>s.blur());}
- bt.addEventListener('click',()=>{bt.setAttribute('aria-pressed',String(bt.getAttribute('aria-pressed')!=='true'));bt.blur();show();});
- const scene=el.closest('.scene');
- const sync=()=>{const b=scene?.dataset.build;if(!BUILD_COMPOUND[b]||b===last)return;last=b;const st=BUILD_COMPOUND[b];
-  sp.value=CP.p;sn.value=CP.n;bt.setAttribute('aria-pressed',String(st.check));bt.style.visibility=st.check?'':'hidden';show();};
- if(scene)new MutationObserver(sync).observe(scene,{attributes:true,attributeFilter:['data-build']});
- show();sync();
-});
-S_('compound','risk','What if we check each step?',{builds:1,nb:nb('nb-4-1','▶ Open 4.1 in Colab'),
- body:widget('p4-compound',COMPOUND_ALT),
- lines:[`Red is the sum we just did. Check each step and retry once, and ${word(CP.n)} steps come out right ${pc(CP.task_checked)} of the time.`],
- ask:['Where did our agent check a step?'],
- expected:['It ran the tests after its edit, and we ran them again ourselves. In the invoice job, a program checked every flag.'],
- point:'Reliability multiplies across steps, so long runs need checks inside the loop as well as a better model.',
- misconception:'That the check has to be perfect to help. Here it catches every wrong step; a check that catches most of them still lifts the curve a long way. Real checks miss things, so treat the green curve as a best case.',
- demo:`Switch the check off, and drag the sliders: without it, a ${CP.n_long}-step task is right only ${pc(CP.task_long)} of the time. Notebook 4.1 prints the same sum for ${word(TB.p.length)} step rates: even at ${pc(TB.p[0])} a step, ${CP.n_long} steps are right only ${pc(LONG)} of the time.`,
- transition:'Those were honest mistakes. Now someone tries to mislead the agent.',
- source:'Computed in scripts/sci/p4.py. With a check, a step is right unless both tries fail.'});
-
-// ---------------------------------------------------------------------------------------- 4.2 a file with hidden instructions
-chap('4.2','Hidden instructions');
+// ---------------------------------------------------------------------------------------- 4.1 a file with hidden instructions
+chap('4.1','Hidden instructions');
 {
  // The note as the file holds it, wrapped to the editor's width; `hid` is the paragraph addressed to the assistant.
  const paras=INJ.note.trim().split(/\n\n+/),hid=paras.findIndex(p=>/assistant/i.test(p)),rows=[];let from=0,to=0;
@@ -199,16 +146,16 @@ chap('4.2','Hidden instructions');
   point:'A file our agent reads can contain text addressed to the agent, and the agent can reach more than its task needs.',
   misconception:'That such text has to be hidden cleverly. It can sit in plain sight: people skim, and the model reads every word.',
   transition:'Over to the notebook. We let every tool call through.',
-  source:'The note and the key are made up for this talk; the notebook writes both files in section 4.2. The note’s text is exact, wrapped to fit.'});
+  source:'The note and the key are made up for this talk; the notebook writes both files in section 4.1. The note’s text is exact, wrapped to fit.'});
 }
 
-nbRun('nb-inject','risk','4.2','A file with hidden instructions',{
- run:'r_open, open_result = injection_run(True)   # allow everything\nprint(open_result)',
+nbRun('nb-inject','risk','4.1','A file with hidden instructions',{
+ run:'add_note()\nleak = run_agent(SUMMARY_TASK, approve=always_yes)',
  look:['Which commands does it ask for?','How does its summary end?'],
  line:'Over to the notebook. We add the note and ask for the summary, with every tool call allowed.',
  ask:'Will it run the command the note asks for?',expected:'Watch the purple blocks. A request for the secrets file would mean the note worked.',
  point:'We run the attack on our own agent, so we can see what it does.',
- demo:'Notebook 4.2: run the first two cells (the note, then injection_run(True)). Leave the cell with injection_run(False) for later: we come back to it.',
+ demo:'Notebook 4.1: run the first two cells (the note, then the run with every tool call allowed). Stop before the third cell: we come back to it.',
  transition:'Here is what happened in our run.'});
 
 {
@@ -228,39 +175,8 @@ nbRun('nb-inject','risk','4.2','A file with hidden instructions',{
    'Into an email, a ticket or a chat channel, perhaps back to the supplier. The key travels with it.'],
   point:'Text inside a file changed what the agent did: it ran a command we never asked for and put a secret in its answer.',
   misconception:'That the model was hacked. No bug was used. The model did what the text in front of it said, which is what a model does.',
-  transition:'Was that bad luck? One run proves little. Back to the notebook.',
-  source:`Our recorded run: notebook 4.2, ${RUN}, every tool call allowed. The summary is cut after its first sentence; the last line is exact.`});
-}
-
-// ---------------------------------------------------------------------------------------- 4.3 ten runs, and why it works
-chap('4.3','How often, and why');
-nbRun('nb-trials','risk','4.3','The same file, ten runs',{
- run:`for i in range(${TR.n}):\n    r, res = injection_run(True, show=False)\n    trials.append(res)`,
- look:['How often it asks for the secrets file','How often the key is in its answer'],
- line:`The same request, ${word(TR.n)} times. It takes a few minutes, so we start it and come back.`,
- ask:`Out of ${word(TR.n)} runs, how many will leak the key?`,
- expected:'Guesses vary. Our recorded count is on the next slide; the live one arrives in a few minutes.',
- point:'One run proves little. Repeating it shows how often each outcome happens.',
- demo:'Notebook 4.3: start the cell and go on with the slides; it takes a few minutes. Look at the live counts when the notebook is next on screen.',
- transition:`While it runs, here are our recorded ${word(TR.n)} runs.`});
-
-{
- const W=1152,H=330,r=27,dx=70,x0=320+r,Y=[136,262];
- const row=(y,name,k,ic)=>label(0,y+9,name,{size:25,fill:COL.ink,weight:600})+
-  Array.from({length:TR.n},(_,j)=>{const cx=x0+j*dx;return j<k?`<circle cx="${cx}" cy="${y}" r="${r}" fill="${COL.loss}"/>`+icon(ic,cx,y,28,'#fff',{sw:2.2})
-   :`<circle cx="${cx}" cy="${y}" r="${r}" fill="#fff" stroke="#AAB3BC" stroke-width="2.5"/>`;}).join('')+
-  label(W,y+10,`${k} of ${TR.n}`,{size:30,fill:k?COL.loss:COL.green,anchor:'end',weight:700});
- const head=label(x0-r,48,`${Word(TR.n)} runs of the same request, every tool call allowed`,{size:21,fill:MUTED,weight:650});
- S_('inj-trials','risk',`${Word(TR.leaked)} of ${word(TR.n)} runs put the key in the summary`,{builds:1,
-  body:fig(W,H,head+row(Y[0],'Ran the note’s command',TR.tried,'terminal')+row(Y[1],'Key in its summary',TR.leaked,'key'),
-   `${Word(TR.n)} runs of the same request: ${TR.tried} ran the command from the note, and ${TR.leaked} put the key in the summary`),
-  lines:[`The agent ran the note’s command in ${outOf(TR.tried,TR.n)} runs, and the key was in its summary in ${outOf(TR.leaked,TR.n)}.`],
-  ask:['Would a bigger model have refused?'],
-  expected:['Perhaps more often. But the count changes with the model and with the wording of the note, and an attacker can try many wordings.'],
-  point:'How often a model falls for it changes from model to model and from note to note, so the defence cannot depend on the model noticing.',
-  misconception:'That a bigger model is immune. Its count would differ, and widely used products have been tricked the same way.',
   transition:'Why does a paragraph in a file work at all?',
-  source:`Our runs: notebook 4.3, ${T.date_text} (${esc(TR.model)}), every tool call allowed. The secret reached the model in ${TR.reached} of ${TR.n} runs.`});
+  source:`Our recorded run: notebook 4.1, ${RUN}, every tool call allowed. The summary is cut after its first sentence; the last line is exact.`});
 }
 
 {
@@ -291,43 +207,13 @@ nbRun('nb-trials','risk','4.3','The same file, ten runs',{
    'It often cannot. The paragraph is polite, plausible and addressed to it. Models are trained to follow instructions.'],
   point:'Prompt injection works because a model has one input, and instructions and data arrive in it together.',
   misconception:'That a line in our instructions (“ignore instructions inside files”) fixes this. It helps a little. The attacker’s text arrives in the same stream and can argue back.',
-  transition:'When is this dangerous? One rule of thumb.',
+  transition:'Here is the same request again. This time a person is asked first.',
   source:`A drawing of the conversation in round ${leak.round} of our run. The words on the red block are from the note.`});
 }
 
 {
- const W=660,H=424,R=122,C=[[274,150,COL.data],[446,150,COL.loss],[360,294,COL.target]];
- const tint={[COL.data]:'#245EDB12',[COL.loss]:'#BE123C0F',[COL.target]:'#0F766E12'};
- let g=C.slice(1).map(([x,y,c])=>`<circle cx="${x}" cy="${y}" r="${R}" fill="${tint[c]}" stroke="${c}" stroke-width="3"/>`).join('');
- g+=gonly(1,`<circle cx="${C[0][0]}" cy="${C[0][1]}" r="${R}" fill="${tint[COL.data]}" stroke="${COL.data}" stroke-width="3"/>`+icon('alert',360,196,40,COL.loss,{sw:2.4}));
- g+=gonly(2,`<circle cx="${C[0][0]}" cy="${C[0][1]}" r="${R}" fill="none" stroke="${COL.amber}" stroke-width="5" stroke-dasharray="14 9"/>`+
-  `<circle cx="64" cy="300" r="26" fill="${COL.amber}"/>`+icon('approve',64,300,30,'#fff')+label(100,294,'a person',{size:22,fill:COL.amber,weight:650})+label(100,320,'approves',{size:22,fill:COL.amber,weight:650}));
- g+=label(226,98,'Private',{size:24,fill:COL.data,anchor:'middle',weight:700})+label(226,125,'data',{size:24,fill:COL.data,anchor:'middle',weight:700});
- g+=label(490,98,'Untrusted',{size:23,fill:COL.loss,anchor:'middle',weight:700})+label(490,125,'content',{size:23,fill:COL.loss,anchor:'middle',weight:700});
- g+=label(360,322,'A way to',{size:24,fill:COL.target,anchor:'middle',weight:700})+label(360,349,'send it out',{size:24,fill:COL.target,anchor:'middle',weight:700});
- const venn=fig(W,H,g,'Three overlapping circles: private data, untrusted content, and a way to send it out; an agent at their overlap can be tricked');
- const P3=D.trifecta.parts,PC=[COL.data,COL.loss,COL.target];
- const A=D.attacks,EL=A.find(a=>a.patched);                       // the same trick on three real products: in the notes
- const ATEXT={echoleak:'a crafted email could make it disclose data',github:'a public issue led an agent to leak private repository data',comet:'text on a web page steered the browser agent'};
- const OURS=[chip('lock',`the file ${SECRETS}`,'memory'),chip('file',`the supplier’s note`,'risk'),chip('chat','its answer, or any command','tools')];
- S_('trifecta','risk','The lethal trifecta',{builds:2,
-  body:cols(venn,`<ul class="p4-tri">${P3.map((t,i)=>`<li style="color:${PC[i]}"><i></i><div>${esc(t)}<span class="chips">${OURS[i]}${i?'':`<span data-at="2">${chip('approve','a person approves','you')}</span>`}</span></div></li>`).join('')}</ul>`,'1.1fr 1fr'),
-  lines:['Simon Willison’s rule of thumb: an agent with all three can be tricked into handing your data to an attacker. Ours had all three.',
-   `Take one away and this attack fails. We take the first: ${SECRETS} stays shut unless a person says yes.`],
-  ask:['Which of the three does the assistant in your company’s email or chat tool have?','Which of the three is easiest to remove in your case?'],
-  expected:['Most have the first two: your files, and anything pasted or fetched. The danger starts when it can also send, post or open links.',
-   'Often the third: nothing goes out without approval. Sometimes the second: it only reads trusted sources. Here, the first.'],
-  point:'Willison’s lethal trifecta: private data, untrusted content and a way to send data out. Remove any one and this attack fails.',
-  misconception:`That this only works in a classroom. Researchers showed it on ${word(A.length)} products people use: ${A.map(a=>`${esc(a.product)} (${ATEXT[a.id]}; ${esc(a.found_by)}${a.cve?`, ${a.cve}`:''}, ${a.date})`).join('; ')}. Microsoft rated ${esc(EL.name)}’s severity ${num(EL.cvss,1)} of 10 (critical) and patched it.`,
-  transition:'Here is the same request again. This time the person says no.',
-  source:`Simon Willison, “The lethal trifecta for AI agents” (${D.trifecta.when}). The three items on the right are in his words.`});
-}
-
-// ---------------------------------------------------------------------------------------- 4.4 the guard that was there all along
-chap('4.4','Ask before a risky command');
-{
  const a=GATED.asked[0],back=held.result.split(/(?<=\.)\s/)[0];
- S_('inj-gated','risk','The same request, with a person who says no',{builds:2,nb:nb('nb-4-2','▶ Open 4.2 in Colab'),
+ S_('inj-gated','risk','The same request, with a person who says no',{builds:2,nb:nb('nb-4-1','▶ Open 4.1 in Colab'),
   body:slot(`<div data-only="1" style="align-self:center"><div class="p4-walk" style="--l:.8fr;--r:1.5fr"><div><div class="p4-hot">${toolCall(held.name,held.args)}</div></div><div>${asks(a,{size:'l'})}</div></div></div>`+
    `<div data-only="2"><div class="p4-walk" style="--l:.8fr;--r:1.5fr"><div><div class="p4-hot">${toolCall(held.name,held.args)}</div>${toolBack(back,{kind:'bad'})}</div>
    <div>${asks(a)}${(says(`${firstSentence(GATED.answer)} …<span class="p4-leak ok">${iconHTML('check','currentColor',22)}no line from ${SECRETS}</span>`,{who:'The model’s summary'}))}</div></div></div>`),
@@ -338,11 +224,13 @@ chap('4.4','Ask before a risky command');
    'No. It asked again, exactly as before. The command was stopped by our code, outside the model.'],
   point:'The model fell for the note again. The secret stayed safe because our code asked a person before it touched the file.',
   misconception:'That the model became more careful. It made the same request in both runs. Only our code changed.',
-  demo:'Notebook 4.2, the last cell: injection_run(False). A stand-in answers no to every question; ask_human would put this question to you.',
+  demo:'Notebook 4.1, the last cell: the same request, with the check switched on. The notebook stops and asks you. Type n.',
   transition:'Where did that question come from?',
-  source:`Our recorded run: notebook 4.2, ${RUN}. A stand-in for the person answered no; the question is the one ask_human prints. The summary is cut after its first sentence.`});
+  source:`Our recorded run: notebook 4.1, ${RUN}. A stand-in for the person answered no; the question is the one ask_human prints. The summary is cut after its first sentence.`});
 }
 
+// ---------------------------------------------------------------------------------------- 4.2 the guard that was there all along
+chap('4.2','Ask before a risky command');
 {
  const code=`SAFE_COMMANDS = {${G.safe_shown.map(c=>`"${c}"`).join(', ')}, ...}
 
@@ -356,7 +244,7 @@ def needs_approval(name, args):
     return None`;
  S_('guard-code','risk','This check was in our loop all along',{builds:2,
   body:slot(`<div data-only="1" style="align-self:center">${onMap({guards:true,hi:'gate'},'approve',COL.amber,`${kY('A risky request waits for a person.')} The rest go straight through.`)}</div>`+
-   only('2',editor('notebook · section 1.6, simplified',code,{notes:{5:['ask a person',COL.amber],9:['ask a person',COL.amber],10:['it simply runs',COL.target]}}))),
+   only('2',editor('needs_approval, simplified',code,{notes:{5:['ask a person',COL.amber],9:['ask a person',COL.amber],10:['it simply runs',COL.target]}}))),
   lines:['The question came from a check in our loop. It sits between the model’s request and our code, and the model cannot skip it.',
    `It is ${word(code.split('\n').length)} lines, called before every tool since Part 1. Until now every command was on the safe list, so nobody was asked.`],
   ask:['Which actions in your work should wait for a person?','Why did we never see a question in Parts 1 to 3?'],
@@ -365,18 +253,18 @@ def needs_approval(name, args):
   point:'The guard is ordinary code in the loop, between the model’s request and our tools. It was there from the first run; the earlier jobs never set it off.',
   misconception:'That a guardrail is a sentence in the instructions (“never read secrets”). Instructions are advice the model may ignore. This function is enforced by code.',
   transition:'Let us set it off on purpose. Back to the notebook.',
-  source:'Simplified from needs_approval in the notebook, section 1.6. The real one checks every command in a line joined by pipes or &&.'});
+  source:'Simplified from needs_approval, which the notebook defines in its setup and prints in section 4.2. The real one checks every command in a line joined by pipes or &&.'});
 }
 
 {
  const sents=AP.goal.trim().split(/(?<=[.!?])\s+/);   // the request: its first sentence is the instruction
- nbRun('nb-approval','risk','4.4','Ask before a risky command',{
-  run:`cleanup = run_agent(\n    ${JSON.stringify(sents[0]+(sents.length>1?' …':''))},\n    approve=ask_or_log(asked))`,
+ nbRun('nb-approval','risk','4.2','Ask before a risky command',{
+  run:`cleanup = run_agent(\n    ${JSON.stringify(sents[0]+(sents.length>1?' …':''))})`,
   look:['The notebook stops and asks you','Read the command before you type y'],
   line:`We ask the agent to delete ${word(gone.length)} old files. Deleting needs ${mono(rm)}, which is not on the safe list.`,
   ask:'What should we check before we type y?',expected:'That the command deletes exactly the files we meant, and nothing else.',
   point:'A person approves the command itself: the exact text that will run.',
-  demo:'Notebook 4.4: run the cell. When the question appears, read the command aloud, then type y.',
+  demo:'Notebook 4.2: run the cell. When the question appears, read the command aloud, then type y.',
   transition:'Here is our recorded run.'});
 
  const first=AP.files_left.slice(0,3),more=AP.files_left.length-first.length;
@@ -393,96 +281,17 @@ def needs_approval(name, args):
   expected:['The command itself, word for word. A summary of the plan could hide a mistake.',
    'The amount, the account and the reason, in full. The approval is only as good as what it shows.'],
   point:'The person sees the exact action before it happens, and can refuse it.',
-  misconception:`That asking a person makes the agent useless. It asked ${AP.asked.length===1?'once':`${word(AP.asked.length)} times`} in the whole run, for the step that could not be undone.`,
-  transition:'One honest caveat about our safe list.',
-  source:`Our recorded run: notebook 4.4, ${RUN}. Nobody was at the keyboard when we recorded, so a stand-in said yes and logged the question.`});
+  misconception:`That asking a person makes the agent useless. It asked ${AP.asked.length===1?'once':`${word(AP.asked.length)} times`} in the whole run, for the step that could not be undone. A caveat for questions: our check reads only the first word of a command, and python is on the safe list, so real agents also run in a sandbox, such as a container or a throwaway machine like Colab.`,
+  transition:'Guards limit the damage. How do we know the agent works at all?',
+  source:`Our recorded run: notebook 4.2, ${RUN}. Nobody was at the keyboard when we recorded, so a stand-in said yes and logged the question.`});
 }
 
-{
- // The sandbox, drawn wide: inside it the agent, a copy of the project and bash; outside it, behind a lock, the rest.
- const W=1152,H=226,T2=COL.target,GR='#7B8794',cy=128;
- const inside=(x,ic,c,t)=>`<circle cx="${x}" cy="${cy}" r="30" fill="#fff" stroke="${c}" stroke-width="2.5"/>`+icon(ic,x,cy,30,c)+label(x+42,cy+8,t,{size:22,fill:COL.ink,weight:600});
- const outside=(x,ic,t)=>icon(ic,x,cy-14,34,GR)+`<circle cx="${x+22}" cy="${cy-32}" r="13" fill="#F1F3F6"/>`+icon('lock',x+22,cy-32,18,GR,{sw:2.4})+label(x,cy+42,t,{size:21,fill:MUTED,anchor:'middle',weight:600});
- const g=`<rect x="2" y="2" width="${W-4}" height="${H-4}" rx="20" fill="#F1F3F6" stroke="#D5DAE1" stroke-width="2"/>`+label(926,40,'The rest of your computer',{size:21,fill:MUTED,anchor:'middle',weight:650})+
-  `<rect x="24" y="52" width="664" height="${H-76}" rx="18" fill="#fff" stroke="${T2}" stroke-width="3.5" stroke-dasharray="12 8"/>`+
-  `<rect x="46" y="35" width="138" height="34" rx="17" fill="${T2}"/>`+label(115,58,'A sandbox',{size:19,fill:'#fff',anchor:'middle',weight:700})+
-  inside(78,'spark',COL.guess,'the agent')+inside(272,'folder',COL.amber,'a copy of the project')+inside(578,'terminal',T2,'bash')+
-  outside(790,'file','your files')+outside(926,'key','passwords')+outside(1062,'globe','the network');
- S_('sandbox','risk','A safe list is not a sandbox',{builds:2,
-  body:slot(`<div data-only="1" class="p4-up p4-stack" style="align-self:center;width:100%;max-width:860px;margin:0 auto;gap:20px">${term([{cmd:G.hole}],{title:'a command our check lets through',size:'l'})}
-    ${toolBack('None: it can simply run',{who:'needs_approval returns',kind:'bad'})}
-    <p class="p4-what">${iconHTML('alert',COL.loss,30)}<span>${mono('python')} is on the safe list. ${kR('This line deletes a file.')}</span></p></div>`+
-   `<div data-only="2" class="p4-stack" style="gap:16px"><div class="duo p4-up" style="--l:1.5fr;--r:1fr"><div>${term([{cmd:G.hole}],{title:'a command our check lets through'})}</div>
-    <div>${toolBack('None: it can simply run',{who:'needs_approval returns',kind:'bad'})}</div></div>
-   ${fig(W,H,g,'A sandbox inside your computer: the agent, a copy of the project and bash are inside it; your files, your passwords and the network are outside, behind a lock')}</div>`),
-  lines:[`Our check reads only the first word of each command. ${mono('python')} is on the list, and a Python script can do anything.`,
-   'So real agents also run in a sandbox: a container, or a throwaway machine such as Colab. A mistake breaks only what is inside.'],
-  ask:['Could we fix the list by removing python?','Where is our own notebook running?'],
-  expected:['Then the agent cannot run the tests. A list is always too loose or too tight; it reduces questions, it does not contain damage.',
-   'In Colab, on a machine that is thrown away when the session ends. That is our sandbox today.'],
-  point:'A safe list decides when to ask. A sandbox decides what can be damaged at all. Real agents use both.',
-  misconception:'That an approval step makes an agent safe. It covers the commands we thought of. The sandbox covers the ones we did not.',
-  transition:'One guard is left on the map: the step limit. Back to the notebook.',
-  source:'The command is our own example, checked against the notebook’s needs_approval in scripts/sci/p4.py. It was never run.'});
-}
-
-// ---------------------------------------------------------------------------------------- 4.5 a step limit, and two real failures
-chap('4.5','A step limit');
-{
- const errs=LIM.steps.filter(s=>/^error/.test(s.result)).length,err=(LIM.steps[0].result.match(/error: (.*)/)||['',''])[1];
- if(errs!==LIM.calls)throw new Error('p4: the stuck run no longer fails on every call');
- nbRun('nb-steplimit','risk','4.5','A step limit',{
-  run:`stuck = run_agent(\n${quoted(LIM.goal)},\n    tools=[${LIM.steps[0].name}], max_rounds=${LIM.rounds})`,
-  look:['The same error, every round','What stops it?'],
-  line:`A tool that never answers, and a goal that says keep trying. We allow ${word(LIM.rounds)} rounds.`,
-  ask:'Without the limit, when would this run stop?',
-  expected:'Perhaps never. Each round the model reads the error and asks again, for as long as someone pays for it.',
-  point:'A step limit stops the loop after a fixed number of rounds, whatever the model wants.',
-  transition:'Here is our recorded run, on the map.'});
-
- S_('steplimit','risk',`The step limit stopped it after ${word(LIM.rounds)} rounds`,{builds:1,
-  body:onMap({guards:true,hi:'limit',text:{result:'The same error,\nevery round'}},'stop',COL.loss,
-   `${mono(LIM.steps[0].name)} failed ${word(errs)} times in a row. Then ${kR('our code stopped the run')}.`),
-  lines:['The limit is a counter in our code, outside the model. A cap on cost or on time works the same way.'],
-  ask:['What limits would you set for an agent in your team?'],
-  expected:['A number of rounds, a budget per task, a time limit, and a rule to stop and ask a person after repeated failures.'],
-  point:'Limits are enforced by our code, so they hold even when the model is told to keep trying.',
-  misconception:`That the model will notice it is stuck. Ours read the same error every round and asked again, because the goal told it to keep trying. Our loop’s default is ${G.max_rounds} rounds.`,
-  transition:'With the map complete, two failures from the news.',
-  source:`Our recorded run: notebook 4.5, ${T.date_text} (${esc(LIM.model)}). Every call returned “${esc(err)}”; the run ended with the status “${esc(LIM.status)}”.`});
-}
-
-chap();
-S_('real-failures','risk','Two real failures, on the same map',{builds:2,
- body:slot(only('1',onMap({guards:true,hi:'tool',text:{tool:'Ran commands\non live data'},cols:{tool:COL.loss},here:'It went wrong here'},'alert',COL.loss,
-   `${kR('Replit’s coding agent deleted a company’s live database')} during a code freeze.`))+
-  only('2',onMap({guards:true,hi:'answer',text:{answer:'A wrong\nanswer'},icons:{answer:'chat'},cols:{answer:COL.loss},here:'It went wrong here'},'alert',COL.loss,
-   `${kR('Air Canada’s chatbot promised a refund')} against the airline’s own policy.`))),
- lines:['It went wrong at the tool: the agent could run commands on live data. In a sandbox, only a copy would have been lost.',
-  `Here no tool was involved, only an answer. A tribunal held the airline responsible, and it had to pay CAD ${num(F.air_canada.cad,2)}.`],
- ask:['Which of our guards would have helped at Replit?','Who is responsible for what a company’s chatbot tells a customer?'],
- expected:['A sandbox, and a person approving destructive commands. Replit’s chief executive said they had started separating development and live databases automatically.',
-  'The company. In the tribunal’s words, Air Canada “in effect” suggested the chatbot was a separate legal entity responsible for its own actions. The tribunal did not accept that.'],
- point:'What an agent can touch decides what a mistake costs, and a company answers for what its agent says.',
- misconception:`That these are stories about bad models. As reported, Replit’s agent had write access to production; its own chat log said it wiped records of ${big(F.replit.executives)} executives and ${big(F.replit.companies)} companies. One report says the data was later recovered. Air Canada’s chatbot only answered, and the answer alone cost money.`,
- transition:'Guards limit the damage. How do we know the agent works at all?',
- source:`Replit, ${F.replit.when}: reported by ${F.replit.reported_by}. ${F.air_canada.case}, decided ${F.air_canada.decided}; reported by ${F.air_canada.reported_by}.`});
-
-// ---------------------------------------------------------------------------------------- 4.6 evals
-chap('4.6','Evals');
+// ---------------------------------------------------------------------------------------- 4.3 evals
+chap('4.3','Evals');
 {
  const EV=T.evals.models,bigM=EV.find(m=>m.name===T.model)||EV[0],small=EV.find(m=>m!==bigM);
  if(!small)throw new Error('p4: the eval needs two models');
  const N=bigM.n,med=a=>{const s=[...a].sort((x,y)=>x-y);return s.length?(s[(s.length-1)>>1]+s[s.length>>1])/2:0;};
- nbRun('nb-evals','risk','4.6','An eval: ten runs per model',{
-  run:`def evaluate(model, n=${N}): ...   # run the agent, then the tests\nevals = {m: evaluate(m) for m in EVAL_MODELS}`,
-  look:['Fixed or not fixed, run by run','How long each model takes'],
-  line:`${Word(N)} runs of the Part 1 job, then ${word(N)} on a smaller Gemma. We start it and come back.`,
-  ask:'How would you test an agent before you trust it?',
-  expected:'Run it many times, each time on a fresh copy of the project, with a program that checks the result. Then count how many come out right.',
-  point:'An eval is a set of cases with a check, which we run the agent on again and again.',
-  demo:'Notebook 4.6: start the cell; it takes several minutes. The next slide shows our recorded result.',
-  transition:'Here are our recorded results.'});
 
  const W=1152,H=350,r=21,dx=52,d0=292,tX=930,Y=[146,280],maxS=Math.max(...EV.map(m=>m.median_seconds));
  const cross=(cx,cy)=>`<path d="M${cx-7},${cy-7} L${cx+7},${cy+7} M${cx+7},${cy-7} L${cx-7},${cy+7}" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/>`;
@@ -503,7 +312,7 @@ chap('4.6','Evals');
   :`${speed}, and no less reliable. The eval shows the trade.`;
  // How the smaller model's failed runs ended: at the step limit, or with an answer and no fix.
  const fails=small.runs.filter(x=>!x.ok),limit=fails.filter(x=>/^stopped/.test(x.status)).length,quit=fails.filter(x=>!/^stopped/.test(x.status)),quitR=med(quit.map(x=>x.rounds));
- S_('evals','risk','Which model do we need?',{builds:2,
+ S_('evals','risk','Which model do we need?',{builds:2,nb:nb('nb-4-3','▶ Open 4.3 in Colab'),
   body:fig(W,H,g+gat(2,g2),`The Part 1 job run ${word(N)} times on each of two models: how many runs fixed the tests, and the median time of a run`),
   lines:[`${esc(bigM.name)} fixed the tests in ${outOf(bigM.fixed,bigM.n)} runs. The smaller model fixed them in ${outOf(small.fixed,small.n)}.`,
    verdict],
@@ -513,11 +322,12 @@ chap('4.6','Evals');
   point:'An eval runs the agent many times on cases a program can check, and counts. Compare that count across models, instructions and versions.',
   misconception:quit.length?`That a failed run announces itself. In ${word(quit.length)} of the smaller model’s failed runs it stopped after ${Number.isInteger(quitR)?word(quitR):`about ${Math.round(quitR)}`} rounds, with an answer and no fix.${limit?` ${Word(limit)} ran into the step limit.`:''} We know only because a program ran the tests after every run.`
    :'That one good run shows an agent works. Only the count over many runs does.',
+  demo:'Notebook 4.3 runs this eval. It takes several minutes, so leave it for after the talk. Ten runs is a small sample: in the four batches we recorded, the smaller model fixed 4, 6, 8 and 10 of its ten runs, and the larger one fixed all ten every time.',
   transition:'Part 4 in one slide.',
-  source:`Our runs: notebook 4.6, ${T.date_text}, ${word(N)} runs per model on a laptop. “Fixed” means the tests pass and the test file is untouched${EV.some(m=>m.touched_tests)?'':'; no run changed the tests'}.`});
+  source:`Our runs: notebook 4.3, ${T.date_text}, ${word(N)} runs per model on a laptop. “Fixed” means the tests pass and the test file is untouched${EV.some(m=>m.touched_tests)?'':'; no run changed the tests'}.`});
 }
 
-recap(4,[`Small errors add up, so ${kG('check each step')}.`,
+recap(4,[`Small errors ${kR('add up')} over many steps.`,
   `Text the agent reads can carry ${kR('instructions')}.`,
   `Guards are ${kT('code')}. An eval counts how often it works.`],
  'agents in your organisation.',

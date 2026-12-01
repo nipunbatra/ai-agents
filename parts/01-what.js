@@ -74,7 +74,7 @@ chap('1.1','The model on its own');
 }
 
 nbRun('nb-alone','what','1.1','The model on its own',{
- run:'reply, info = chat([{"role": "user", "content": TASK}])\nprint(reply["content"])',
+ run:'reply = chat([{"role": "user", "content": TASK}])\nprint(reply["content"])',
  look:['Does it fix anything?','What does it ask us for?'],
  line:'Over to the notebook. We send the one-sentence request to Gemma 4, with nothing else.',
  ask:'Before it answers: what do you expect it to say?',expected:'Something helpful-sounding. Watch whether it can say anything about our actual code.',
@@ -131,7 +131,7 @@ S_('tool-menu','what','The model sees only this entry',{builds:2,
 // ---------------------------------------------------------------------------------------- 1.3 a tool call
 chap('1.3','Ask again, with the tool');
 nbRun('nb-ask','what','1.3','Ask again, with the tool',{
- run:'reply, info = chat(messages, tools=[read_file])\nprint(calls(reply))',
+ run:'reply = chat(messages, tools=[read_file])\nprint(calls(reply))',
  look:['Is there an answer in the reply?','What does it ask for?'],
  line:`Back to the notebook. We ask “${esc(Q.question.split('?')[0])}?” and offer the tool.`,
  ask:'What do you think comes back?',expected:'Not an answer. Watch the reply.',
@@ -153,7 +153,7 @@ S_('tool-call','what','The reply is a request',{builds:2,
 
 chap('1.4','Run the request');
 nbRun('nb-run','what','1.4','Run the request, return the result',{
- run:'result = read_file(**args)\nmessages.append({"role": "tool", "content": result})\nfinal, info = chat(messages, tools=[read_file])',
+ run:'result = read_file(**args)\nmessages.append({"role": "tool", "content": result})\nfinal = chat(messages, tools=[read_file])',
  look:['Our code opens the file, not the model','Then we call the model again'],
  line:'Our code runs the request and adds the result to the conversation. Then we call the model again.',
  ask:'What will the model do now that it has the file?',expected:'Answer the question, this time from the real code.',
@@ -216,7 +216,7 @@ S_('loop-map','what','Put it in a loop',{builds:3,
   'If the reply asks for no tool, it is the answer, and we stop.',
   'If it asks for a tool, our code runs it and adds the result. Then the model reads everything again.'],
  ask:['What starts the loop?','When does it stop?','What could make it never stop?'],
- expected:['A goal from a person.','When the model replies without asking for a tool.','A tool that keeps failing, or a goal that is never met. So we always add a limit on rounds (Part 4).'],
+ expected:['A goal from a person.','When the model replies without asking for a tool.','A tool that keeps failing, or a goal that is never met. So the loop always has a limit on rounds.'],
  point:'An agent is a model, some tools and this loop. We come back to this flowchart all through the talk.',
  transition:'As code, the loop is short.'});
 
@@ -306,7 +306,7 @@ S_('run-pass','what','It runs the tests again, and stops',{builds:2,
 
 chap('1.7','Check the work');
 nbRun('nb-check','what','1.7','Check the work',{
- run:'sh("python -m pytest -q")\nprint(changes(BILLING, new_billing, "billing.py"))\nprint("Tests untouched:", new_tests == TESTS)',
+ run:'show("python -m pytest -q")\nprint(changes("billing.py"))\nprint("Tests untouched:", unchanged("test_billing.py"))',
  look:['Do the tests pass when we run them ourselves?','Did it change the tests to make them pass?'],
  line:'We do not take its word for it. We run the tests ourselves and look at exactly what changed.',
  ask:'How could an agent make failing tests pass without fixing anything?',expected:'By editing the tests, or deleting them. It happens. So we check that the test file is untouched.',

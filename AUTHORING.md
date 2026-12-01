@@ -122,7 +122,7 @@ No number is typed into a part file. Every number a slide shows comes from a dat
 
 - Real runs: `data/traces.json`. Its keys: `alone`, `agent` (with `turns`: thought, calls, results, usage, cost),
   `check` (the six orders), `context`, `context_turns`, `memory`, `routing`, `analyst`, `research`, `inbox`, `farm`,
-  `injection`, `injection_trials`, `steplimit`, `evals`, `price`, `date_text`, `model`. Read it before you plan.
+  `injection`, `approval`, `evals`, `price`, `date_text`, `model`. Read it before you plan.
 - Published numbers: put them in your `scripts/sci/pN.py` as constants with a comment naming the source and the row of
   `plan/research/verified.md` it comes from, and write them to `data/pN.json`. Use only rows marked VERIFIED, or use the
   wording the notes in `verified.md` recommend (for example SWE-bench, Klarna, TPMG, Farmer.Chat). If a number is not

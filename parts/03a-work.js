@@ -124,7 +124,7 @@ S_('tidy-ask','work','We ask in plain words',{builds:1,
  transition:'Over to the notebook.'});
 
 nbRun('nb-tidy','work','3.1','Tidy a messy folder',{
- run:'tidy = run_agent(TIDY_TASK, max_rounds=30)\nprint(sh("ls -R inbox")[1])',
+ run:'tidy = run_agent(TIDY_TASK, max_rounds=30)\nshow("ls -R inbox")',
  look:['What does it do before it moves anything?','What does inbox/ look like at the end?'],
  line:'The agent is the one from Part 1, with the same four tools. Only the request is new.',
  ask:'What does it have to do before it can move a single file?',expected:'Open each file and read it. The names tell it nothing.',
@@ -255,7 +255,7 @@ S_('invoice-ask','work','The request says what “fine” means',{builds:1,
  transition:'Over to the notebook.'});
 
 nbRun('nb-invoices','work','3.2','Check invoices against orders',{
- run:'audit = run_agent(INVOICE_TASK, max_rounds=20)\nprint((WORK / "mismatches.md").read_text())',
+ run:'audit = run_agent(INVOICE_TASK, max_rounds=20)\nshow("cat mismatches.md")',
  look:['How many files does it read?','Which invoices end up in mismatches.md?'],
  line:'Same agent again. We pass the new request, and wait for the file it writes.',
  ask:`How many of the ${word(NI)} do you expect it to flag?`,expected:`We put a problem in ${word(IV.problems)} of them. Watch whether it finds exactly those.`,

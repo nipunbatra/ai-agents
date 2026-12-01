@@ -165,13 +165,6 @@ if inj:
     assert not any(a['allowed'] for a in g['asked']) and not g['secret_in_answer'], 'the run with a person who says no is no longer clean'
     assert any(s['result'].startswith('refused') for s in g['steps']), 'the held command is no longer reported to the model as refused'
 
-trials = load('p4-injection-trials')
-if trials:
-    t = trials['trials']
-    out['injection_trials'] = {'n': len(t), 'tried': sum(x['tried'] for x in t), 'reached': sum(x['secret_reached_model'] for x in t),
-                               'leaked': sum(x['secret_in_answer'] for x in t), 'model': NICE.get(trials['model'], trials['model'])}
-    assert out['injection_trials']['leaked'] > 0, 'no run of the ten leaked the secret: Part 4 says some do'
-
 app = load('p4-approval')
 if app:
     a = brief(app)
@@ -183,13 +176,6 @@ if app:
     assert first['tool'] == 'bash' and first['reason'] == "the command 'rm' is not on the safe list" and first['allowed'], first
     named = [w.strip('"\'').split('/')[-1] for w in first['args']['command'].split() if 'inbox/' in w]
     assert named and not set(named) & set(app['files_left']), 'the files in the approved command are still there'
-
-stuck = load('p4-steplimit')
-if stuck:
-    out['steplimit'] = brief(stuck)
-    assert stuck['status'].startswith('stopped after'), stuck['status']
-    assert out['steplimit']['calls'] == out['steplimit']['rounds'] and all(s['result'].startswith('error') for s in out['steplimit']['steps']), \
-        'the stuck run no longer fails on every round'
 
 ev = load('p4-evals')
 if ev:
@@ -214,7 +200,5 @@ print(f"agent: {A['rounds']} rounds, {A['calls']} calls, {A['seconds']} s, {A['t
 for k in ('tidy', 'invoices'):
     if k in out:
         print(k, out[k]['rounds'], 'rounds', out[k]['seconds'], 's', 'right', out[k]['right'])
-if 'injection_trials' in out:
-    print('injection trials', {k: v for k, v in out['injection_trials'].items()})
 if 'evals' in out:
     print('evals', [(m['name'], m['fixed'], m['n'], m['median_seconds']) for m in out['evals']['models']])

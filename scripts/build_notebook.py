@@ -2,10 +2,14 @@
 
     python3 scripts/build_notebook.py            build only
     RECORD_DIR=data/traces ~/base/bin/python scripts/build_notebook.py --run
-                                                 build, run every cell with the Gemini key from the environment,
-                                                 keep the outputs, and write the traces the slides use to data/traces/
+                                                 build, run every cell, keep the outputs, and write the traces
+                                                 the slides use to data/traces/ (scripts/serve_gemma.sh serves the model)
+
+The published notebook is kept short for a live demo. Two things in the source are for the author only and are taken
+out of the cells after they have run: calls to record(...), which save a run for the slides, and lines that end in
+"# (recording)". Cells that start with "#@title" are folded away in Colab (a form cell).
 """
-import os, re, sys
+import ast, os, re, sys
 from pathlib import Path
 import nbformat
 
@@ -24,7 +28,10 @@ for block in re.split(r'^# %%', SRC.read_text(), flags=re.M)[1:]:
             cell.id = anchor.group(1)
         cells.append(cell)
     else:
-        cells.append(nbformat.v4.new_code_cell(body.strip('\n')))
+        cell = nbformat.v4.new_code_cell(body.strip('\n'))
+        if cell.source.startswith('#@title'):
+            cell.metadata['cellView'] = 'form'
+        cells.append(cell)
 badge = f'[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)]({COLAB})'
 cells[0].source = cells[0].source.replace('\n', f'\n\n{badge}\n', 1)
 nb = nbformat.v4.new_notebook(cells=cells, metadata={
@@ -37,5 +44,20 @@ if '--run' in sys.argv:
         os.environ['RECORD_DIR'] = str((ROOT / os.environ['RECORD_DIR']).resolve())
     os.environ.pop('GOOGLE_API_KEY', None)          # use GEMINI_API_KEY, as a reader would
     NotebookClient(nb, timeout=900, kernel_name='python3', resources={'metadata': {'path': str(ROOT / 'notebook')}}).execute()
+
+
+def published(source):
+    """A code cell as readers see it: without the author's record(...) calls and "# (recording)" lines."""
+    lines, drop = source.split('\n'), set()
+    for node in ast.parse(source).body:
+        if isinstance(node, ast.Expr) and isinstance(node.value, ast.Call) and getattr(node.value.func, 'id', '') == 'record':
+            drop.update(range(node.lineno - 1, node.end_lineno))
+    keep = [l for i, l in enumerate(lines) if i not in drop and not l.rstrip().endswith('# (recording)')]
+    return '\n'.join(keep).strip('\n')
+
+
+for cell in nb.cells:
+    if cell.cell_type == 'code':
+        cell.source = published(cell.source)
 nbformat.write(nb, OUT)
 print(OUT, len(cells), 'cells', '(run)' if '--run' in sys.argv else '')

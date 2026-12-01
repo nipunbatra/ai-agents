@@ -2,15 +2,15 @@
 // write; the ones that do not go to an agent or a person: click 2); three questions on one decision flowchart, the whole
 // chart on screen from the start and "We are here" on the question we are at; how much freedom, as three steps raised
 // one at a time; what the bug fix cost (nothing per token on a laptop, then the same tokens at a hosted price, then a
-// person's minutes of checking, as a live figure); the work a team takes on; Gartner's prediction; and the notebook
-// section to try afterwards (5.1; 5.2 is named in its notes and linked from its source line).
+// person's minutes of checking, as a live figure); and the notebook section to try afterwards (5.1; 5.2 is named in
+// its notes and linked from its source line).
 // Numbers: data/traces.json (the recorded runs and the hosted price), data/p5.json (scripts/sci/p5.py: the speaker's
 // assumptions and the published numbers), data/apps.json (the four zones of Part 3's stakes map).
 import {S_,only,data,need,css,esc,word,Word,kY,kA,kT,kG,fig,label,line,arrow,gat,COL,MUTED,icon,iconHTML,chip,widget,register,slider,num,big,nb,nbRun,
  partBreak,recap,chap,loopStrip} from '../kit.js';
 
 const T=need(await data('traces'),'agent','hosted','model','date_text','invoices'),APPS=need(await data('apps'),'apps','zones'),
- D=need(await data('p5'),'cost','tokens_vs_chat','gartner');
+ D=need(await data('p5'),'cost','tokens_vs_chat');
 const A=need(T.agent,'rounds','tokens_read','tokens_written','inr_hosted','log'),H=need(T.hosted,'name','usd_in','usd_out','inr_per_usd','checked'),
  CO=need(D.cost,'review_min','inr_per_hour','person_inr','price_change','slider');
 const IV=need(T.invoices,'check','invoices','problems'),NI=IV.invoices.length,FLAGGED=IV.check.filter(c=>c.flagged).length;   // Part 3's invoice job (scripts/sci/p5.py checks both counts)
@@ -155,7 +155,7 @@ S_('should-agent','adopt','Should this task be an agent?',{builds:3,
 // ---------------------------------------------------------------------------------------- how much freedom
 chap('How much freedom?','');
 {
- // Three settings of the approval check in our loop (needs_approval, notebook 1.6; Part 4 showed its code), as three
+ // Three settings of the approval check in our loop (needs_approval, in the notebook's setup; Part 4 showed its code), as three
  // steps: a person decides (amber), our code decides from a list (teal), every request of the model runs (purple).
  // Click 2 puts two arrows at each riser: up when the evals pass, back down when errors rise.
  const W=1152,H=384,base=380,sw=384,tops=[204,112,20],TINTS=['#AA4E0812','#0F766E12','#8B2CDE12'];
@@ -172,7 +172,7 @@ chap('How much freedom?','');
   return arrow(xr-36,ya,xr-36,yb,{stroke:COL.green,w:3.4,head:15})+label(xr-56,ym,'evals pass',{size:23,fill:COL.green,anchor:'end',weight:700})+
    arrow(xr-212,yb,xr-212,ya,{stroke:COL.loss,w:3.4,head:15,dash:'7 6'})+label(xr-232,ym,'errors rise',{size:23,fill:COL.loss,anchor:'end',weight:700});};
  g+=gat(2,riser(0)+riser(1));
- S_('freedom','adopt','Give an agent more freedom in steps',{builds:2,nb:nb('nb-1-6','▶ Open 1.6 in Colab'),
+ S_('freedom','adopt','Give an agent more freedom in steps',{builds:2,nb:nb('nb-4-2','▶ Open 4.2 in Colab'),
   body:fig(W,H,g,'Three steps: always ask, ask when it is risky, never ask. Our notebook is on the middle step. At each step up: move up when the evals pass, and step back down when errors rise.'),
   lines:['Before a request runs, our code can ask a person: always, when it is risky, or never. Our notebook asked when it was risky.',
    'Start on the bottom step. Move up when evals on your own past cases pass. Step back when errors rise.'],
@@ -181,9 +181,9 @@ chap('How much freedom?','');
    `A measured success rate on enough of your own past cases, and a plan for the errors that remain.${EV?` Part 4 showed the method on a small scale: ${word(EV.n)} runs of one job, each checked by the tests.`:' Part 4 showed the method on a small scale: the same job run many times, each run checked by the tests.'}`],
   point:'How much freedom an agent has is a setting in our own code. Raise it one step at a time, when evals on your own cases support it, and take it back when errors rise.',
   misconception:'That the model decides how much freedom it has, or that freedom is decided once, at launch. The list is in our code, and it is a setting you revisit as the evals, the model and the stakes change.',
-  demo:'The setting is the function needs_approval in notebook 1.6, the one Part 4 showed. Start on the bottom step even if the agent could already work alone: a person stops every wrong request, so you learn its error rate on your real cases at no risk.',
+  demo:'The setting is the function needs_approval, the one Part 4 showed (notebook 4.2 prints it). Start on the bottom step even if the agent could already work alone: a person stops every wrong request, so you learn its error rate on your real cases at no risk.',
   transition:'On every step, someone pays for the model and for the checking. Which costs more?',
-  source:'The middle step is SAFE_COMMANDS and needs_approval in the notebook, section 1.6.'});
+  source:'The middle step is SAFE_COMMANDS and needs_approval in the notebook: section 4.2 prints both.'});
 }
 
 // ---------------------------------------------------------------------------------------- what one task costs
@@ -249,46 +249,12 @@ S_('cost','adopt','What did the bug fix cost?',{builds:2,
   misconception:H.name===PC.model?`That the hosted price will stay where it is. From ${PC.when}, ${esc(H.name)} costs $${num(PC.usd_in,2)} and $${num(PC.usd_out,2)} per million tokens read and written, twice today’s price. Even then, a ${SC.rounds_max}-round run costs less than the ${word(CO.review_min)}-minute check.`
    :'That the model’s price decides whether an agent pays for itself. The person’s time decides it.',
   demo:'Drag the rounds slider: each round rereads everything before it, so the cost grows faster than the rounds. Drag the checking time down to one minute, and the two bars come closer.',
-  transition:'If checking is where the cost is, the people around the agent matter. What changes for them?',
+  transition:'That is the talk. One thing to run yourself, after today.',
   source:`Tokens: our recorded run; for other lengths, each round rereads all before it, fitted to that run. Price: ${esc(H.name)}, checked ${H.checked}. Minutes and hourly cost: the speaker’s assumptions.`});
 }
 
-// ---------------------------------------------------------------------------------------- what changes for a team
-chap('What changes for a team','');
-{
- const JOBS=[['pen',COL.guess,'Write the goal','And describe each tool. The model knows only what you write.','1.2'],
-  ['eye',COL.target,'Read the runs','A run shows which round went wrong.','2.1'],
-  ['check',COL.green,'Build the evals','Past cases with known answers, run many times.','4.6']];
- S_('skills','adopt','What changes for a team?',{builds:1,
-  body:`<div class="p5-jobs">${JOBS.map(([ic,c,t,d,n])=>`<div style="--c:${c}">${iconHTML(ic,c,44)}<b>${t}</b><p>${d}</p><small>Notebook ${n}</small></div>`).join('')}</div>`,
-  lines:['Someone on the team does these three jobs. Today we did all three, for one small agent.'],
-  ask:['Who in your team already does work like this for other software?'],
-  expected:['Testers, analysts who write specifications, whoever reviews code or audits a process. These skills carry over.'],
-  point:'Adopting an agent mostly changes the work around the model: people describe the task and check the results.',
-  misconception:'That agents remove the need for expertise. Experts write the instructions and the evals, and check the cases the agent gets wrong.',
-  transition:'What happens to projects that skip this work?'});
-}
-{
- const G=need(D.gartner,'cancelled_pct','by','when','reasons');
- const FIX=['Count the cost per task, checking included','Ask first: a workflow or an agent?','Raise freedom in steps'];
- const ARROW=`<svg viewBox="0 0 44 20" width="44" height="20" aria-hidden="true" fill="none" stroke="${MUTED}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10H39M31 3l8 7-8 7"/></svg>`;
- S_('cancel','adopt','What does Gartner predict for agent projects?',{builds:2,
-  body:`<blockquote class="p5-quote">“Over ${G.cancelled_pct}% of agentic AI projects will be canceled by the end of ${G.by}”<cite>Gartner, a prediction</cite></blockquote>
-   <div class="p5-why">${G.reasons.map((r,i)=>`<span class="r"><span data-only="1">Reason ${word(i+1)}?</span><span data-only="2">${esc(r)}</span></span><span data-at="2">${ARROW}</span><span class="g" data-at="2">${FIX[i]}</span>`).join('')}</div>`,
-  lines:['Gartner, a research firm, made this prediction about companies’ agent projects, and gave three reasons. What would you guess?',
-   'Each of Gartner’s three reasons, in its own words, matches a question from this part.'],
-  ask:['Why would a company cancel an agent project?','Which of these would end a project in your organisation?'],
-  expected:['Cost, no clear benefit, and risk. Collect a few before the click.',
-   'Usually unclear value: an agent built where a workflow would do. The first question of this part catches it.'],
-  point:'Each reason Gartner gives has an answer in this part: count the cost, ask whether the task needs an agent, and raise freedom in steps.',
-  misconception:`That a prediction is a measurement. This is Gartner’s forecast of what will happen by the end of ${G.by}.`,
-  demo:'Gartner’s full sentence: the projects will be canceled “due to escalating costs, unclear business value or inadequate risk controls”.',
-  transition:'That is the talk. One thing to run yourself, after today.',
-  source:`Gartner press release, ${G.when}. A prediction.`});
-}
-
 // ---------------------------------------------------------------------------------------- 5.1 and 5.2: your turn
-chap();
+chap('5.1','Your own task');
 nbRun('nb-own-task','adopt','5.1','Give it your own task',{
  run:'mine = run_agent(\n    "How much do we owe each supplier in total, going by "\n    "the invoices in invoices/? Answer in rupees.")',
  look:['Change the sentence to a task from your own work','Before you run it: how will you check the result?'],

@@ -26,7 +26,7 @@ notebook (`data/traces.json`).
 | 1 · From a model to an agent | The model alone; one tool; the reply is a request; four tools; the loop; the bug-fix run round by round; we check its work. | 1.1 to 1.7 |
 | 2 · Inside one run | What the model reads each round (it only grows); the instructions; notes that outlast a run (`NOTES.md`). | 2.1, 2.2 |
 | 3 · The same agent, other jobs | Tidy a messy folder; check invoices against orders. Then the same loop in industry, and how much freedom each job should get. | 3.1, 3.2 |
-| 4 · How agents fail | Small errors add up; a file with hidden instructions; ask before a risky command; a step limit; an eval on two model sizes. | 4.1 to 4.6 |
+| 4 · How agents fail | Small errors add up; a file with hidden instructions; ask before a risky command; an eval on two model sizes. | 4.1 to 4.3 |
 | 5 · Agents in your organisation | Workflow or agent; should this task be an agent; raising autonomy in steps; cost; what changes for a team; your turn. | 5.1, 5.2 |
 
 The three examples people follow: **A** fix a failing test (Part 1), **F** tidy a messy folder (3.1), **E** check
@@ -47,16 +47,17 @@ supplier invoices against purchase orders (3.2).
 | 2.2 | Notes that outlast a run |
 | 3.1 | Tidy a messy folder |
 | 3.2 | Check invoices against orders |
-| 4.1 | Small errors add up |
-| 4.2 | A file with hidden instructions |
-| 4.3 | The same file, ten runs |
-| 4.4 | Ask before a risky command |
-| 4.5 | A step limit |
-| 4.6 | An eval: ten runs per model |
+| 4.1 | A file with hidden instructions |
+| 4.2 | Ask before a risky command |
+| 4.3 | An eval: ten runs per model |
 | 5.1 | Give it your own task |
 | 5.2 | Write your own tool |
 
-4.3 and 4.6 take minutes; their notebook slides say "start it and come back".
+4.3 takes minutes and has no notebook slide: it is for after the talk. The notebook is kept short for a live demo: two
+folded setup cells hold everything that is not about agents, and every other cell is a few lines.
+
+(1 Dec 2026: Part 4 onwards was cut from 34 slides to 23, and the notebook lost its sections on small errors, the ten
+injection runs and the step limit.)
 
 `notebook/agents.py` is the source. Read the section you are making slides for, so the slide's `run` lines and
 wording match the real code.
@@ -79,10 +80,9 @@ Top-level keys:
 - `tidy` (+ `check`, `tree`, `index`, `inbox`, `right`, `dated`, `failed_commands`): 3.1;
 - `invoices` (+ `check`, `report`, `invoices`, `orders`, `right`, `problems`): 3.2;
 - `injection` `{note, task, open, gated}` (each side a run + `asked`, `tried`, `secret_reached_model`,
-  `secret_in_answer`), `injection_trials` `{n, tried, reached, leaked}`: 4.2, 4.3;
-- `approval` (+ `asked`, `files_left`): 4.4;
-- `steplimit`: 4.5;
-- `evals.models[]` `{name, n, fixed, touched_tests, median_seconds, median_rounds, stopped, runs}`: 4.6.
+  `secret_in_answer`): 4.1;
+- `approval` (+ `asked`, `files_left`): 4.2;
+- `evals.models[]` `{name, n, fixed, touched_tests, median_seconds, median_rounds, stopped, runs}`: 4.3.
 
 **Never type a number, a command or a model's words that the data holds.** The runs will be recorded once more before
 the talk, and the slides must follow. Where a sentence depends on how a run went, build it from the data (counts with

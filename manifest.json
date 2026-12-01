@@ -5,7 +5,7 @@
   "series": "IITGN-X Residency Program",
   "subtitle": "Language models that use tools in a loop",
   "date": "3 December 2026",
-  "minutes": 80,
+  "minutes": 74,
   "sections": [
     {
       "id": "open",
@@ -30,12 +30,12 @@
     {
       "id": "risk",
       "title": "Part 4 · How agents fail",
-      "minutes": 17
+      "minutes": 12
     },
     {
       "id": "adopt",
       "title": "Part 5 · Agents in your organisation",
-      "minutes": 8
+      "minutes": 7
     },
     {
       "id": "wrap",
@@ -48,9 +48,9 @@
       "minutes": 0
     }
   ],
-  "coreSlides": 100,
+  "coreSlides": 89,
   "optionalSlides": 10,
-  "totalStates": 189,
+  "totalStates": 174,
   "slides": [
     {
       "id": "title",
@@ -592,23 +592,15 @@
       "id": "compound-q",
       "title": "How often is a twenty-step task right?",
       "section": "risk",
-      "chapter": "4.1 Small errors add up",
+      "chapter": "Small errors add up ",
       "builds": 2,
-      "optional": false
-    },
-    {
-      "id": "compound",
-      "title": "What if we check each step?",
-      "section": "risk",
-      "chapter": "4.1 Small errors add up",
-      "builds": 1,
       "optional": false
     },
     {
       "id": "inj-note",
       "title": "A note from a supplier arrives",
       "section": "risk",
-      "chapter": "4.2 Hidden instructions",
+      "chapter": "4.1 Hidden instructions",
       "builds": 2,
       "optional": false
     },
@@ -616,7 +608,7 @@
       "id": "nb-inject",
       "title": "In the notebook",
       "section": "risk",
-      "chapter": "4.2 Hidden instructions",
+      "chapter": "4.1 Hidden instructions",
       "builds": 1,
       "optional": false
     },
@@ -624,39 +616,15 @@
       "id": "inj-open",
       "title": "With everything allowed, the secret ends up in its answer",
       "section": "risk",
-      "chapter": "4.2 Hidden instructions",
+      "chapter": "4.1 Hidden instructions",
       "builds": 3,
-      "optional": false
-    },
-    {
-      "id": "nb-trials",
-      "title": "In the notebook",
-      "section": "risk",
-      "chapter": "4.3 How often, and why",
-      "builds": 1,
-      "optional": false
-    },
-    {
-      "id": "inj-trials",
-      "title": "Ten of ten runs put the key in the summary",
-      "section": "risk",
-      "chapter": "4.3 How often, and why",
-      "builds": 1,
       "optional": false
     },
     {
       "id": "one-stream",
       "title": "Why it works: the model reads one stream of text",
       "section": "risk",
-      "chapter": "4.3 How often, and why",
-      "builds": 2,
-      "optional": false
-    },
-    {
-      "id": "trifecta",
-      "title": "The lethal trifecta",
-      "section": "risk",
-      "chapter": "4.3 How often, and why",
+      "chapter": "4.1 Hidden instructions",
       "builds": 2,
       "optional": false
     },
@@ -664,7 +632,7 @@
       "id": "inj-gated",
       "title": "The same request, with a person who says no",
       "section": "risk",
-      "chapter": "4.4 Ask before a risky command",
+      "chapter": "4.1 Hidden instructions",
       "builds": 2,
       "optional": false
     },
@@ -672,7 +640,7 @@
       "id": "guard-code",
       "title": "This check was in our loop all along",
       "section": "risk",
-      "chapter": "4.4 Ask before a risky command",
+      "chapter": "4.2 Ask before a risky command",
       "builds": 2,
       "optional": false
     },
@@ -680,7 +648,7 @@
       "id": "nb-approval",
       "title": "In the notebook",
       "section": "risk",
-      "chapter": "4.4 Ask before a risky command",
+      "chapter": "4.2 Ask before a risky command",
       "builds": 1,
       "optional": false
     },
@@ -688,55 +656,15 @@
       "id": "approval",
       "title": "It wants to run rm, so the notebook asks us",
       "section": "risk",
-      "chapter": "4.4 Ask before a risky command",
+      "chapter": "4.2 Ask before a risky command",
       "builds": 2,
-      "optional": false
-    },
-    {
-      "id": "sandbox",
-      "title": "A safe list is not a sandbox",
-      "section": "risk",
-      "chapter": "4.4 Ask before a risky command",
-      "builds": 2,
-      "optional": false
-    },
-    {
-      "id": "nb-steplimit",
-      "title": "In the notebook",
-      "section": "risk",
-      "chapter": "4.5 A step limit",
-      "builds": 1,
-      "optional": false
-    },
-    {
-      "id": "steplimit",
-      "title": "The step limit stopped it after four rounds",
-      "section": "risk",
-      "chapter": "4.5 A step limit",
-      "builds": 1,
-      "optional": false
-    },
-    {
-      "id": "real-failures",
-      "title": "Two real failures, on the same map",
-      "section": "risk",
-      "chapter": "",
-      "builds": 2,
-      "optional": false
-    },
-    {
-      "id": "nb-evals",
-      "title": "In the notebook",
-      "section": "risk",
-      "chapter": "4.6 Evals",
-      "builds": 1,
       "optional": false
     },
     {
       "id": "evals",
       "title": "Which model do we need?",
       "section": "risk",
-      "chapter": "4.6 Evals",
+      "chapter": "4.3 Evals",
       "builds": 2,
       "optional": false
     },
@@ -797,26 +725,10 @@
       "optional": false
     },
     {
-      "id": "skills",
-      "title": "What changes for a team?",
-      "section": "adopt",
-      "chapter": "What changes for a team ",
-      "builds": 1,
-      "optional": false
-    },
-    {
-      "id": "cancel",
-      "title": "What does Gartner predict for agent projects?",
-      "section": "adopt",
-      "chapter": "What changes for a team ",
-      "builds": 2,
-      "optional": false
-    },
-    {
       "id": "nb-own-task",
       "title": "In the notebook",
       "section": "adopt",
-      "chapter": "",
+      "chapter": "5.1 Your own task",
       "builds": 1,
       "optional": false
     },

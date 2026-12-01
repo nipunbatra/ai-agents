@@ -4,7 +4,7 @@
   application slides, `partBreak`, `recap`) + `figures.js` (icons, three-lane traces `lanes()`, the loop `loopFig()`,
   chat bubbles `msg()`, the agent card) + `widgets.js` (SVG kit, live-figure registry) + `lecture.css`, on the shared
   engine in `shared/` (copied from `dl-summary`; `deck.js` takes the kicker from `meta.kicker`).
-- Audience: working professionals (eMasters). About 80 minutes plus Q&A in a 90-minute slot.
+- Audience: working professionals (eMasters). About 75 minutes plus Q&A in a 90-minute slot.
 - Third version (24 Nov 2026). Nipun found v1 too dense, v2 "okayish at best" with a boring example (an air-quality
   trip). v3 is built around one small, realistic agent: Gemma 4, four tools (`read_file`, `write_file`, `edit_file`,
   `bash`), a loop, on a made-up shop project. Three examples he chose: fix a failing test (Part 1), tidy a messy

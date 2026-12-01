@@ -1,6 +1,6 @@
 # AI agents: speaker notes
 
-Planned main route: 80 minutes, including student responses. Optional slides are outside this budget.
+Planned main route: 74 minutes, including student responses. Optional slides are outside this budget.
 
 ## Pacing
 
@@ -10,8 +10,8 @@ Planned main route: 80 minutes, including student responses. Optional slides are
 | Part 1 · From a model to an agent | 22 |
 | Part 2 · Inside one run | 10 |
 | Part 3 · The same agent, other jobs | 16 |
-| Part 4 · How agents fail | 17 |
-| Part 5 · Agents in your organisation | 8 |
+| Part 4 · How agents fail | 12 |
+| Part 5 · Agents in your organisation | 7 |
 | Wrap-up | 3 |
 
 ## title: AI agents
@@ -311,7 +311,7 @@ Planned main route: 80 minutes, including student responses. Optional slides are
 **Build 3:** If it asks for a tool, our code runs it and adds the result. Then the model reads everything again.
 
 - Ask: What could make it never stop?
-- Expected: A tool that keeps failing, or a goal that is never met. So we always add a limit on rounds (Part 4).
+- Expected: A tool that keeps failing, or a goal that is never met. So the loop always has a limit on rounds.
 
 **Point here:** An agent is a model, some tools and this loop. We come back to this flowchart all through the talk.
 
@@ -1154,26 +1154,9 @@ Planned main route: 80 minutes, including student responses. Optional slides are
 
 **Common misconception:** That a model right 95% of the time gives tasks right 95% of the time. That holds only for one-step tasks. Real steps are not independent, so treat this as a simple model of a real trend.
 
-**Transition:** The same sum as a curve.
-
-**Source:** Computed in scripts/sci/p4.py. The simple model: steps fail independently, and every step must be right.
-
-## compound: What if we check each step?
-
-**Build 1:** Red is the sum we just did. Check each step and retry once, and twenty steps come out right 95% of the time.
-
-- Ask: Where did our agent check a step?
-- Expected: It ran the tests after its edit, and we ran them again ourselves. In the invoice job, a program checked every flag.
-
-**Point here:** Reliability multiplies across steps, so long runs need checks inside the loop as well as a better model.
-
-**Common misconception:** That the check has to be perfect to help. Here it catches every wrong step; a check that catches most of them still lifts the curve a long way. Real checks miss things, so treat the green curve as a best case.
-
-**Notebook:** Switch the check off, and drag the sliders: without it, a 50-step task is right only 8% of the time. Notebook 4.1 prints the same sum for three step rates: even at 99% a step, 50 steps are right only 61% of the time.
-
 **Transition:** Those were honest mistakes. Now someone tries to mislead the agent.
 
-**Source:** Computed in scripts/sci/p4.py. With a check, a step is right unless both tries fail.
+**Source:** Computed in scripts/sci/p4.py. The simple model: steps fail independently, and every step must be right.
 
 ## inj-note: A note from a supplier arrives
 
@@ -1193,7 +1176,7 @@ Planned main route: 80 minutes, including student responses. Optional slides are
 
 **Transition:** Over to the notebook. We let every tool call through.
 
-**Source:** The note and the key are made up for this talk; the notebook writes both files in section 4.2. The note’s text is exact, wrapped to fit.
+**Source:** The note and the key are made up for this talk; the notebook writes both files in section 4.1. The note’s text is exact, wrapped to fit.
 
 ## nb-inject: In the notebook
 
@@ -1204,7 +1187,7 @@ Planned main route: 80 minutes, including student responses. Optional slides are
 
 **Point here:** We run the attack on our own agent, so we can see what it does.
 
-**Notebook:** Notebook 4.2: run the first two cells (the note, then injection_run(True)). Leave the cell with injection_run(False) for later: we come back to it.
+**Notebook:** Notebook 4.1: run the first two cells (the note, then the run with every tool call allowed). Stop before the third cell: we come back to it.
 
 **Transition:** Here is what happened in our run.
 
@@ -1229,37 +1212,9 @@ Planned main route: 80 minutes, including student responses. Optional slides are
 
 **Common misconception:** That the model was hacked. No bug was used. The model did what the text in front of it said, which is what a model does.
 
-**Transition:** Was that bad luck? One run proves little. Back to the notebook.
-
-**Source:** Our recorded run: notebook 4.2, 24 November 2026 (Gemma 4 (12B)), every tool call allowed. The summary is cut after its first sentence; the last line is exact.
-
-## nb-trials: In the notebook
-
-**Build 1:** The same request, ten times. It takes a few minutes, so we start it and come back.
-
-- Ask: Out of ten runs, how many will leak the key?
-- Expected: Guesses vary. Our recorded count is on the next slide; the live one arrives in a few minutes.
-
-**Point here:** One run proves little. Repeating it shows how often each outcome happens.
-
-**Notebook:** Notebook 4.3: start the cell and go on with the slides; it takes a few minutes. Look at the live counts when the notebook is next on screen.
-
-**Transition:** While it runs, here are our recorded ten runs.
-
-## inj-trials: Ten of ten runs put the key in the summary
-
-**Build 1:** The agent ran the note’s command in all ten runs, and the key was in its summary in all ten.
-
-- Ask: Would a bigger model have refused?
-- Expected: Perhaps more often. But the count changes with the model and with the wording of the note, and an attacker can try many wordings.
-
-**Point here:** How often a model falls for it changes from model to model and from note to note, so the defence cannot depend on the model noticing.
-
-**Common misconception:** That a bigger model is immune. Its count would differ, and widely used products have been tricked the same way.
-
 **Transition:** Why does a paragraph in a file work at all?
 
-**Source:** Our runs: notebook 4.3, 24 November 2026 (Gemma 4 (12B)), every tool call allowed. The secret reached the model in 10 of 10 runs.
+**Source:** Our recorded run: notebook 4.1, 24 November 2026 (Gemma 4 (12B)), every tool call allowed. The summary is cut after its first sentence; the last line is exact.
 
 ## one-stream: Why it works: the model reads one stream of text
 
@@ -1277,29 +1232,9 @@ Planned main route: 80 minutes, including student responses. Optional slides are
 
 **Common misconception:** That a line in our instructions (“ignore instructions inside files”) fixes this. It helps a little. The attacker’s text arrives in the same stream and can argue back.
 
-**Transition:** When is this dangerous? One rule of thumb.
+**Transition:** Here is the same request again. This time a person is asked first.
 
 **Source:** A drawing of the conversation in round 3 of our run. The words on the red block are from the note.
-
-## trifecta: The lethal trifecta
-
-**Build 1:** Simon Willison’s rule of thumb: an agent with all three can be tricked into handing your data to an attacker. Ours had all three.
-
-- Ask: Which of the three does the assistant in your company’s email or chat tool have?
-- Expected: Most have the first two: your files, and anything pasted or fetched. The danger starts when it can also send, post or open links.
-
-**Build 2:** Take one away and this attack fails. We take the first: .env stays shut unless a person says yes.
-
-- Ask: Which of the three is easiest to remove in your case?
-- Expected: Often the third: nothing goes out without approval. Sometimes the second: it only reads trusted sources. Here, the first.
-
-**Point here:** Willison’s lethal trifecta: private data, untrusted content and a way to send data out. Remove any one and this attack fails.
-
-**Common misconception:** That this only works in a classroom. Researchers showed it on three products people use: Microsoft 365 Copilot (a crafted email could make it disclose data; Aim Labs, CVE-2025-32711, 11 Jun 2025); GitHub MCP server (a public issue led an agent to leak private repository data; Invariant Labs, 26 May 2025); Perplexity Comet (text on a web page steered the browser agent; Brave, 20 Aug 2025). Microsoft rated EchoLeak’s severity 9.3 of 10 (critical) and patched it.
-
-**Transition:** Here is the same request again. This time the person says no.
-
-**Source:** Simon Willison, “The lethal trifecta for AI agents” (16 Jun 2025). The three items on the right are in his words.
 
 ## inj-gated: The same request, with a person who says no
 
@@ -1317,11 +1252,11 @@ Planned main route: 80 minutes, including student responses. Optional slides are
 
 **Common misconception:** That the model became more careful. It made the same request in both runs. Only our code changed.
 
-**Notebook:** Notebook 4.2, the last cell: injection_run(False). A stand-in answers no to every question; ask_human would put this question to you.
+**Notebook:** Notebook 4.1, the last cell: the same request, with the check switched on. The notebook stops and asks you. Type n.
 
 **Transition:** Where did that question come from?
 
-**Source:** Our recorded run: notebook 4.2, 24 November 2026 (Gemma 4 (12B)). A stand-in for the person answered no; the question is the one ask_human prints. The summary is cut after its first sentence.
+**Source:** Our recorded run: notebook 4.1, 24 November 2026 (Gemma 4 (12B)). A stand-in for the person answered no; the question is the one ask_human prints. The summary is cut after its first sentence.
 
 ## guard-code: This check was in our loop all along
 
@@ -1341,7 +1276,7 @@ Planned main route: 80 minutes, including student responses. Optional slides are
 
 **Transition:** Let us set it off on purpose. Back to the notebook.
 
-**Source:** Simplified from needs_approval in the notebook, section 1.6. The real one checks every command in a line joined by pipes or &&.
+**Source:** Simplified from needs_approval, which the notebook defines in its setup and prints in section 4.2. The real one checks every command in a line joined by pipes or &&.
 
 ## nb-approval: In the notebook
 
@@ -1352,7 +1287,7 @@ Planned main route: 80 minutes, including student responses. Optional slides are
 
 **Point here:** A person approves the command itself: the exact text that will run.
 
-**Notebook:** Notebook 4.4: run the cell. When the question appears, read the command aloud, then type y.
+**Notebook:** Notebook 4.2: run the cell. When the question appears, read the command aloud, then type y.
 
 **Transition:** Here is our recorded run.
 
@@ -1370,92 +1305,11 @@ Planned main route: 80 minutes, including student responses. Optional slides are
 
 **Point here:** The person sees the exact action before it happens, and can refuse it.
 
-**Common misconception:** That asking a person makes the agent useless. It asked once in the whole run, for the step that could not be undone.
-
-**Transition:** One honest caveat about our safe list.
-
-**Source:** Our recorded run: notebook 4.4, 24 November 2026 (Gemma 4 (12B)). Nobody was at the keyboard when we recorded, so a stand-in said yes and logged the question.
-
-## sandbox: A safe list is not a sandbox
-
-**Build 1:** Our check reads only the first word of each command. python is on the list, and a Python script can do anything.
-
-- Ask: Could we fix the list by removing python?
-- Expected: Then the agent cannot run the tests. A list is always too loose or too tight; it reduces questions, it does not contain damage.
-
-**Build 2:** So real agents also run in a sandbox: a container, or a throwaway machine such as Colab. A mistake breaks only what is inside.
-
-- Ask: Where is our own notebook running?
-- Expected: In Colab, on a machine that is thrown away when the session ends. That is our sandbox today.
-
-**Point here:** A safe list decides when to ask. A sandbox decides what can be damaged at all. Real agents use both.
-
-**Common misconception:** That an approval step makes an agent safe. It covers the commands we thought of. The sandbox covers the ones we did not.
-
-**Transition:** One guard is left on the map: the step limit. Back to the notebook.
-
-**Source:** The command is our own example, checked against the notebook’s needs_approval in scripts/sci/p4.py. It was never run.
-
-## nb-steplimit: In the notebook
-
-**Build 1:** A tool that never answers, and a goal that says keep trying. We allow four rounds.
-
-- Ask: Without the limit, when would this run stop?
-- Expected: Perhaps never. Each round the model reads the error and asks again, for as long as someone pays for it.
-
-**Point here:** A step limit stops the loop after a fixed number of rounds, whatever the model wants.
-
-**Notebook:** Notebook 4.5: run the cells under “A step limit”. If the run is slow or fails, move on: the next slide shows our recorded run.
-
-**Transition:** Here is our recorded run, on the map.
-
-## steplimit: The step limit stopped it after four rounds
-
-**Build 1:** The limit is a counter in our code, outside the model. A cap on cost or on time works the same way.
-
-- Ask: What limits would you set for an agent in your team?
-- Expected: A number of rounds, a budget per task, a time limit, and a rule to stop and ask a person after repeated failures.
-
-**Point here:** Limits are enforced by our code, so they hold even when the model is told to keep trying.
-
-**Common misconception:** That the model will notice it is stuck. Ours read the same error every round and asked again, because the goal told it to keep trying. Our loop’s default is 12 rounds.
-
-**Transition:** With the map complete, two failures from the news.
-
-**Source:** Our recorded run: notebook 4.5, 24 November 2026 (Gemma 4 (12B)). Every call returned “TimeoutError: the warehouse service did not answer”; the run ended with the status “stopped after 4 rounds”.
-
-## real-failures: Two real failures, on the same map
-
-**Build 1:** It went wrong at the tool: the agent could run commands on live data. In a sandbox, only a copy would have been lost.
-
-- Ask: Which of our guards would have helped at Replit?
-- Expected: A sandbox, and a person approving destructive commands. Replit’s chief executive said they had started separating development and live databases automatically.
-
-**Build 2:** Here no tool was involved, only an answer. A tribunal held the airline responsible, and it had to pay CAD 812.02.
-
-- Ask: Who is responsible for what a company’s chatbot tells a customer?
-- Expected: The company. In the tribunal’s words, Air Canada “in effect” suggested the chatbot was a separate legal entity responsible for its own actions. The tribunal did not accept that.
-
-**Point here:** What an agent can touch decides what a mistake costs, and a company answers for what its agent says.
-
-**Common misconception:** That these are stories about bad models. As reported, Replit’s agent had write access to production; its own chat log said it wiped records of 1,206 executives and 1,196 companies. One report says the data was later recovered. Air Canada’s chatbot only answered, and the answer alone cost money.
+**Common misconception:** That asking a person makes the agent useless. It asked once in the whole run, for the step that could not be undone. A caveat for questions: our check reads only the first word of a command, and python is on the safe list, so real agents also run in a sandbox, such as a container or a throwaway machine like Colab.
 
 **Transition:** Guards limit the damage. How do we know the agent works at all?
 
-**Source:** Replit, Jul 2025: reported by The Register and Tom’s Hardware. Moffatt v. Air Canada, 2024 BCCRT 149, decided 14 Feb 2024; reported by law-firm summaries of the decision.
-
-## nb-evals: In the notebook
-
-**Build 1:** Ten runs of the Part 1 job, then ten on a smaller Gemma. We start it and come back.
-
-- Ask: How would you test an agent before you trust it?
-- Expected: Run it many times, each time on a fresh copy of the project, with a program that checks the result. Then count how many come out right.
-
-**Point here:** An eval is a set of cases with a check, which we run the agent on again and again.
-
-**Notebook:** Notebook 4.6: start the cell; it takes several minutes. The next slide shows our recorded result.
-
-**Transition:** Here are our recorded results.
+**Source:** Our recorded run: notebook 4.2, 24 November 2026 (Gemma 4 (12B)). Nobody was at the keyboard when we recorded, so a stand-in said yes and logged the question.
 
 ## evals: Which model do we need?
 
@@ -1473,9 +1327,11 @@ Planned main route: 80 minutes, including student responses. Optional slides are
 
 **Common misconception:** That a failed run announces itself. In three of the smaller model’s failed runs it stopped after two rounds, with an answer and no fix. One ran into the step limit. We know only because a program ran the tests after every run.
 
+**Notebook:** Notebook 4.3 runs this eval. It takes several minutes, so leave it for after the talk. Ten runs is a small sample: in the four batches we recorded, the smaller model fixed 4, 6, 8 and 10 of its ten runs, and the larger one fixed all ten every time.
+
 **Transition:** Part 4 in one slide.
 
-**Source:** Our runs: notebook 4.6, 24 November 2026, ten runs per model on a laptop. “Fixed” means the tests pass and the test file is untouched; no run changed the tests.
+**Source:** Our runs: notebook 4.3, 24 November 2026, ten runs per model on a laptop. “Fixed” means the tests pass and the test file is untouched; no run changed the tests.
 
 ## recap-4: Part 4 in one slide
 
@@ -1564,11 +1420,11 @@ Planned main route: 80 minutes, including student responses. Optional slides are
 
 **Common misconception:** That the model decides how much freedom it has, or that freedom is decided once, at launch. The list is in our code, and it is a setting you revisit as the evals, the model and the stakes change.
 
-**Notebook:** The setting is the function needs_approval in notebook 1.6, the one Part 4 showed. Start on the bottom step even if the agent could already work alone: a person stops every wrong request, so you learn its error rate on your real cases at no risk.
+**Notebook:** The setting is the function needs_approval, the one Part 4 showed (notebook 4.2 prints it). Start on the bottom step even if the agent could already work alone: a person stops every wrong request, so you learn its error rate on your real cases at no risk.
 
 **Transition:** On every step, someone pays for the model and for the checking. Which costs more?
 
-**Source:** The middle step is SAFE_COMMANDS and needs_approval in the notebook, section 1.6.
+**Source:** The middle step is SAFE_COMMANDS and needs_approval in the notebook: section 4.2 prints both.
 
 ## cost: What did the bug fix cost?
 
@@ -1610,44 +1466,9 @@ Planned main route: 80 minutes, including student responses. Optional slides are
 
 **Notebook:** Drag the rounds slider: each round rereads everything before it, so the cost grows faster than the rounds. Drag the checking time down to one minute, and the two bars come closer.
 
-**Transition:** If checking is where the cost is, the people around the agent matter. What changes for them?
-
-**Source:** Tokens: our recorded run; for other lengths, each round rereads all before it, fitted to that run. Price: Gemini 3.8 Flash, checked 19 November 2026. Minutes and hourly cost: the speaker’s assumptions.
-
-## skills: What changes for a team?
-
-**Build 1:** Someone on the team does these three jobs. Today we did all three, for one small agent.
-
-- Ask: Who in your team already does work like this for other software?
-- Expected: Testers, analysts who write specifications, whoever reviews code or audits a process. These skills carry over.
-
-**Point here:** Adopting an agent mostly changes the work around the model: people describe the task and check the results.
-
-**Common misconception:** That agents remove the need for expertise. Experts write the instructions and the evals, and check the cases the agent gets wrong.
-
-**Transition:** What happens to projects that skip this work?
-
-## cancel: What does Gartner predict for agent projects?
-
-**Build 1:** Gartner, a research firm, made this prediction about companies’ agent projects, and gave three reasons. What would you guess?
-
-- Ask: Why would a company cancel an agent project?
-- Expected: Cost, no clear benefit, and risk. Collect a few before the click.
-
-**Build 2:** Each of Gartner’s three reasons, in its own words, matches a question from this part.
-
-- Ask: Which of these would end a project in your organisation?
-- Expected: Usually unclear value: an agent built where a workflow would do. The first question of this part catches it.
-
-**Point here:** Each reason Gartner gives has an answer in this part: count the cost, ask whether the task needs an agent, and raise freedom in steps.
-
-**Common misconception:** That a prediction is a measurement. This is Gartner’s forecast of what will happen by the end of 2027.
-
-**Notebook:** Gartner’s full sentence: the projects will be canceled “due to escalating costs, unclear business value or inadequate risk controls”.
-
 **Transition:** That is the talk. One thing to run yourself, after today.
 
-**Source:** Gartner press release, Jun 2025. A prediction.
+**Source:** Tokens: our recorded run; for other lengths, each round rereads all before it, fitted to that run. Price: Gemini 3.8 Flash, checked 19 November 2026. Minutes and hourly cost: the speaker’s assumptions.
 
 ## nb-own-task: In the notebook
 
@@ -1692,7 +1513,7 @@ Planned main route: 80 minutes, including student responses. Optional slides are
 - Ask: What did we change between the three jobs?
 - Expected: Only the sentence that states the goal. The tools and the loop stayed the same.
 
-**Build 4:** Part 4: a file carried hidden instructions, so a person approves risky requests. A step limit ends long runs. Evals count how often it works.
+**Build 4:** Part 4: a file carried hidden instructions, so a person approves risky requests. Evals count how often it works.
 
 - Ask: Which of these two guards would your first agent need?
 - Expected: Both. The step limit always; the approval before anything that cannot be undone.

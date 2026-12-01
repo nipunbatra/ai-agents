@@ -24,13 +24,13 @@ const qr=(k,color=COL.ink)=>`<svg viewBox="-2 -2 ${Q[k].size+4} ${Q[k].size+4}" 
 // ---------------------------------------------------------------------------------------- the talk on one map
 // One build per part: the boxes that part was about, tagged with the part's name. The two guards appear with Part 4.
 const SUM=[{hi:['ask','tool'],here:{ask:'',tool:'Part 1'}},{hi:['model','result'],here:{model:'Part 2',result:''}},{hi:'goal',here:'Part 3'},
- {hi:['gate','limit'],here:{gate:'Part 4',limit:'Part 4'},guards:true},{hi:['gate','answer'],here:{gate:'',answer:'Part 5'},guards:true}];
+ {hi:'gate',here:'Part 4',guards:true},{hi:['gate','answer'],here:{gate:'',answer:'Part 5'},guards:true}];
 S_('summary','wrap','The whole talk, on one loop',{builds:5,
  body:SUM.map((o,i)=>only(String(i+1),loopMap({...o,alt:`The agent loop as a flowchart, with the boxes of Part ${i+1} highlighted`}))).join(''),
  lines:['Part 1: the model writes a request and our code runs the tool, again and again, until the model stops asking.',
   'Part 2: each round the model rereads the whole conversation, which only grows. To remember across runs, it writes notes to a file.',
   'Part 3: the same loop, given a new goal, tidied a folder and checked invoices. Real products run this loop too.',
-  'Part 4: a file carried hidden instructions, so a person approves risky requests. A step limit ends long runs. Evals count how often it works.',
+  'Part 4: a file carried hidden instructions, so a person approves risky requests. Evals count how often it works.',
   'Part 5: if the steps are fixed, write a workflow. Otherwise give an agent freedom in steps, and count the person who checks.'],
  ask:['Who runs the tool: the model, or our code?','What does the model remember from one run to the next?','What did we change between the three jobs?','Which of these two guards would your first agent need?','Which box costs the most?'],
  expected:['Our code. The model only writes the request.','Nothing, unless something was written to a file that the next run reads.','Only the sentence that states the goal. The tools and the loop stayed the same.',

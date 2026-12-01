@@ -11,14 +11,14 @@ export * from './stage.js';
 
 export const meta={
  id:'ai-agents',kicker:'IITGN-X',title:'AI agents',series:'IITGN-X Residency Program',
- subtitle:'Language models that use tools in a loop',date:'3 December 2026',minutes:80,
+ subtitle:'Language models that use tools in a loop',date:'3 December 2026',minutes:74,
  sections:[
   {id:'open',title:'Opening',minutes:4},
   {id:'what',title:'Part 1 · From a model to an agent',minutes:22},
   {id:'engine',title:'Part 2 · Inside one run',minutes:10},
   {id:'work',title:'Part 3 · The same agent, other jobs',minutes:16},
-  {id:'risk',title:'Part 4 · How agents fail',minutes:17},
-  {id:'adopt',title:'Part 5 · Agents in your organisation',minutes:8},
+  {id:'risk',title:'Part 4 · How agents fail',minutes:12},
+  {id:'adopt',title:'Part 5 · Agents in your organisation',minutes:7},
   {id:'wrap',title:'Wrap-up',minutes:3},
   {id:'optional',title:'Appendix · More depth',minutes:0},
  ]};
