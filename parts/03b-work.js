@@ -5,7 +5,7 @@
 // the real jobs, the zones) and the recap of Part 3. More jobs are in the appendix (parts/08 and 09), drawn by job().
 // Numbers: data/p3a.json and data/p3b.json (scripts/sci/p3a.py, p3b.py: rows of plan/research/verified.md), and
 // data/apps.json (scripts/sci/apps.py: the map). Nothing here is read from a run except the model's name.
-import {S_,recap,chap,css,esc,num,big,word,kY,kA,kT,kG,kR,data,need,illo,iconHTML,
+import {S_,offRoute,recap,chap,css,esc,num,big,word,kY,kA,kT,kG,kR,data,need,illo,iconHTML,
  label,line,arrow,gat,gonly,fig,COL,chip,widget,register,loopStrip} from '../kit.js';
 
 const A=need(await data('p3a'),'swe','klarna'),B=need(await data('p3b'),'evolve','clinic','kisan');
@@ -224,11 +224,11 @@ S_('stakes-map','work','How much freedom should each job get?',{builds:4,
  expected:['Fixing a test: bottom right. The tests check it in seconds, and one line is easy to change back. Paying an invoice: the match is easy to check, but money leaves, so top right.',
   'A file in the wrong folder can be moved back. A payment to the wrong supplier is hard to get back. So the agent may write the report, and a person approves the payment.',
   `Common moves: customer support higher, because a wrong promise binds the company; deep research further right, because its key claims can be spot-checked. Coding agents sit above our own test fix: the check is the same, but a merge reaches real users. The grey points are the appendix’s jobs and two more. One of those, farm advisory, is already large: the government’s Kisan e-Mitra chatbot has answered more than ${K.answered_lakh} lakh farmer questions in ${K.languages} languages (PIB, ${K.date}).`,
-  `Most operational work lands top right: ${word(nApprove)} of the ${word(nJobs)} jobs here. Let the agent do the work, with approval before the step that cannot be undone. Part 5 starts there.`],
+  `Most operational work lands top right: ${word(nApprove)} of the ${word(nJobs)} jobs here. Let the agent do the work, with approval before the step that cannot be undone.`],
  point:'Two questions set how much freedom a job gets: how cheaply can its result be checked, and what does a mistake cost?',
  misconception:'That a more capable model moves a job to the bottom right. A better model makes fewer mistakes. What a mistake costs, and how hard the result is to check, stay the same.',
  demo:'Click a point to read why it sits there; click it again to hide the line. The positions are the speaker’s judgement, not measurements: invite the room to move them.',
- transition:'Part 3 in one slide.',
+ transition:'Even in the right corner, agents fail. Part 4 shows how.',
  source:'Positions: the speaker’s judgement, for discussion (data/apps.json). The zones split each axis at its middle.'});
 
 recap(3,[`${kA('One agent')} did three jobs.`,
@@ -242,3 +242,6 @@ recap(3,[`${kA('One agent')} did three jobs.`,
   expected:'Most land top right: the agent can do the work if a person approves the step that cannot be undone. That is where Part 5 begins.',
   point:'How much an agent may do alone depends on two things: how cheaply its result can be checked, and what a mistake costs.',
   transition:'Even in the right corner, agents fail. Part 4 shows how.'});
+
+// Off the main route since 2 December (the speaker asked for a much shorter second half). Remove an id to put it back.
+offRoute('recap-3');

@@ -11,14 +11,14 @@ export * from './stage.js';
 
 export const meta={
  id:'ai-agents',kicker:'IITGN-X',title:'AI agents',series:'IITGN-X Residency Program',
- subtitle:'Language models that use tools in a loop',date:'3 December 2026',minutes:74,
+ subtitle:'Language models that use tools in a loop',date:'3 December 2026',minutes:64,
  sections:[
   {id:'open',title:'Opening',minutes:4},
   {id:'what',title:'Part 1 · From a model to an agent',minutes:22},
   {id:'engine',title:'Part 2 · Inside one run',minutes:10},
-  {id:'work',title:'Part 3 · The same agent, other jobs',minutes:16},
-  {id:'risk',title:'Part 4 · How agents fail',minutes:12},
-  {id:'adopt',title:'Part 5 · Agents in your organisation',minutes:7},
+  {id:'work',title:'Part 3 · The same agent, other jobs',minutes:15},
+  {id:'risk',title:'Part 4 · How agents fail',minutes:7},
+  {id:'adopt',title:'Part 5 · Agents in your organisation',minutes:3},
   {id:'wrap',title:'Wrap-up',minutes:3},
   {id:'optional',title:'Appendix · More depth',minutes:0},
  ]};
@@ -95,6 +95,10 @@ export function S_(id,section,title,o){
   notes:{ask:o.ask,expected:o.expected,point:o.point||'',misconception:o.misconception||'',transition:o.transition||'',demo:o.demo||''},
   source:o.source||'',optional:!!o.optional});
 }
+/** Take finished slides off the main route without deleting them: offRoute('recap-3','evals'). They stay where they
+ are, marked “optional extension”, and show with ?all and in the reading and print views. To put one back on the
+ route, remove its id from the call. */
+export const offRoute=(...ids)=>{for(const id of ids){const s=slides.find(x=>x.id===id);if(!s)throw new Error('offRoute: no slide '+id);s.optional=true;}};
 /** An appendix slide: off the main route, shown with ?all and in the reading and print views. */
 export const O=(id,title,o)=>S_(id,'optional',title,{...o,optional:true,lines:o.lines||o.ask});
 

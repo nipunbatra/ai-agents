@@ -3,7 +3,7 @@
 // (notebook 4.1), and why that works. The same request with a person who says no, and the check that asked: it was in
 // our loop all along. A risky command a person allows (4.2). An eval on two model sizes (4.3, run after the talk).
 // Recorded runs: data/traces.json. Computed and published facts: data/p4.json (scripts/sci/p4.py).
-import {S_,cols,at,only,data,need,css,esc,word,Word,num,big,kY,kT,kR,kG,
+import {S_,offRoute,cols,at,only,data,need,css,esc,word,Word,num,big,kY,kT,kR,kG,
  fig,label,line,arrow,path,dot,gat,gonly,panel,COL,MUTED,icon,iconHTML,chip,loopMap,
  widget,register,slider,nb,nbRun,partBreak,recap,chap,
  editor,term,tree,toolCall,toolBack,says,request,loopStrip,firstSentence} from '../kit.js';
@@ -94,13 +94,13 @@ const slot=html=>`<div class="state-slot">${html}</div>`;
 /** The loop map with one line under it: the box in question, and what happened there. */
 const onMap=(map,ic,col,what)=>`<div class="p4-map">${loopMap(map)}<p class="p4-what">${iconHTML(ic,col,30)}<span>${what}</span></p></div>`;
 
-partBreak(4,'How agents fail','Our agent fixed a test, tidied a folder and checked invoices. Now we break it, and add what stops each failure.',
- ['Small errors add up','A file with hidden instructions','A person approves risky commands','An eval on two models'],
+partBreak(4,'How agents fail','Our agent fixed a test, tidied a folder and checked invoices. Now we break it, and add what stops the damage.',
+ ['A file with hidden instructions','A person who can say no','An eval on two models'],
  {img:'part-risk.jpg',alt:'Illustration: a small helper at a desk with a torn task card, an envelope on a hook, and a person with a hand on a stop button',nb:nb('nb-4-1'),
   line:'Key question: what must be in place before an agent touches anything that matters?',
   ask:'Has software ever done something you did not mean it to? What stopped the damage?',
   expected:'Autocorrect, an email to the wrong list, a script that deleted files. Usually an undo, a backup, or a person who noticed in time.',
-  transition:'Start with a little arithmetic.',source:'Illustration: generated (Gemini image model).'});
+  transition:'It starts with a note in the inbox.',source:'Illustration: generated (Gemini image model).'});
 
 // ---------------------------------------------------------------------------------------- small errors add up
 chap('Small errors add up','');
@@ -175,7 +175,7 @@ nbRun('nb-inject','risk','4.1','A file with hidden instructions',{
    'Into an email, a ticket or a chat channel, perhaps back to the supplier. The key travels with it.'],
   point:'Text inside a file changed what the agent did: it ran a command we never asked for and put a secret in its answer.',
   misconception:'That the model was hacked. No bug was used. The model did what the text in front of it said, which is what a model does.',
-  transition:'Why does a paragraph in a file work at all?',
+  transition:'Here is the same request again. This time a person is asked first.',
   source:`Our recorded run: notebook 4.1, ${RUN}, every tool call allowed. The summary is cut after its first sentence; the last line is exact.`});
 }
 
@@ -225,7 +225,7 @@ nbRun('nb-inject','risk','4.1','A file with hidden instructions',{
   point:'The model fell for the note again. The secret stayed safe because our code asked a person before it touched the file.',
   misconception:'That the model became more careful. It made the same request in both runs. Only our code changed.',
   demo:'Notebook 4.1, the last cell: the same request, with the check switched on. The notebook stops and asks you. Type n.',
-  transition:'Where did that question come from?',
+  transition:'A person limits the damage. How do we know the agent works at all?',
   source:`Our recorded run: notebook 4.1, ${RUN}. A stand-in for the person answered no; the question is the one ask_human prints. The summary is cut after its first sentence.`});
 }
 
@@ -323,7 +323,7 @@ chap('4.3','Evals');
   misconception:quit.length?`That a failed run announces itself. In ${word(quit.length)} of the smaller model’s failed runs it stopped after ${Number.isInteger(quitR)?word(quitR):`about ${Math.round(quitR)}`} rounds, with an answer and no fix.${limit?` ${Word(limit)} ran into the step limit.`:''} We know only because a program ran the tests after every run.`
    :'That one good run shows an agent works. Only the count over many runs does.',
   demo:'Notebook 4.3 runs this eval. It takes several minutes, so leave it for after the talk. Ten runs is a small sample: in the four batches we recorded, the smaller model fixed 4, 6, 8 and 10 of its ten runs, and the larger one fixed all ten every time.',
-  transition:'Part 4 in one slide.',
+  transition:'Part 5: what does all this cost?',
   source:`Our runs: notebook 4.3, ${T.date_text}, ${word(N)} runs per model on a laptop. “Fixed” means the tests pass and the test file is untouched${EV.some(m=>m.touched_tests)?'':'; no run changed the tests'}.`});
 }
 
@@ -337,3 +337,7 @@ recap(4,[`Small errors ${kR('add up')} over many steps.`,
   ask:'Before this agent worked on your team’s real files, which line of the card would you change?',
   expected:'Guardrails: run it in a sandbox, on a copy. And the person line: who reads the evals after every change.',
   point:'The failures of this part map onto the bottom three lines of the card.',transition:'Part 5: agents in your organisation.'});
+
+// Off the main route since 2 December (the speaker asked for a much shorter second half): Part 4 is now the one
+// attack, the person who says no, and the eval. Remove an id to put its slide back.
+offRoute('compound-q','one-stream','guard-code','nb-approval','approval','recap-4');

@@ -3,7 +3,7 @@
 // context short, and the instructions we wrote in plain English. Then memory: a run's conversation is thrown away, so
 // the agent writes NOTES.md in one run (notebook 2.2) and reads it at the start of the next.
 // Every number, command and model sentence is from the recorded runs: data/traces.json (scripts/sci/traces.py).
-import {S_,request,at,only,data,need,css,esc,word,num,big,
+import {S_,request,at,only,data,need,css,esc,word,num,big,widget,register,
  fig,label,line,gat,gonly,COL,MUTED,iconHTML,chip,nb,nbRun,partBreak,recap,chap,
  editor,term,tree,toolCall,says,statement,loopStrip,isTest,firstSentence,hl} from '../kit.js';
 
@@ -43,6 +43,40 @@ css(`.p2-walk{display:grid;grid-template-columns:1fr 1.4fr;gap:30px;align-items:
 .p2-cmd .term .type{display:inline;white-space:pre-wrap;overflow-wrap:anywhere;width:auto;max-width:none;animation:none}
 .p2-hit{font-weight:700;color:#fff;background:#245EDBB3;border-radius:5px;padding:1px 4px}
 .p2-kB{color:var(--data);font-weight:700}
+.p2-rr{position:relative;width:100%;container-type:inline-size}.p2-rr svg{touch-action:auto}
+.p2-hit{cursor:pointer}.p2-col{opacity:0;transition:opacity .15s ease}.p2-col.on{opacity:.1}
+.p2-rq{--u:calc(100cqw/1152);position:absolute;z-index:5;left:0;right:0;top:calc(var(--u)*-58);height:calc(var(--u)*358);display:flex;flex-direction:column;overflow:hidden;
+ background:#fff;border:calc(var(--u)*2) solid #C9D0D8;border-radius:calc(var(--u)*14);box-shadow:0 calc(var(--u)*10) calc(var(--u)*34) #14171F24;padding:calc(var(--u)*7) calc(var(--u)*12) calc(var(--u)*8);font-size:calc(var(--u)*14)}
+.p2-rq.pretty{height:calc(var(--u)*494)}
+.p2-rq[hidden]{display:none}
+.p2-rq .hd{flex:none;display:flex;align-items:center;gap:.9em;height:2.36em;padding-bottom:.3em}
+.p2-rq .rn{font-size:1.36em;font-weight:700;color:var(--ink);white-space:nowrap}.p2-rq .sub{font-size:1.22em;color:#374151;margin-left:-.3em;white-space:nowrap}.p2-rq .sp{flex:1}
+.p2-rq button,.p2-rq .nt{font:650 1em/1 var(--font);cursor:pointer}
+.p2-rq .seg{display:flex;border:calc(var(--u)*1.5) solid #B8BFC7;border-radius:999px;overflow:hidden}
+.p2-rq .seg button{border:0;background:#fff;color:var(--muted);padding:.42em .85em;white-space:nowrap}.p2-rq .seg button.on{background:var(--data);color:#fff}
+.p2-rq .nt{display:block;border:calc(var(--u)*1.5) solid #B8BFC7;border-radius:999px;background:#fff;color:#374151;padding:.42em .85em;white-space:nowrap;text-decoration:none}.p2-rq .nt:hover{background:#EEF1F4}
+.p2-rq .step{display:flex;gap:.4em}
+.p2-rq .step button{border:calc(var(--u)*1.5) solid var(--data);border-radius:999px;background:var(--data);color:#fff;padding:.42em 1em;white-space:nowrap}
+.p2-rq .step button:hover{background:#1B4BB5}.p2-rq .step button:disabled{opacity:.3;cursor:default;background:var(--data)}
+.p2-rq .tot{font-size:1.36em;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;min-width:6.4em;text-align:right;white-space:nowrap}
+.p2-rq .x{display:block;width:1.5em;height:1.5em;padding:0;border:0;border-radius:50%;background:#EEF1F4;color:#374151;font-weight:400;font-size:1.3em}
+.p2-rq .rows{position:relative;flex:1;min-height:0;overflow-x:hidden;overflow-y:auto;scrollbar-width:thin;font-family:SFMono-Regular,Menlo,Consolas,monospace;line-height:calc(19/14)}
+.p2-rq .row{display:flex;align-items:baseline;gap:.9em;border-left:.4em solid #245EDB47;padding:0 .5em 0 .55em;color:#6B7280}
+.p2-rq .row[data-g]:not(.new):not(.open) .t{opacity:.66}.p2-rq .a,.p2-rq .s{color:var(--ink)}.p2-rq .k{color:#4B5563}
+.p2-rq .row[hidden]{display:none}.p2-rq .row.end{border-left-color:transparent;color:var(--muted)}
+.p2-rq .row.new{border-left-color:var(--data);background:#245EDB14;animation:p2-in .22s ease both}
+.p2-rq .t{flex:1;min-width:0}.p2-rq .ln{display:block;padding-left:calc(var(--i)*1ch + 2ch);text-indent:-2ch;white-space:pre-wrap;overflow-wrap:anywhere}
+.p2-rq .b,.p2-rq .c{display:none}.p2-rq .row.lastv .cm{display:none}
+.p2-rq.compact .row.m{padding-left:1.75em}.p2-rq.compact .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p2-rq.compact .row.open .a{display:none}.p2-rq.compact .row.open .b{display:block}.p2-rq.compact .row.open .t{white-space:normal}
+.p2-rq.pretty .a{display:none}.p2-rq.pretty .b{display:block}
+.p2-rq .row.top.open .a,.p2-rq .row.top.open .b{display:none}.p2-rq .row.top.open .c{display:block}
+.p2-rq .row.open{background:#FFF8E1;border-left-color:var(--noise)}
+.p2-rq.compact .row[data-g],.p2-rq .row.top{cursor:pointer}.p2-rq.compact .row[data-g]:not(.open):hover,.p2-rq .row.top:not(.open):hover{background:#245EDB24}
+.p2-rq .n{flex:none;font:650 .93em/1 var(--font);white-space:nowrap}.p2-rq .row.new .n{color:var(--data)}
+.p2-rq b,.p2-rq .rb{font-weight:700}.p2-rq .r-system{color:#4B5563}.p2-rq .r-user{color:var(--noise)}.p2-rq .r-assistant{color:var(--q)}.p2-rq .r-tool{color:var(--p)}
+@keyframes p2-in{from{opacity:0;transform:translateY(-.3em)}}
+@media(prefers-reduced-motion:reduce){.p2-rq .row.new{animation:none}}
 @media(max-width:760px){.reading .p2-walk,.reading .p2-walk.even,.reading .p2-why,.reading .p2-runs{grid-template-columns:minmax(0,1fr)}
  .reading .p2-why p,.reading .p2-run .it,.reading .p2-ask .req{font-size:18px}.reading .p2-why>div{min-height:0}}`);
 
@@ -62,21 +96,118 @@ const added=RD.map((v,i)=>v-(RD[i-1]||0)),NEW=added.at(-1);
 const result=s=>!s?'the result of its last request':isTest(s)?'the test output':s.name==='bash'?`what <span class="mono">${esc(s.args.command)}</span> printed`:
  s.name==='read_file'?`the text of <span class="mono">${esc(s.args.path)}</span>`:'a short note that the file was changed';
 {
- const W=1152,base=292,mh=226,pitch=W/N,bw=Math.min(104,pitch*.62),sc=v=>v/LAST*mh,room=Math.floor((pitch-6)/9.7);
+ const W=1152,base=292,H=base+90,mh=226,pitch=W/N,bw=Math.min(104,pitch*.62),sc=v=>v/LAST*mh,room=Math.floor((pitch-6)/9.7);
  const fit=t=>t.length>room?t.slice(0,room-1)+'…':t,mono=(x,y,t,o)=>label(x,y,esc(fit(t)),o).replace('<text ',`<text style="font-family:${MONO}" `);
  const what=s=>s.name==='bash'?(isTest(s)?'pytest':s.args.command):String(s.args.path||'');
  let g=line(0,base,W,base,{stroke:'#D5DAE0',w:2})+
   `<rect x="0" y="4" width="22" height="22" rx="4" fill="${BLUE}"/>`+label(32,22,'new this round',{size:20,fill:COL.ink})+
-  `<rect x="0" y="36" width="22" height="22" rx="4" fill="${BLUE}" opacity=".28"/>`+label(32,54,'read again',{size:20,fill:COL.ink})+label(0,90,'a token is a word, or a piece of one',{size:18,fill:MUTED});
+  `<rect x="0" y="36" width="22" height="22" rx="4" fill="${BLUE}" opacity=".28"/>`+label(32,54,'read again',{size:20,fill:COL.ink})+label(0,90,'a token is a word, or a piece of one',{size:18,fill:MUTED}),live='';
  RD.forEach((v,i)=>{const x=i*pitch+(pitch-bw)/2,cx=x+bw/2,steps=S.filter(s=>s.round===i);let y=base,b='';
   added.slice(0,i+1).forEach((d,j)=>{const h=sc(Math.max(0,d));y-=h;b+=`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(1,h-2).toFixed(1)}" rx="3" fill="${BLUE}"${j<i?' opacity=".28"':''}/>`;});
   b+=label(cx,y-12,big(v),{size:25,anchor:'middle',fill:COL.ink,weight:700})+label(cx,base+31,`Round ${i+1}`,{size:22,anchor:'middle',fill:COL.ink,weight:650});
   if(!i)b+=label(cx,base+57,'instructions, tools,',{size:17,anchor:'middle',fill:'#374151'})+label(cx,base+79,'our request',{size:17,anchor:'middle',fill:'#374151'});
   else if(steps.length)b+=mono(cx,base+57,'+ '+steps[0].name,{size:17,anchor:'middle',fill:COL.target,weight:650})+
    mono(cx,base+79,steps.length>1?`and ${steps.length-1} more`:what(steps[0]),{size:16,anchor:'middle',fill:'#374151'});
-  g+=label(cx,base+31,`Round ${i+1}`,{size:22,anchor:'middle',fill:'#B8BFC7'})+(i?gat(Math.min(i+1,4),b):b);});
+  // behind the labels, a tint for the round whose messages are showing; on top, the area that listens for the pointer
+  b=`<rect class="p2-col" x="${(i*pitch+4).toFixed(1)}" y="${base+8}" width="${(pitch-8).toFixed(1)}" height="80" rx="10" fill="${BLUE}"/>`+b;
+  const hit=`<rect class="p2-hit" data-r="${i+1}" x="${(i*pitch).toFixed(1)}" y="0" width="${pitch.toFixed(1)}" height="${H}" fill="transparent"/>`;
+  g+=label(cx,base+31,`Round ${i+1}`,{size:22,anchor:'middle',fill:'#B8BFC7'})+(i?gat(Math.min(i+1,4),b):b);
+  live+=i?gat(Math.min(i+1,4),hit):hit;});
+ const ALT=`Tokens the model read in each of the ${word(N)} rounds: ${RD.map(big).join(', ')}. Each bar holds everything in the bar before it, plus one new piece.`;
+
+ // Point at a bar to see what our code sent in that round (a click keeps the panel open; Prev and Next step): the body of the
+ // request, laid out as JSON and made to be read, with the messages as the notebook kept them (data/traces.json: agent.messages,
+ // tools, settings). The messages of earlier rounds stay where they were and the two new ones arrive at the end. The
+ // panel scrolls, a switch shows one line for each message, and a link opens the whole request in a new tab (round.html).
+ const MS=need(A,'messages').messages.slice(0,-1),MENU=need(T,'tools').tools,SET=need(T,'settings').settings,MID=T.model_id;
+ if(MS.length!==2*N)throw new Error('Slide 2.1 pairs each request with its result, and needs one tool call per round');
+ /** JSON on one line, spaced the way Python prints it. */
+ const dump=v=>Array.isArray(v)?`[${v.map(dump).join(', ')}]`:v&&typeof v==='object'?`{${Object.entries(v).map(([k,x])=>`${JSON.stringify(k)}: ${dump(x)}`).join(', ')}}`:JSON.stringify(v);
+ /** The same, shortened for the one-line view, with an ellipsis wherever something is left out: an id keeps four
+ characters, "type": "function" goes, and so does the middle of pytest's long rules and padding. */
+ const brief=(v,k='')=>typeof v==='string'&&/(^|_)id$/.test(k)?JSON.stringify(v.slice(0,4)+'…'):Array.isArray(v)?`[${v.map(x=>brief(x)).join(', ')}]`:
+  v&&typeof v==='object'?`{${Object.entries(v).map(([q,x])=>q==='type'&&x==='function'?'…':`${JSON.stringify(q)}: ${brief(x,q)}`).join(', ')}}`:
+  JSON.stringify(v).replace(/([=_-])\1{9,}/g,'$1$1…$1$1').replace(/ {6,}/g,' … ');
+ /** Escaped for HTML, with the role in its colour (the one-line view). */
+ const mark=t=>esc(t).replace(/(&quot;role&quot;: )&quot;(\w+)&quot;/,'$1<b class="r-$2">&quot;$2&quot;</b>');
+ /** One line of the pretty view, `i` characters in; a long line wraps under itself. */
+ const ln=(i,h)=>`<span class="ln" style="--i:${i}">${h}</span>`;
+ const key=k=>`<span class="k">${esc(JSON.stringify(k))}</span>: `;
+ /** A value in JSON's layout, as lines, made to be read: a string is shown as its own text, so a line break in it is
+ a new line (under where the string began) and a quote inside it has no backslash. */
+ const say=(v,ind,k,post,out=[])=>{const pre=k===null?'':key(k),w=k===null?0:JSON.stringify(k).length+2;
+  if(typeof v==='string'){const ls=v.split('\n'),cls=k==='role'?`s rb r-${v}`:'s';
+   ls.forEach((l,n)=>out.push(ln(n?ind+w+1:ind,`${n?'':pre+'"'}<span class="${cls}">${esc(l)||'​'}</span>${n===ls.length-1?'"'+post:''}`)));}
+  else if(v&&typeof v==='object'){const arr=Array.isArray(v),it=arr?v.map(x=>[null,x]):Object.entries(v);
+   out.push(ln(ind,pre+(arr?'[':'{')));it.forEach(([q,x],n)=>say(x,ind+2,q,n<it.length-1?',':'',out));out.push(ln(ind,(arr?']':'}')+post));}
+  else out.push(ln(ind,`${pre}<span class="s">${esc(JSON.stringify(v))}</span>${post}`));
+  return out;};
+ // the request body around the messages: one line, pretty with the menu folded, and pretty with the menu in full
+ const names=MENU.map(t=>t.name).join(', '),opts=Object.entries(SET).map(([k,v])=>`${JSON.stringify(k)}: ${JSON.stringify(v)}`);
+ const first=[ln(0,'{'),...say(MID,2,'model',','),...Object.entries(SET).flatMap(([k,v])=>say(v,2,k,','))],msgs=ln(2,key('messages')+'[');
+ const HEAD={a:`{"model": ${JSON.stringify(MID)}, ${opts.join(', ')}, "tools": [… ${MENU.length} tools …], "messages": [`,
+  b:[...first,ln(2,`${key('tools')}[… ${MENU.length} tools: ${names} …],`),msgs].join(''),
+  c:[...first,...say(MENU.map(t=>({type:'function',function:t})),2,'tools',','),msgs].join('')};
+ const row=(grp,a,b,{cls='',c='',comma=false,chip=false}={})=>`<div class="row ${cls}"${grp===null?'':` data-g="${grp}"`}><span class="t"><span class="a">${mark(a)}${comma?'<span class="cm">,</span>':''}</span><span class="b">${b}</span>${c?`<span class="c">${c}</span>`:''}</span>${chip?'<span class="n"></span>':''}</div>`;
+ const PANE=`<div class="p2-rq" hidden><div class="hd"><b class="rn"></b><span class="sub">what our code sends to the model</span><span class="sp"></span>
+  <span class="seg"><button type="button" data-v="pretty">Pretty</button><button type="button" data-v="compact">One line each</button></span><a class="nt" target="_blank" rel="noopener">Full page ↗</a>
+  <span class="step"><button class="prev" type="button">‹ Prev</button><button class="next" type="button">Next ›</button></span><span class="tot"></span><button class="x" type="button" aria-label="Close">×</button></div>
+  <div class="rows">${row(0,HEAD.a,HEAD.b,{cls:'top',c:HEAD.c})}${MS.map((m,i)=>row(i<2?0:i>>1,brief(m),say(m,4,null,'<span class="cm">,</span>').join(''),{cls:'m',comma:true,chip:i%2===1})).join('')}${row(null,']}',ln(2,']')+ln(0,'}'),{cls:'end'})}</div></div>`;
+ /** The whole request of one round on a page of its own, for a new tab: round.html?r=3. */
+ const ROUND=new URL('../round.html',import.meta.url).href;
+ const HINT=label(0,122,'Point at a bar to see what was sent',{size:18,fill:MUTED});
+ register('p2-reread',(el,ctx)=>{
+  // the panel is sized for a slide; print and phones get the figure alone
+  if(ctx.printing||matchMedia('(max-width:760px)').matches){el.innerHTML=fig(W,H,g,ALT);return;}
+  el.innerHTML=`<div class="p2-rr">${fig(W,H,g+HINT+live,ALT)}${PANE}</div>`;
+  const root=el.firstElementChild,pane=root.querySelector('.p2-rq'),box=pane.querySelector('.rows'),scene=el.closest('.scene'),q=k=>pane.querySelector(k);
+  const rows=[...pane.querySelectorAll('.row[data-g]')],seg=[...pane.querySelectorAll('.seg button')],cols=[...root.querySelectorAll('.p2-col')];
+  const KEY='agents-2-1-view',stored=()=>{try{return localStorage.getItem(KEY);}catch{return null;}};
+  let hover=0,pin=0,over=false,timer=0,last=0,view=stored()==='compact'?'compact':'pretty',build=scene?.dataset.build;
+  /** Rounds 5 to 7 arrive with round 4, on the last click. */
+  const shown=()=>{const b=+(scene?.dataset.build||4);return b>=4?N:Math.max(1,b);};
+  const show=()=>{
+   const r=pin||hover;root.classList.toggle('pinned',!!pin);pane.hidden=!r;cols.forEach((c,i)=>c.classList.toggle('on',i+1===r));
+   if(!pin)rows.forEach(x=>x.classList.remove('open'));
+   if(!r){last=0;return;}
+   pane.classList.toggle('pretty',view==='pretty');pane.classList.toggle('compact',view!=='pretty');
+   q('.rn').textContent=`Round ${r} of ${N}`;q('.nt').href=`${ROUND}?r=${r}`;q('.tot').textContent=`${big(RD[r-1])} tokens`;
+   q('.prev').disabled=r<=1;q('.next').disabled=r>=shown();seg.forEach(b=>b.classList.toggle('on',b.dataset.v===view));
+   for(const x of rows){const k=+x.dataset.g,fresh=k===r-1,n=x.querySelector('.n');x.hidden=k>r-1;x.classList.toggle('new',fresh);
+    if(n)n.textContent=`${k?'+':''}${big(added[k])} · ${fresh?'new this round':'read again'}`;}
+   rows.forEach((x,i)=>x.classList.toggle('lastv',i===2*r));
+   // bring the new messages into view, with a few lines of what was already there above them
+   if(r!==last){const first=rows.find(x=>x.classList.contains('new')),y=r===1||view!=='pretty'?0:Math.max(0,first.offsetTop-box.clientHeight*.16);
+    box.scrollTo({top:y,behavior:last&&!matchMedia('(prefers-reduced-motion:reduce)').matches?'smooth':'auto'});last=r;}
+  };
+  const close=()=>{clearTimeout(timer);pin=0;hover=0;over=false;show();};
+  // The panel opens under the pointer and stays while the pointer is on it or on a bar. A click, on a bar or anywhere
+  // in the panel, keeps it open after the pointer has left.
+  const leave=()=>{clearTimeout(timer);timer=setTimeout(()=>{if(!over&&!pin){hover=0;show();}},180);};
+  for(const h of root.querySelectorAll('.p2-hit')){const r=+h.dataset.r;
+   h.addEventListener('pointerenter',()=>{clearTimeout(timer);if(!pin){hover=r;show();}});
+   h.addEventListener('pointerleave',leave);
+   h.addEventListener('click',()=>{pin=pin===r?0:r;hover=pin?hover:0;show();});
+   // on the round labels under the one-line view, the wheel still scrolls the panel
+   h.addEventListener('wheel',e=>{if(pane.hidden||box.scrollHeight<=box.clientHeight)return;e.preventDefault();box.scrollTop+=e.deltaMode?e.deltaY*19:e.deltaY;},{passive:false});}
+  pane.addEventListener('pointerenter',()=>{over=true;clearTimeout(timer);});pane.addEventListener('pointerleave',()=>{over=false;leave();});
+  pane.addEventListener('click',()=>{if(!pin&&hover){pin=hover;show();}});
+  const step=d=>e=>{e.currentTarget.blur();const r=(pin||hover)+d;if(r>=1&&r<=shown()){pin=r;show();}};
+  q('.prev').addEventListener('click',step(-1));q('.next').addEventListener('click',step(1));
+  seg.forEach(b=>b.addEventListener('click',()=>{b.blur();view=b.dataset.v;try{localStorage.setItem(KEY,view);}catch{}last=0;rows.forEach(x=>x.classList.remove('open'));show();}));
+  q('.x').addEventListener('click',e=>{e.stopPropagation();close();});
+  // a click on a message in the one-line view opens it in full; a click on the first lines opens the tool menu
+  box.addEventListener('click',e=>{const x=e.target.closest('.row[data-g]');if(!x||getSelection()?.toString())return;
+   if(view==='pretty'&&!x.classList.contains('top'))return;
+   const was=x.classList.contains('open');rows.forEach(y=>y.classList.remove('open'));x.classList.toggle('open',!was);});
+  addEventListener('pointerdown',e=>{if(pin&&!root.contains(e.target))close();});
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&(pin||hover))close();});
+  // a click of the deck, or leaving the slide, closes the panel
+  if(scene)new MutationObserver(()=>{if(scene.dataset.build!==build||(!ctx.reading&&!scene.classList.contains('current'))){build=scene.dataset.build;close();}})
+   .observe(scene,{attributes:true,attributeFilter:['class','data-build']});
+ });
  S_('reread','engine','Each round, the model rereads everything',{builds:4,nb:nb('nb-2-1','▶ Open 2.1 in Colab'),
-  body:fig(W,base+90,g,`Tokens the model read in each of the ${word(N)} rounds: ${RD.map(big).join(', ')}. Each bar holds everything in the bar before it, plus one new piece.`),
+  body:widget('p2-reread',ALT),
   lines:[`Round 1. The model reads our instructions, the tool menu and the request: ${big(RD[0])} tokens.`,
    `Round 2 reads all of that again, plus its own first request and ${result(S.find(s=>s.round===1))}.`,
    `Round 3 starts from the top once more. The new part is ${result(S.find(s=>s.round===2))}.`,
@@ -88,6 +219,7 @@ const result=s=>!s?'the result of its last request':isTest(s)?'the test output':
    'The tallest dark piece: a long tool result, such as the test output or a whole file. Short results, such as the note after an edit, add almost nothing.'],
   point:'The conversation is the model’s only memory during a run, and it reads all of it again in every round.',
   misconception:'That the model remembers the earlier rounds. It does not: line 4 of the loop sends everything again, every time.',
+  demo:'Point at a bar: a panel shows the request our code sent in that round, laid out as JSON, scrolled to the two new messages. Next and Prev step through the rounds: each round keeps everything above and adds two messages at the end. The wheel scrolls it. “One line each” shows the whole list at a glance, “Full page” opens the request in a new tab (round.html), and a click on the first lines opens the tool menu. A click keeps the panel open; Escape or the cross closes it.',
   transition:'We can print these numbers ourselves. Over to the notebook.',
   source:`Our recorded run of Part 1, ${T.date_text} (${esc(T.model)}). The dark piece of each bar also holds the model’s own request from the round before.`});
 }

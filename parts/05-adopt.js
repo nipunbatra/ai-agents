@@ -6,7 +6,7 @@
 // its notes and linked from its source line).
 // Numbers: data/traces.json (the recorded runs and the hosted price), data/p5.json (scripts/sci/p5.py: the speaker's
 // assumptions and the published numbers), data/apps.json (the four zones of Part 3's stakes map).
-import {S_,only,data,need,css,esc,word,Word,kY,kA,kT,kG,fig,label,line,arrow,gat,COL,MUTED,icon,iconHTML,chip,widget,register,slider,num,big,nb,nbRun,
+import {S_,offRoute,only,data,need,css,esc,word,Word,kY,kA,kT,kG,fig,label,line,arrow,gat,COL,MUTED,icon,iconHTML,chip,widget,register,slider,num,big,nb,nbRun,
  partBreak,recap,chap,loopStrip} from '../kit.js';
 
 const T=need(await data('traces'),'agent','hosted','model','date_text','invoices'),APPS=need(await data('apps'),'apps','zones'),
@@ -47,13 +47,13 @@ css(`.p5-wf .p5-later{transition:opacity .38s ease}.scene[data-build="1"] .p5-wf
  .reading .p5-pay>div{grid-template-columns:120px minmax(0,1fr)}.reading .p5-pay b{font-size:38px}.reading .p5-quote{font-size:24px}
  .reading .p5-why{grid-template-columns:max-content 24px minmax(0,1fr);font-size:18px;gap:10px 8px;padding-left:0}.reading .p5-why .g{min-width:0;overflow-wrap:anywhere}}`);
 
-partBreak(5,'Agents in your organisation','You have seen one small agent do three jobs, and fail. Now, what a team decides before it uses one.',
- ['A workflow or an agent?','How much freedom?','What one task costs','What changes for a team'],
+partBreak(5,'Agents in your organisation','You have seen one small agent do three jobs, and fail. Now, what one task costs a team.',
+ ['What the model costs','What the person who checks costs'],
  {img:'part-adopt.jpg',alt:'Illustration: colleagues at a table looking at a flowchart on a screen, with a small staircase beside them',nb:nb('nb-5-1'),
-  line:'Key question: should a given task in your team go to an agent, and with how much freedom?',
+  line:'Key question: what does one task cost, once a person has checked the result?',
   ask:'Which task in your team would you hand to an agent first?',
-  expected:'Weekly reports, ticket triage, reconciliations, first drafts. Keep two answers: we run them through the next two slides.',
-  transition:'First: does the task need an agent at all?',source:'Illustration: generated (Gemini image model).'});
+  expected:'Weekly reports, ticket triage, reconciliations, first drafts. Keep one in mind for the next two slides.',
+  transition:'First the model. What did our bug fix cost?',source:'Illustration: generated (Gemini image model).'});
 
 // The chapters of this part carry no number: 5.1 and 5.2 are sections of the notebook (your own task, your own tool).
 // ---------------------------------------------------------------------------------------- a workflow or an agent?
@@ -249,7 +249,7 @@ S_('cost','adopt','What did the bug fix cost?',{builds:2,
   misconception:H.name===PC.model?`That the hosted price will stay where it is. From ${PC.when}, ${esc(H.name)} costs $${num(PC.usd_in,2)} and $${num(PC.usd_out,2)} per million tokens read and written, twice today’s price. Even then, a ${SC.rounds_max}-round run costs less than the ${word(CO.review_min)}-minute check.`
    :'That the model’s price decides whether an agent pays for itself. The person’s time decides it.',
   demo:'Drag the rounds slider: each round rereads everything before it, so the cost grows faster than the rounds. Drag the checking time down to one minute, and the two bars come closer.',
-  transition:'That is the talk. One thing to run yourself, after today.',
+  transition:'To close: the talk in one slide.',
   source:`Tokens: our recorded run; for other lengths, each round rereads all before it, fitted to that run. Price: ${esc(H.name)}, checked ${H.checked}. Minutes and hourly cost: the speaker’s assumptions.`});
 }
 
@@ -273,3 +273,7 @@ recap(5,[`If the steps are fixed, write a ${kT('workflow')}.`,`More freedom when
   ask:'Which three lines of this card did Part 5 fill in?',
   expected:'The model (the smallest that passes the evals), the guardrails (which requests wait for a person) and the person (who reviews before anything is merged).',
   point:'Every decision of this part lands on the agent card: the model, the guardrails and the person.',transition:'To close: the talk in one slide.'});
+
+// Off the main route since 2 December (the speaker asked for a much shorter second half): Part 5 is now the two
+// cost slides. Remove an id to put its slide back.
+offRoute('workflow','should-agent','freedom','nb-own-task','recap-5');

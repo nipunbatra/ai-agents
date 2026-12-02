@@ -98,6 +98,22 @@ assert tests[0]['exit'] != 0 and tests[-1]['exit'] == 0, 'the run no longer goes
 edit = next(s for s in A['steps'] if s['name'] == 'edit_file')
 assert edit['args']['path'] == 'billing.py'
 out['agent']['before'], out['agent']['after'] = agent['billing_before'], agent['billing_after']
+# Slide 2.1 shows, on hover, the messages our code sent in each round: the conversation exactly as the notebook kept it.
+out['agent']['messages'] = agent['messages']
+assert len(agent['messages']) == 2 * agent['rounds'] + 1 and agent['messages'][-1]['role'] == 'assistant', \
+    'the run no longer makes one tool call per round (slide 2.1 pairs each request with its result)'
+# The rest of the request: the tool menu and the two settings, built from the notebook's own code, so that the slide
+# can show the whole body of a round's request and not only its messages.
+import inspect, typing
+nb_src = (ROOT / 'notebook' / 'agents.py').read_text()
+ns = {'typing': typing, 'inspect': inspect, 're': re}
+exec(re.search(r'^def tool\(fn\):\n.*?\n(?=\S)', nb_src, re.M | re.S).group(0), ns)
+menu = [t.strip() for t in re.search(r'^TOOLS = \[(.+?)\]', nb_src, re.M).group(1).split(',')]
+for name in menu:                                       # each definition is only read for its name, docstring and hints
+    exec(re.search(rf'^@tool\ndef {name}\(.*?\n(?=\S)', nb_src, re.M | re.S).group(0), ns)
+out['tools'] = [ns[name].schema for name in menu]       # the tool menu sent with every round
+assert ns[out['request']['schema']['name']].schema == out['request']['schema'], 'the recorded menu entry differs from the notebook'
+out['settings'] = json.loads('{' + re.search(r'body = \{"model": model, "messages": messages, (.+?)\}', nb_src).group(1) + '}')
 
 check = load('p1-check')
 plus = [l[1:] for l in check['diff'].split('\n') if l.startswith('+') and not l.startswith('+++')]

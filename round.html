@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One round of the agent: what our code sends to the model</title>
+<link rel="icon" href="data:,">
+<!-- The request our code sent in one round of the recorded bug-fix run (slide 2.1 of the talk), pretty-printed.
+     round.html?r=3 shows round 3. Everything comes from data/traces.json (scripts/sci/traces.py). -->
+<style>
+:root{--data:#245EDB;--ink:#14171F;--muted:#5B6470}
+*{box-sizing:border-box}
+body{margin:0;background:#FAFAFB;color:var(--ink);font:18px/1.5 "Avenir Next",Avenir,system-ui,-apple-system,"Segoe UI",sans-serif}
+header{position:sticky;top:0;z-index:2;background:#fff;border-bottom:1px solid #D5DAE0;padding:14px 30px 12px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px}
+h1{font-size:25px;line-height:1.2;margin:0;font-weight:700}
+nav{display:flex;gap:6px}
+nav a{width:34px;height:34px;border-radius:50%;border:1.5px solid #B8BFC7;color:var(--muted);font-weight:650;text-decoration:none;display:flex;align-items:center;justify-content:center}
+nav a.on{background:var(--data);border-color:var(--data);color:#fff}
+.key{color:var(--muted);font-size:17px;margin:0;flex-basis:100%}
+.key i{display:inline-block;width:14px;height:14px;border-radius:3px;background:var(--data);margin:0 6px 0 16px;vertical-align:-1px}
+.key i.o{opacity:.28}.key b{color:var(--ink)}
+#json{padding:22px 30px 40vh;font:17px/1.5 SFMono-Regular,Menlo,Consolas,monospace;color:#6B7280}
+#json>div{padding:0 12px;border-left:7px solid #245EDB47;scroll-margin-top:150px}#json>div.old{opacity:.7}
+#json>div.new{border-left-color:var(--data);background:#245EDB14}
+#json.raw>div{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink)}
+.ln{display:block;padding-left:calc(var(--i)*1ch + 2ch);text-indent:-2ch;white-space:pre-wrap;overflow-wrap:anywhere}
+.s{color:var(--ink)}.k{color:#4B5563}b,.rb{font-weight:700}.r-system{color:#4B5563}.r-user{color:#AA4E08}.r-assistant{color:#8B2CDE}.r-tool{color:#0F766E}
+.steps{display:flex;align-items:center;gap:12px}
+.go{padding:6px 16px;border-radius:999px;background:var(--data);color:#fff;font-size:16px;font-weight:650;text-decoration:none;white-space:nowrap}.go.off{opacity:.3;pointer-events:none}
+.view{display:flex;border:1.5px solid #B8BFC7;border-radius:999px;overflow:hidden;font-size:16px;font-weight:650}
+.view a{padding:6px 14px;color:var(--muted);text-decoration:none}.view a.on{background:var(--data);color:#fff}
+</style>
+</head>
+<body>
+<header><h1 id="title">Loading</h1><span class="steps"><a class="go" id="prev">‹ Prev</a><nav id="nav" aria-label="Rounds"></nav><a class="go" id="next">Next ›</a></span><span class="view" id="view"></span><p class="key" id="key"></p></header>
+<div id="json"></div>
+<script type="module">
+const T=await (await fetch('data/traces.json',{cache:'no-store'})).json(),A=T.agent;
+const MS=A.messages.slice(0,-1),READ=A.log.map(x=>x.read),N=READ.length;
+const r=Math.min(N,Math.max(1,parseInt(new URLSearchParams(location.search).get('r'),10)||1));
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const big=v=>Number(v).toLocaleString('en-US');
+const raw=new URLSearchParams(location.search).has('raw');
+const mark=t=>esc(t).replace(/(&quot;role&quot;: )&quot;(\w+)&quot;/,'$1<b class="r-$2">&quot;$2&quot;</b>');
+const exact=(v,depth=0)=>mark(JSON.stringify(v,null,2).replace(/^/gm,'  '.repeat(depth)));
+// To read: JSON's layout, with each string shown as its own text, so a line break in it is a new line and a quote
+// inside it has no backslash. Exact: the JSON as it is sent (?raw).
+const ln=(i,h)=>`<span class="ln" style="--i:${i}">${h}</span>`;
+const key=k=>`<span class="k">${esc(JSON.stringify(k))}</span>: `;
+const say=(v,ind,k,post,out=[])=>{const pre=k===null?'':key(k),w=k===null?0:JSON.stringify(k).length+2;
+ if(typeof v==='string'){const ls=v.split('\n'),cls=k==='role'?`s rb r-${v}`:'s';
+  ls.forEach((l,n)=>out.push(ln(n?ind+w+1:ind,`${n?'':pre+'"'}<span class="${cls}">${esc(l)||'​'}</span>${n===ls.length-1?'"'+post:''}`)));}
+ else if(v&&typeof v==='object'){const arr=Array.isArray(v),it=arr?v.map(x=>[null,x]):Object.entries(v);
+  out.push(ln(ind,pre+(arr?'[':'{')));it.forEach(([q,x],n)=>say(x,ind+2,q,n<it.length-1?',':'',out));out.push(ln(ind,(arr?']':'}')+post));}
+ else out.push(ln(ind,`${pre}<span class="s">${esc(JSON.stringify(v))}</span>${post}`));
+ return out;};
+// a message belongs to the round that first read it: the instructions and the request to round 1, then two a round
+const block=(round,html)=>`<div class="${round===r?'new':'old'}">${html}</div>`;
+const tools=T.tools.map(t=>({type:'function',function:t})),ms=MS.slice(0,2*r);
+const top=raw?mark(['{',`  "model": ${JSON.stringify(T.model_id)},`,...Object.entries(T.settings).map(([k,v])=>`  ${JSON.stringify(k)}: ${JSON.stringify(v)},`),'  "tools": '+JSON.stringify(tools,null,2).replace(/\n/g,'\n  ')+',','  "messages": ['].join('\n'))
+ :[ln(0,'{'),...say(T.model_id,2,'model',','),...Object.entries(T.settings).flatMap(([k,v])=>say(v,2,k,',')),...say(tools,2,'tools',','),ln(2,key('messages')+'[')].join('');
+document.title=`Round ${r}: what our code sends to the model`;
+document.querySelector('#title').textContent=`Round ${r} of ${N}: what our code sends to the model`;
+document.querySelector('#nav').innerHTML=READ.map((_,i)=>`<a href="?r=${i+1}${raw?'&raw':''}"${i+1===r?' class="on" aria-current="page"':''}>${i+1}</a>`).join('');
+document.querySelector('#key').innerHTML=`<b>${big(READ[r-1])} tokens</b> read in this round.<i></i>new this round: ${big(READ[r-1]-(READ[r-2]||0))} tokens<i class="o"></i>read again${r>1?`: ${big(READ[r-2])} tokens`:''}`;
+document.querySelector('#json').className=raw?'raw':'';
+document.querySelector('#json').innerHTML=block(1,top)+ms.map((m,i)=>{const c=i<ms.length-1?',':'';return block(i<2?1:(i>>1)+1,raw?exact(m,2)+c:say(m,4,null,c).join(''));}).join('')+block(0,raw?'  ]\n}':ln(2,']')+ln(0,'}'));
+document.querySelector('#view').innerHTML=`<a href="?r=${r}"${raw?'':' class="on"'}>To read</a><a href="?r=${r}&raw"${raw?' class="on"':''}>Exact JSON</a>`;
+if(r>1)document.querySelector('#json .new')?.scrollIntoView();
+for(const [id,to] of [['prev',r-1],['next',r+1]]){const a=document.querySelector('#'+id);if(to>=1&&to<=N)a.href=`?r=${to}${raw?'&raw':''}`;else a.classList.add('off');}
+addEventListener('keydown',e=>{const to=e.key==='ArrowRight'?r+1:e.key==='ArrowLeft'?r-1:0;if(to>=1&&to<=N)location.search=`?r=${to}${raw?'&raw':''}`;});
+</script>
+</body>
+</html>

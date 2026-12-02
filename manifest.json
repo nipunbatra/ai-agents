@@ -5,7 +5,7 @@
   "series": "IITGN-X Residency Program",
   "subtitle": "Language models that use tools in a loop",
   "date": "3 December 2026",
-  "minutes": 74,
+  "minutes": 64,
   "sections": [
     {
       "id": "open",
@@ -25,17 +25,17 @@
     {
       "id": "work",
       "title": "Part 3 · The same agent, other jobs",
-      "minutes": 16
+      "minutes": 15
     },
     {
       "id": "risk",
       "title": "Part 4 · How agents fail",
-      "minutes": 12
+      "minutes": 7
     },
     {
       "id": "adopt",
       "title": "Part 5 · Agents in your organisation",
-      "minutes": 7
+      "minutes": 3
     },
     {
       "id": "wrap",
@@ -48,8 +48,8 @@
       "minutes": 0
     }
   ],
-  "coreSlides": 89,
-  "optionalSlides": 10,
+  "coreSlides": 77,
+  "optionalSlides": 22,
   "totalStates": 174,
   "slides": [
     {
@@ -578,7 +578,7 @@
       "section": "work",
       "chapter": "",
       "builds": 1,
-      "optional": false
+      "optional": true
     },
     {
       "id": "part-4",
@@ -594,7 +594,7 @@
       "section": "risk",
       "chapter": "Small errors add up ",
       "builds": 2,
-      "optional": false
+      "optional": true
     },
     {
       "id": "inj-note",
@@ -626,7 +626,7 @@
       "section": "risk",
       "chapter": "4.1 Hidden instructions",
       "builds": 2,
-      "optional": false
+      "optional": true
     },
     {
       "id": "inj-gated",
@@ -642,7 +642,7 @@
       "section": "risk",
       "chapter": "4.2 Ask before a risky command",
       "builds": 2,
-      "optional": false
+      "optional": true
     },
     {
       "id": "nb-approval",
@@ -650,7 +650,7 @@
       "section": "risk",
       "chapter": "4.2 Ask before a risky command",
       "builds": 1,
-      "optional": false
+      "optional": true
     },
     {
       "id": "approval",
@@ -658,7 +658,7 @@
       "section": "risk",
       "chapter": "4.2 Ask before a risky command",
       "builds": 2,
-      "optional": false
+      "optional": true
     },
     {
       "id": "evals",
@@ -674,7 +674,7 @@
       "section": "risk",
       "chapter": "",
       "builds": 1,
-      "optional": false
+      "optional": true
     },
     {
       "id": "part-5",
@@ -690,7 +690,7 @@
       "section": "adopt",
       "chapter": "A workflow or an agent? ",
       "builds": 2,
-      "optional": false
+      "optional": true
     },
     {
       "id": "should-agent",
@@ -698,7 +698,7 @@
       "section": "adopt",
       "chapter": "A workflow or an agent? ",
       "builds": 3,
-      "optional": false
+      "optional": true
     },
     {
       "id": "freedom",
@@ -706,7 +706,7 @@
       "section": "adopt",
       "chapter": "How much freedom? ",
       "builds": 2,
-      "optional": false
+      "optional": true
     },
     {
       "id": "cost",
@@ -730,7 +730,7 @@
       "section": "adopt",
       "chapter": "5.1 Your own task",
       "builds": 1,
-      "optional": false
+      "optional": true
     },
     {
       "id": "recap-5",
@@ -738,7 +738,7 @@
       "section": "adopt",
       "chapter": "",
       "builds": 1,
-      "optional": false
+      "optional": true
     },
     {
       "id": "summary",

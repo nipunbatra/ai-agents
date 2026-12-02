@@ -1,6 +1,6 @@
 # AI agents: speaker notes
 
-Planned main route: 74 minutes, including student responses. Optional slides are outside this budget.
+Planned main route: 64 minutes, including student responses. Optional slides are outside this budget.
 
 ## Pacing
 
@@ -9,9 +9,9 @@ Planned main route: 74 minutes, including student responses. Optional slides are
 | Opening | 4 |
 | Part 1 · From a model to an agent | 22 |
 | Part 2 · Inside one run | 10 |
-| Part 3 · The same agent, other jobs | 16 |
-| Part 4 · How agents fail | 12 |
-| Part 5 · Agents in your organisation | 7 |
+| Part 3 · The same agent, other jobs | 15 |
+| Part 4 · How agents fail | 7 |
+| Part 5 · Agents in your organisation | 3 |
 | Wrap-up | 3 |
 
 ## title: AI agents
@@ -556,6 +556,8 @@ Planned main route: 74 minutes, including student responses. Optional slides are
 **Point here:** The conversation is the model’s only memory during a run, and it reads all of it again in every round.
 
 **Common misconception:** That the model remembers the earlier rounds. It does not: line 4 of the loop sends everything again, every time.
+
+**Notebook:** Point at a bar: a panel shows the request our code sent in that round, laid out as JSON, scrolled to the two new messages. Next and Prev step through the rounds: each round keeps everything above and adds two messages at the end. The wheel scrolls it. “One line each” shows the whole list at a glance, “Full page” opens the request in a new tab (round.html), and a click on the first lines opens the tool menu. A click keeps the panel open; Escape or the cross closes it.
 
 **Transition:** We can print these numbers ourselves. Over to the notebook.
 
@@ -1104,7 +1106,7 @@ Planned main route: 74 minutes, including student responses. Optional slides are
 **Build 4:** Each corner suggests how much freedom to give. Where would your team’s most repeated task sit?
 
 - Ask: Where does your team’s most repeated task sit?
-- Expected: Most operational work lands top right: seven of the thirteen jobs here. Let the agent do the work, with approval before the step that cannot be undone. Part 5 starts there.
+- Expected: Most operational work lands top right: seven of the thirteen jobs here. Let the agent do the work, with approval before the step that cannot be undone.
 
 **Point here:** Two questions set how much freedom a job gets: how cheaply can its result be checked, and what does a mistake cost?
 
@@ -1112,11 +1114,11 @@ Planned main route: 74 minutes, including student responses. Optional slides are
 
 **Notebook:** Click a point to read why it sits there; click it again to hide the line. The positions are the speaker’s judgement, not measurements: invite the room to move them.
 
-**Transition:** Part 3 in one slide.
+**Transition:** Even in the right corner, agents fail. Part 4 shows how.
 
 **Source:** Positions: the speaker’s judgement, for discussion (data/apps.json). The zones split each axis at its middle.
 
-## recap-3: Part 3 in one slide
+## recap-3: Part 3 in one slide (optional)
 
 **Build 1:** Next: how agents fail.
 
@@ -1134,11 +1136,11 @@ Planned main route: 74 minutes, including student responses. Optional slides are
 - Ask: Has software ever done something you did not mean it to? What stopped the damage?
 - Expected: Autocorrect, an email to the wrong list, a script that deleted files. Usually an undo, a backup, or a person who noticed in time.
 
-**Transition:** Start with a little arithmetic.
+**Transition:** It starts with a note in the inbox.
 
 **Source:** Illustration: generated (Gemini image model).
 
-## compound-q: How often is a twenty-step task right?
+## compound-q: How often is a twenty-step task right? (optional)
 
 **Build 1:** Say each step is right 95% of the time, and a task takes twenty steps. How often is the whole task right?
 
@@ -1212,11 +1214,11 @@ Planned main route: 74 minutes, including student responses. Optional slides are
 
 **Common misconception:** That the model was hacked. No bug was used. The model did what the text in front of it said, which is what a model does.
 
-**Transition:** Why does a paragraph in a file work at all?
+**Transition:** Here is the same request again. This time a person is asked first.
 
 **Source:** Our recorded run: notebook 4.1, 24 November 2026 (Gemma 4 (12B)), every tool call allowed. The summary is cut after its first sentence; the last line is exact.
 
-## one-stream: Why it works: the model reads one stream of text
+## one-stream: Why it works: the model reads one stream of text (optional)
 
 **Build 1:** Each round the model gets one text: our instructions, our request, and whatever the tools returned.
 
@@ -1254,11 +1256,11 @@ Planned main route: 74 minutes, including student responses. Optional slides are
 
 **Notebook:** Notebook 4.1, the last cell: the same request, with the check switched on. The notebook stops and asks you. Type n.
 
-**Transition:** Where did that question come from?
+**Transition:** A person limits the damage. How do we know the agent works at all?
 
 **Source:** Our recorded run: notebook 4.1, 24 November 2026 (Gemma 4 (12B)). A stand-in for the person answered no; the question is the one ask_human prints. The summary is cut after its first sentence.
 
-## guard-code: This check was in our loop all along
+## guard-code: This check was in our loop all along (optional)
 
 **Build 1:** The question came from a check in our loop. It sits between the model’s request and our code, and the model cannot skip it.
 
@@ -1278,7 +1280,7 @@ Planned main route: 74 minutes, including student responses. Optional slides are
 
 **Source:** Simplified from needs_approval, which the notebook defines in its setup and prints in section 4.2. The real one checks every command in a line joined by pipes or &&.
 
-## nb-approval: In the notebook
+## nb-approval: In the notebook (optional)
 
 **Build 1:** We ask the agent to delete two old files. Deleting needs rm, which is not on the safe list.
 
@@ -1291,7 +1293,7 @@ Planned main route: 74 minutes, including student responses. Optional slides are
 
 **Transition:** Here is our recorded run.
 
-## approval: It wants to run rm, so the notebook asks us
+## approval: It wants to run rm, so the notebook asks us (optional)
 
 **Build 1:** The model asks for rm. It is not on the safe list, so the notebook stops and shows us the command.
 
@@ -1329,11 +1331,11 @@ Planned main route: 74 minutes, including student responses. Optional slides are
 
 **Notebook:** Notebook 4.3 runs this eval. It takes several minutes, so leave it for after the talk. Ten runs is a small sample: in the four batches we recorded, the smaller model fixed 4, 6, 8 and 10 of its ten runs, and the larger one fixed all ten every time.
 
-**Transition:** Part 4 in one slide.
+**Transition:** Part 5: what does all this cost?
 
 **Source:** Our runs: notebook 4.3, 24 November 2026, ten runs per model on a laptop. “Fixed” means the tests pass and the test file is untouched; no run changed the tests.
 
-## recap-4: Part 4 in one slide
+## recap-4: Part 4 in one slide (optional)
 
 **Build 1:** Next: agents in your organisation.
 
@@ -1346,16 +1348,16 @@ Planned main route: 74 minutes, including student responses. Optional slides are
 
 ## part-5: Part 5 · Agents in your organisation
 
-**Build 1:** Key question: should a given task in your team go to an agent, and with how much freedom?
+**Build 1:** Key question: what does one task cost, once a person has checked the result?
 
 - Ask: Which task in your team would you hand to an agent first?
-- Expected: Weekly reports, ticket triage, reconciliations, first drafts. Keep two answers: we run them through the next two slides.
+- Expected: Weekly reports, ticket triage, reconciliations, first drafts. Keep one in mind for the next two slides.
 
-**Transition:** First: does the task need an agent at all?
+**Transition:** First the model. What did our bug fix cost?
 
 **Source:** Illustration: generated (Gemini image model).
 
-## workflow: A workflow or an agent?
+## workflow: A workflow or an agent? (optional)
 
 **Build 1:** An invoice that matches its order is read, matched and paid. Those steps never change, so we write them once, as code.
 
@@ -1377,7 +1379,7 @@ Planned main route: 74 minutes, including student responses. Optional slides are
 
 **Source:** Workflows and agents: Anthropic, “Building effective agents” (Dec 2024).
 
-## should-agent: Should this task be an agent?
+## should-agent: Should this task be an agent? (optional)
 
 **Build 1:** Take one task from your team. First question: do its steps change from case to case? If not, write a workflow.
 
@@ -1404,7 +1406,7 @@ Planned main route: 74 minutes, including student responses. Optional slides are
 
 **Source:** The four boxes on the right are the four zones of the stakes map in Part 3.
 
-## freedom: Give an agent more freedom in steps
+## freedom: Give an agent more freedom in steps (optional)
 
 **Build 1:** Before a request runs, our code can ask a person: always, when it is risky, or never. Our notebook asked when it was risky.
 
@@ -1466,11 +1468,11 @@ Planned main route: 74 minutes, including student responses. Optional slides are
 
 **Notebook:** Drag the rounds slider: each round rereads everything before it, so the cost grows faster than the rounds. Drag the checking time down to one minute, and the two bars come closer.
 
-**Transition:** That is the talk. One thing to run yourself, after today.
+**Transition:** To close: the talk in one slide.
 
 **Source:** Tokens: our recorded run; for other lengths, each round rereads all before it, fitted to that run. Price: Gemini 3.8 Flash, checked 19 November 2026. Minutes and hourly cost: the speaker’s assumptions.
 
-## nb-own-task: In the notebook
+## nb-own-task: In the notebook (optional)
 
 **Build 1:** After the talk, section 5.1 is yours. Change one sentence, and the same agent does a different job.
 
@@ -1485,7 +1487,7 @@ Planned main route: 74 minutes, including student responses. Optional slides are
 
 **Source:** Next in the notebook: 5.2 Write your own tool.
 
-## recap-5: Part 5 in one slide
+## recap-5: Part 5 in one slide (optional)
 
 **Build 1:** Next: the talk in one slide, and three things to try on Monday.
 
@@ -1518,7 +1520,7 @@ Planned main route: 74 minutes, including student responses. Optional slides are
 - Ask: Which of these two guards would your first agent need?
 - Expected: Both. The step limit always; the approval before anything that cannot be undone.
 
-**Build 5:** Part 5: if the steps are fixed, write a workflow. Otherwise give an agent freedom in steps, and count the person who checks.
+**Build 5:** Part 5: a run cost less than a rupee. The person who checks it costs far more, so make results quick to check.
 
 - Ask: Which box costs the most?
 - Expected: The last one: a person’s time to check the answer costs far more than the model.
@@ -1553,7 +1555,7 @@ Planned main route: 74 minutes, including student responses. Optional slides are
 **Build 1:** Thank you for your time. What would you like to ask?
 
 - Ask: Which job in your own team would you like to talk through?
-- Expected: Common asks: HR screening, legal contracts, sales outreach, manufacturing quality. Run each through the three questions of Part 5.
+- Expected: Common asks: HR screening, legal contracts, sales outreach, manufacturing quality. Run each through the two questions of the map: how easy is the result to check, and what does a mistake cost?
 
 **Point here:** Close, and open the floor.
 
