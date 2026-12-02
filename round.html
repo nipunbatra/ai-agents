@@ -29,10 +29,12 @@ nav a.on{background:var(--data);border-color:var(--data);color:#fff}
 .go{padding:6px 16px;border-radius:999px;background:var(--data);color:#fff;font-size:16px;font-weight:650;text-decoration:none;white-space:nowrap}.go.off{opacity:.3;pointer-events:none}
 .view{display:flex;border:1.5px solid #B8BFC7;border-radius:999px;overflow:hidden;font-size:16px;font-weight:650}
 .view a{padding:6px 14px;color:var(--muted);text-decoration:none}.view a.on{background:var(--data);color:#fff}
+.back{padding:6px 16px;border-radius:999px;border:1.5px solid var(--data);color:var(--data);font-size:16px;font-weight:650;text-decoration:none;white-space:nowrap}
+.back:hover{background:#245EDB14}
 </style>
 </head>
 <body>
-<header><h1 id="title">Loading</h1><span class="steps"><a class="go" id="prev">‹ Prev</a><nav id="nav" aria-label="Rounds"></nav><a class="go" id="next">Next ›</a></span><span class="view" id="view"></span><p class="key" id="key"></p></header>
+<header><a class="back" id="back" href="./#reread" title="Back to the slide (Esc)">‹ Back to the slide</a><h1 id="title">Loading</h1><span class="steps"><a class="go" id="prev">‹ Prev</a><nav id="nav" aria-label="Rounds"></nav><a class="go" id="next">Next ›</a></span><span class="view" id="view"></span><p class="key" id="key"></p></header>
 <div id="json"></div>
 <script type="module">
 const T=await (await fetch('data/traces.json',{cache:'no-store'})).json(),A=T.agent;
@@ -68,7 +70,10 @@ document.querySelector('#json').innerHTML=block(1,top)+ms.map((m,i)=>{const c=i<
 document.querySelector('#view').innerHTML=`<a href="?r=${r}"${raw?'':' class="on"'}>To read</a><a href="?r=${r}&raw"${raw?' class="on"':''}>Exact JSON</a>`;
 if(r>1)document.querySelector('#json .new')?.scrollIntoView();
 for(const [id,to] of [['prev',r-1],['next',r+1]]){const a=document.querySelector('#'+id);if(to>=1&&to<=N)a.href=`?r=${to}${raw?'&raw':''}`;else a.classList.add('off');}
-addEventListener('keydown',e=>{const to=e.key==='ArrowRight'?r+1:e.key==='ArrowLeft'?r-1:0;if(to>=1&&to<=N)location.search=`?r=${to}${raw?'&raw':''}`;});
+// Back to slide 2.1 of the deck, on the click that has drawn this round (rounds 5 to 7 arrive on click 4), with the
+// panel open on this round: the last part of the address is read by the slide's own code (parts/02-engine.js).
+const back=document.querySelector('#back');back.href=`./#reread/${Math.min(r,4)}/r${r}`;
+addEventListener('keydown',e=>{if(e.key==='Escape'){location.href=back.href;return;}const to=e.key==='ArrowRight'?r+1:e.key==='ArrowLeft'?r-1:0;if(to>=1&&to<=N)location.search=`?r=${to}${raw?'&raw':''}`;});
 </script>
 </body>
 </html>

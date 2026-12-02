@@ -202,8 +202,12 @@ const result=s=>!s?'the result of its last request':isTest(s)?'the test output':
    const was=x.classList.contains('open');rows.forEach(y=>y.classList.remove('open'));x.classList.toggle('open',!was);});
   addEventListener('pointerdown',e=>{if(pin&&!root.contains(e.target))close();});
   addEventListener('keydown',e=>{if(e.key==='Escape'&&(pin||hover))close();});
+  // The full page links back with the round at the end of the address (#reread/3/r3): open the panel on that round
+  // once the deck has shown the slide.
+  let want=ctx.reading?0:+(/^#reread\/\d+\/r(\d+)$/.exec(location.hash)?.[1]||0);
   // a click of the deck, or leaving the slide, closes the panel
-  if(scene)new MutationObserver(()=>{if(scene.dataset.build!==build||(!ctx.reading&&!scene.classList.contains('current'))){build=scene.dataset.build;close();}})
+  if(scene)new MutationObserver(()=>{if(scene.dataset.build!==build||(!ctx.reading&&!scene.classList.contains('current'))){build=scene.dataset.build;close();}
+    if(want&&scene.classList.contains('current')){pin=Math.min(want,shown());want=0;show();}})
    .observe(scene,{attributes:true,attributeFilter:['class','data-build']});
  });
  S_('reread','engine','Each round, the model rereads everything',{builds:4,nb:nb('nb-2-1','▶ Open 2.1 in Colab'),
