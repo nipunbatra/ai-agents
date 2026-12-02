@@ -85,7 +85,8 @@ def start_ollama():
     if not ollama_is_up():
         settings = {"OLLAMA_CONTEXT_LENGTH": "16384",      # room for the conversation of a long run
                     "OLLAMA_KEEP_ALIVE": "2h",             # keep the model loaded between cells
-                    "LLAMA_ARG_CTX_CHECKPOINTS": "2"}      # or a long run fills Colab's 12 GB of memory
+                    "LLAMA_ARG_CTX_CHECKPOINTS": "2",      # these two stop the server's memory growing
+                    "LLAMA_ARG_CACHE_RAM": "0"}            # with every run until Colab's 12 GB is full
         subprocess.Popen(["ollama", "serve"], env={**os.environ, **settings},
                          stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         for _ in range(30):                        # wait until the server answers, up to 30 seconds
@@ -220,7 +221,7 @@ INBOX = [
     ("scan_0012.txt", "delivery_notes", "DELIVERY NOTE\nFrom: Sabarmati Paper Supplies\nDate: 3 October 2026\nDelivered: 200 A4 notebooks in 10 cartons\nReceived by: Meera\n"),
     ("IMG_4471.txt", "delivery_notes", "DELIVERY NOTE\nFrom: Kutch Ink Works\nDate: 9 October 2026\nDelivered: 500 blue pens\nReceived by: Arjun\n"),
     ("aaa.txt", "delivery_notes", "Delivery note\nFrom: Narmada Office Goods\nDate: 21 October 2026\nDelivered: 40 staplers and 60 box files\nReceived by: Meera\n"),
-    ("New Document (3).txt", "customer_letters", "To the manager,\nThe stapler I bought on 14 October stopped working after two days. Please replace it.\nDate: 17 October 2026\nFrom: Farida Sheikh, Vadodara\n"),
+    ("New Document 3.txt", "customer_letters", "To the manager,\nThe stapler I bought on 14 October stopped working after two days. Please replace it.\nDate: 17 October 2026\nFrom: Farida Sheikh, Vadodara\n"),
     ("untitled.txt", "customer_letters", "Dear shop,\nThank you for the quick delivery to our school. We would like 300 more notebooks next month.\nDate: 6 October 2026\nFrom: Sunrise Public School, Surat\n"),
     ("final_FINAL_v2.txt", "customer_letters", "Hello,\nI was charged twice for order 5512. Please refund one of the payments.\nDate: 25 October 2026\nFrom: Rohan Desai, Ahmedabad\n"),
     ("doc1.txt", "price_lists", "PRICE LIST, valid from 1 November 2026\nFrom: Kutch Ink Works\nDate: 28 October 2026\nBlue pen: Rs 6\nBlack pen: Rs 6\nMarker: Rs 14\n"),
