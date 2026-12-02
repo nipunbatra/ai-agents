@@ -10,8 +10,10 @@
 #
 # **How to run it**
 #
-# 1. In Colab, choose a GPU: *Runtime → Change runtime type → T4 GPU*.
-# 2. Run the two **Setup** cells. The first downloads Gemma 4 (about 8 GB, a few minutes). No key, no account.
+# 1. In Colab, choose a GPU: *Runtime → Change runtime type → T4 GPU*. If Colab says no GPU is free, try again in
+#    a few minutes.
+# 2. Run the two **Setup** cells. The first downloads Gemma 4 (about 8 GB) and loads it, which takes about six
+#    minutes. No key, no account.
 # 3. Run the cells in order. Every cell is short. Purple blocks are the model; teal blocks are tool results.
 #
 # Each numbered section matches a slide that says **"In the notebook"** with the same number. The slides show our own
@@ -52,22 +54,44 @@ SERVERS = json.loads(os.environ.get("AGENT_SERVERS", "{}"))    # optional: {"mod
 LOCAL = BACKEND == "ollama" and "AGENT_BASE_URL" not in os.environ
 
 
+def quiet(command):
+    """Run a shell command without printing its output; stop with the last lines of it if it fails."""
+    done = subprocess.run(command, shell=True, capture_output=True, text=True)
+    if done.returncode:
+        raise RuntimeError(f"{command}\n{(done.stdout + done.stderr)[-800:]}")
+
+
 def pull(model):
     """Download a model with Ollama (does nothing if another server is in use)."""
     if LOCAL:
-        subprocess.run(["ollama", "pull", model], check=True)
+        print(f"Downloading {model} (a few minutes the first time) ...", flush=True)
+        quiet(f"ollama pull {model}")
+
+
+def ollama_is_up():
+    try:
+        return requests.get("http://localhost:11434", timeout=2).ok
+    except Exception:
+        return False
 
 
 def start_ollama():
     """Install Ollama if needed (Colab: about a minute), start it, and download the model."""
     if not shutil.which("ollama"):
-        subprocess.run("curl -fsSL https://ollama.com/install.sh | sh", shell=True, check=True)
-    try:
-        requests.get("http://localhost:11434", timeout=2)
-    except Exception:
-        subprocess.Popen(["ollama", "serve"], env={**os.environ, "OLLAMA_CONTEXT_LENGTH": "16384"},
+        print("Installing Ollama (about a minute) ...", flush=True)
+        if not shutil.which("zstd"):               # Ollama's installer unpacks with zstd, which Colab lacks
+            quiet("apt-get install -y -qq zstd")
+        quiet("curl -fsSL https://ollama.com/install.sh | sh")
+    if not ollama_is_up():
+        settings = {"OLLAMA_CONTEXT_LENGTH": "16384",      # room for the conversation of a long run
+                    "OLLAMA_KEEP_ALIVE": "2h",             # keep the model loaded between cells
+                    "LLAMA_ARG_CTX_CHECKPOINTS": "2"}      # or a long run fills Colab's 12 GB of memory
+        subprocess.Popen(["ollama", "serve"], env={**os.environ, **settings},
                          stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        time.sleep(5)
+        for _ in range(30):                        # wait until the server answers, up to 30 seconds
+            if ollama_is_up():
+                break
+            time.sleep(1)
     pull(MODEL)
 
 
@@ -109,14 +133,15 @@ def chat(messages, tools=(), model=None):
         if r.status_code == 400 and _extra:      # a server that does not know the extra option: drop it
             _extra.clear()
             continue
-        if r.status_code in (429, 503):          # rate limits on a free tier: wait and try again
+        if r.status_code in (429, 500, 503):     # a rate limit, or the server stumbled: wait and try again
             time.sleep(10 * (attempt + 1))
             continue
         break
     r.raise_for_status()
     data = r.json()
     m, u = data["choices"][0]["message"], data.get("usage", {})
-    message = {"role": "assistant", "content": m.get("content") or ""}
+    text = re.sub(r"<\|?channel\|?>", "", m.get("content") or "")     # a marker some servers leave in the text
+    message = {"role": "assistant", "content": text}
     if m.get("tool_calls"):
         message["tool_calls"] = m["tool_calls"]
     CALL_LOG.append({"input": u.get("prompt_tokens", 0), "output": u.get("completion_tokens", 0),

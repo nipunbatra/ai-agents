@@ -4,6 +4,9 @@
     RECORD_DIR=data/traces ~/base/bin/python scripts/build_notebook.py --run
                                                  build, run every cell, keep the outputs, and write the traces
                                                  the slides use to data/traces/ (scripts/serve_gemma.sh serves the model)
+    ~/base/bin/python scripts/build_notebook.py --keep-outputs
+                                                 rebuild the code, keep the saved outputs (for a change that does
+                                                 not alter what any cell prints)
 
 The published notebook is kept short for a live demo. Two things in the source are for the author only and are taken
 out of the cells after they have run: calls to record(...), which save a run for the slides, and lines that end in
@@ -59,5 +62,11 @@ def published(source):
 for cell in nb.cells:
     if cell.cell_type == 'code':
         cell.source = published(cell.source)
+if '--keep-outputs' in sys.argv:                     # a source-only change: keep the outputs of the last run
+    before = nbformat.read(OUT, as_version=4).cells
+    assert [c.cell_type for c in before] == [c.cell_type for c in nb.cells], 'cells were added or removed: use --run'
+    for old, new in zip(before, nb.cells):
+        if new.cell_type == 'code':
+            new.outputs, new.execution_count = old.outputs, old.execution_count
 nbformat.write(nb, OUT)
 print(OUT, len(cells), 'cells', '(run)' if '--run' in sys.argv else '')
