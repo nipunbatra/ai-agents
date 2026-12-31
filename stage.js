@@ -105,21 +105,21 @@ export const statement=(html,sub='')=>`<div class="statement"><p>${html}</p>${su
  on: {you, model, tool, result, answer} each a build list ('1', '2,3') at which that stop is lit. o.round: a label. */
 let stripId=0;
 export function loopStrip(on={},{round=''}={}){
- const N=[['you','You',COL.amber,40,72],['model','Model',COL.guess,150,96],['tool','Tool',COL.target,264,80],['result','Result',COL.data,380,100],['answer','Answer',COL.green,516,108]];
-const y=96,h=44,id=`ls-${++stripId}`,GREY='#7B8698';
+ const N=[['you','You',COL.amber,40,72],['model','Model',COL.guess,150,96],['tool','Tool',COL.target,264,80],['result','Result',COL.data,380,100],['answer','Reply',COL.guess,516,108]];
+const y=96,h=44,id=`ls-${++stripId}`,GREY='#526179';
  const pill=(n,lit)=>{const [,name,c,x,w]=n;
   return `<rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="${h/2}" fill="${lit?c:'#fff'}" stroke="${c}" stroke-width="2.5"/>`+
    `<text x="${x}" y="${y+7.5}" text-anchor="middle" font-size="22" font-weight="${lit?700:600}" fill="${lit?'#fff':c}">${name}</text>`;};
  const mk=(mid,col)=>`<marker id="${mid}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${col}"/></marker>`;
  const out=(col,mid,dash)=>`<path d="M${N[1][3]},${y-h/2-5} C${N[1][3]},${y-104} ${N[4][3]},${y-104} ${N[4][3]},${y-h/2-8}" fill="none" stroke="${col}" stroke-width="2.5"${dash?' stroke-dasharray="5 6"':''} marker-end="url(#${mid})"/>`+
-  `<text x="${(N[1][3]+N[4][3])/2}" y="${y-40}" text-anchor="middle" font-size="22" font-weight="600" fill="${col}">no tool asked: done</text>`;
- let g=`<defs>${mk(id,GREY)}${mk(id+'g',COL.green)}</defs>`;
+  `<text x="${(N[1][3]+N[4][3])/2}" y="${y-40}" text-anchor="middle" font-size="22" font-weight="600" fill="${col}">No tool request</text>`;
+ let g=`<defs>${mk(id,GREY)}${mk(id+'g',COL.guess)}</defs>`;
  for(const [a,b] of [[0,1],[1,2],[2,3]])g+=`<line x1="${N[a][3]+N[a][4]/2+4}" y1="${y}" x2="${N[b][3]-N[b][4]/2-6}" y2="${y}" stroke="${GREY}" stroke-width="2.5" marker-end="url(#${id})"/>`;
  g+=`<path d="M${N[3][3]},${y+h/2+5} C${N[3][3]},${y+104} ${N[1][3]},${y+104} ${N[1][3]},${y+h/2+8}" fill="none" stroke="${GREY}" stroke-width="2.5" marker-end="url(#${id})"/>`;
- g+=`<text x="${(N[1][3]+N[3][3])/2}" y="${y+56}" text-anchor="middle" font-size="22" font-weight="600" fill="${GREY}">and round again</text>`;
+ g+=`<text x="${(N[1][3]+N[3][3])/2}" y="${y+56}" text-anchor="middle" font-size="22" font-weight="600" fill="${GREY}">Next call</text>`;
  g+=out(GREY,id,true);
- if(on.answer)g+=`<g data-only="${builds(on.answer)}">${out(COL.green,id+'g',false)}</g>`;
- for(const n of N){g+=`<g opacity=".7">${pill(n,false)}</g>`;if(on[n[0]])g+=`<g class="ls-on" data-only="${builds(on[n[0]])}"><rect class="ls-halo" x="${n[3]-n[4]/2-6}" y="${y-h/2-6}" width="${n[4]+12}" height="${h+12}" rx="${h/2+6}" fill="${n[2]}" opacity=".2"/>${pill(n,true)}</g>`;}
+ if(on.answer)g+=`<g data-only="${builds(on.answer)}">${out(COL.guess,id+'g',false)}</g>`;
+ for(const n of N){g+=`<g opacity=".92">${pill(n,false)}</g>`;if(on[n[0]])g+=`<g class="ls-on" data-only="${builds(on[n[0]])}"><rect class="ls-halo" x="${n[3]-n[4]/2-6}" y="${y-h/2-6}" width="${n[4]+12}" height="${h+12}" rx="${h/2+6}" fill="${n[2]}" opacity=".2"/>${pill(n,true)}</g>`;}
  return `<div class="lstrip">${round?`<span class="ls-round">${round}</span>`:''}<svg viewBox="0 0 576 194" role="img" aria-label="The loop: you, the model, a tool, its result, and the answer">${g}</svg></div>`;
 }
 import {ICONS} from './figures.js';

@@ -1,73 +1,66 @@
-# AI agents: language models that use tools in a loop
+# AI agents
 
-A talk for the **IITGN-X Residency Program** (eMasters, IIT Gandhinagar), 3 December 2026, by Nipun Batra, with a
-companion notebook. The session is listed as “The Engine of Autonomy: Unlocking the True Power of AI Agents”.
+**From answering questions to getting things done**
+Nipun Batra · IIT Gandhinagar
 
-- **Slides:** https://nipunbatra.github.io/ai-agents/ (arrow keys or space to step; `F` to present; `N` for notes)
-- **Read as notes:** https://nipunbatra.github.io/ai-agents/?reading
-- **PDF:** [exports/ai-agents.pdf](exports/ai-agents.pdf) (one page per slide) and
-  [exports/ai-agents-builds.pdf](exports/ai-agents-builds.pdf) (one page per click)
-- **Notebook:** [notebook/agents.ipynb](notebook/agents.ipynb) ·
-  [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/nipunbatra/ai-agents/blob/main/notebook/agents.ipynb)
+One self-contained HTML lecture, with a general route and a CS 203 route. A synthetic stationery shop gives us a broken billing function, an untidy inbox and six invoices. Follow a recorded agent through its requests, observations and errors. Decide where a deterministic check or a human approval belongs.
 
-## What the talk covers
+## Present the talk
 
-The talk builds one small agent and then uses it: an open model (Gemma 4), four tools (`read_file`, `write_file`,
-`edit_file`, `bash`) and a loop of about twenty lines, working on a small project folder. It moves between the slides
-and the notebook. A slide titled **"In the notebook"** names a numbered section (1.1, 1.2, …); the notebook has the
-same section, and the slide after it shows our own recorded run of it.
+[Open the slides](https://nipunbatra.github.io/ai-agents/) · [All versions and animations](https://nipunbatra.github.io/ai-agents/review.html) · [Standalone deck](https://nipunbatra.github.io/ai-agents/exports/ai-agents.html)
 
-| Part | |
-|---|---|
-| Opening | Two failing tests, a one-sentence request, and an agent that fixes the code |
-| 1 · From a model to an agent | The model on its own; one tool; the reply as a request; four tools; the loop as a flowchart and as code; the bug-fix run round by round; checking its work |
-| 2 · Inside one run | What the model reads each round; the instructions; notes that outlast a run |
-| 3 · The same agent, other jobs | Tidy a messy folder; check supplier invoices against orders; the same loop in real products; how much freedom each job should get |
-| 4 · How agents fail | Errors that add up; a file with hidden instructions; a person approves risky commands; an eval on two model sizes |
-| 5 · Agents in your organisation | Workflow or agent; should this task be an agent; raising autonomy in steps; cost; what changes for a team |
+| Route | Planned time | PDF |
+|---|---:|---|
+| [General](https://nipunbatra.github.io/ai-agents/) | 60 min | [73 pages](exports/ai-agents.pdf) |
+| [STT AI](https://nipunbatra.github.io/ai-agents/?course=stt) | 80 min | [87 pages](exports/ai-agents-stt.pdf) |
+| [Short](https://nipunbatra.github.io/ai-agents/?short) | 25 min | [27 pages](exports/ai-agents-short.pdf) |
+| [Full reference](https://nipunbatra.github.io/ai-agents/?all) | Select individual examples | [All slides](exports/ai-agents-all.pdf) · [Every reveal](exports/ai-agents-builds.pdf) |
 
-## The notebook
+Arrows step through builds. F presents, O opens the outline, N opens notes and R resets the current slide. Use Read for the completed slides. Read follows the selected route. Use `?all&reading` for the full reference.
 
-`notebook/agents.ipynb` builds the agent from scratch in plain Python, with no framework, and runs every example in
-the talk. It uses Google's open model **Gemma 4** through [Ollama](https://ollama.com), so it needs no key and no
-account: in Colab, choose a T4 GPU and run the cells (the first setup cell installs Ollama and downloads the model, about
-8 GB). On a laptop, install Ollama and run the same notebook. To use a hosted model instead, set
-`BACKEND = "gemini"` and supply a Gemini API key.
+## Teaching sequence
 
-Three examples to follow along with, all with the same four tools:
+1. Compare pasting an error, uploading a copy and connecting a workspace. Select a mode and play the [illustrated sequences](exports/clips/). These are synthetic illustrations. The actual billing actions and token counts come from recorded model traces.
+2. Reproduce a multiplication, inspect the tool request and follow the agent through the billing fix. Ask what stops the loop and what proves success.
+3. Step through five rows of context. Double the triangle, vary the prompt size and compare with all seven recorded calls. Separate logical input, attention work, prefix reuse and billing.
+4. Read a saved school discount. Inspect a partially completed file move. Compare invoices deterministically and review exceptions.
+5. Refuse an untrusted request. Inspect repeated trials, then decide whether to run a workflow, seek review or delegate.
+6. For CS 203, pause at the pair exercise. Compare twenty trial records, vary pricing and finish with the invoice lab. The trial data cover one bug. The six-case lab harness demonstrates how to broaden the benchmark.
 
-1. **Fix a failing test** (Part 1): the agent runs the tests, reads the code, changes one line, and runs them again.
-2. **Tidy a messy folder** (3.1): ten badly named files, sorted into folders and renamed by date and sender.
-3. **Check invoices against orders** (3.2): six supplier invoices, three with a problem, flagged with the reason.
+## Optional lab
 
-## How it is built
+Open [agents.ipynb](notebook/agents.ipynb) in Jupyter and run all on a CPU. The default path works offline with standard Python. A fast path needs Setup followed by 1.5, 1.6, 1.7 and 2.1. The replay reads embedded observations. The hands-on loop uses an in-memory project, a bounded registry and independent checks. It never runs a recorded shell command. The scripted lab policy and measured agent trace are labelled separately.
 
-The slides are one HTML page (`index.html`) on a small engine in `shared/`, with the talk in `parts/*.js` and the
-figures drawn as SVG and HTML (`figures.js`, `widgets.js`, and the editor, terminal, diff and file-tree screens in
-`stage.js`). No number is typed into a slide: every number comes from a JSON
-file in `data/`, written by a script in `scripts/sci/` that checks it. The real agent runs come from the notebook
-(`data/traces/`), and published numbers were checked against primary sources (`SOURCES.md`).
+For live tool selection in 1.6, change BACKEND to ollama with an existing local server and gemma4:12b installed, or gemini with an API key provided at the prompt. Only the synthetic billing exercise is sent. Hosted use can incur charges. The student program deliberately cannot execute arbitrary patches. It selects between two known billing rules.
 
-```bash
-python3 scripts/serve.py                      # http://127.0.0.1:8795/
+## Build and verify
+
+Use a current Node release with Puppeteer and a Chromium browser. Set PUPPETEER_EXECUTABLE_PATH if using an existing browser. Install nbformat in a Python environment. Start the preview server with `python3 scripts/serve.py`, then open [the local deck](http://127.0.0.1:8795/). Run the following commands from the repository root.
+
+```sh
+npm install
+python3 scripts/sci/traces.py
+python3 scripts/build_notebook.py --run
+python3 scripts/check_sync.py
+node scripts/clips.mjs
+python3 scripts/offline.py
+node scripts/verify.mjs
+node scripts/density.mjs
+node scripts/export.mjs
+node scripts/check-routes.mjs
+node scripts/check-offline.mjs
 ```
 
-```bash
-node scripts/verify.mjs && node scripts/density.mjs && node scripts/export.mjs
-```
+FFmpeg is needed for the standalone GIF and MP4 files. The slides play GIFs on entry and use static results for reduced motion and PDF. Use Play and Result for playback. The first three clips also have four static checkpoints for discussing the editor and chat side by side. The notebook builder embeds data/traces and executes the CPU lab. It does not start a model. The legacy tool schema and request settings live in data/recorded-menu.json. Historical model rates are illustrative. See [sources](SOURCES.md) and [speaker notes](speaker-notes.md).
 
-To re-record the runs the slides show (Gemma 4 served locally by llama.cpp; the numbers on the slides follow):
-
-```bash
-sh scripts/serve_gemma.sh 12b & sh scripts/serve_gemma.sh e4b &
-RECORD_DIR=data/traces AGENT_BASE_URL=http://127.0.0.1:8791/v1 AGENT_SERVERS='{"gemma4:e4b":"http://127.0.0.1:8792/v1"}' python3 scripts/build_notebook.py --run
-python3 scripts/sci/traces.py && python3 scripts/check_sync.py
-```
-
-`AUTHORING.md` describes the conventions; `plan/slow-deck.md` is the brief for the current deck: the story, the data, the
-screen components (`stage.js`) and the voice.
+Author shared slides in parts/ and teaching extensions in studio.js and studio.css. The latter selects route membership. Pacing lives in kit.js. Rebuild exports after changing content. The QR codes and Colab links target the public repository, so use the local files when reviewing unpublished changes.
 
 ## Credits
 
-Illustrations generated with Google's Gemini image model (prompts in `plan/images.json`). Air-quality data: CAMS via
-Open-Meteo (CC BY 4.0). Slide engine adapted from the ES 667 Deep Learning lectures.
+Existing illustrations generated using Google's Gemini image model, with prompts in plan/images.json. The slide engine was adapted from the ES 667 Deep Learning lectures. Air-quality data from CAMS via Open-Meteo (CC BY 4.0).
+
+## Present offline
+
+On the [materials page](https://nipunbatra.github.io/ai-agents/review.html), choose **Download offline slides**. Open the downloaded HTML file in a modern browser. It includes all five animated examples and the STT AI route. The Demos button jumps between examples. External links and Colab require a network connection.
+
+Run `python3 scripts/offline.py` to regenerate `exports/ai-agents.html`. Run `node scripts/check-offline.mjs` to check both editions, reading mode and animation playback with the browser offline.

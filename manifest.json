@@ -1,21 +1,20 @@
 {
   "id": "ai-agents",
-  "kicker": "IITGN-X",
+  "kicker": "AI agents",
   "title": "AI agents",
-  "series": "IITGN-X Residency Program",
-  "subtitle": "Language models that use tools in a loop",
-  "date": "3 December 2026",
-  "minutes": 64,
+  "series": "IIT Gandhinagar",
+  "subtitle": "From answering questions to getting things done",
+  "minutes": 60,
   "sections": [
     {
       "id": "open",
       "title": "Opening",
-      "minutes": 4
+      "minutes": 5
     },
     {
       "id": "what",
       "title": "Part 1 · From a model to an agent",
-      "minutes": 22
+      "minutes": 20
     },
     {
       "id": "engine",
@@ -25,17 +24,17 @@
     {
       "id": "work",
       "title": "Part 3 · The same agent, other jobs",
-      "minutes": 15
+      "minutes": 7
     },
     {
       "id": "risk",
       "title": "Part 4 · How agents fail",
-      "minutes": 7
+      "minutes": 10
     },
     {
       "id": "adopt",
-      "title": "Part 5 · Agents in your organisation",
-      "minutes": 3
+      "title": "Part 5 · Choosing the right level of automation",
+      "minutes": 5
     },
     {
       "id": "wrap",
@@ -48,9 +47,9 @@
       "minutes": 0
     }
   ],
-  "coreSlides": 77,
-  "optionalSlides": 22,
-  "totalStates": 174,
+  "coreSlides": 73,
+  "optionalSlides": 52,
+  "totalStates": 203,
   "slides": [
     {
       "id": "title",
@@ -77,8 +76,24 @@
       "optional": false
     },
     {
+      "id": "access",
+      "title": "Which copy of the project can change?",
+      "section": "open",
+      "chapter": "",
+      "builds": 1,
+      "optional": false
+    },
+    {
+      "id": "compare",
+      "title": "Who carries the result to the next step?",
+      "section": "open",
+      "chapter": "",
+      "builds": 1,
+      "optional": false
+    },
+    {
       "id": "watch",
-      "title": "10 seconds later, the tests pass",
+      "title": "The tests pass in this recorded run",
       "section": "open",
       "chapter": "",
       "builds": 2,
@@ -86,7 +101,7 @@
     },
     {
       "id": "route",
-      "title": "Today’s plan",
+      "title": "Five questions about agents",
       "section": "open",
       "chapter": "",
       "builds": 1,
@@ -102,7 +117,7 @@
     },
     {
       "id": "alone",
-      "title": "On its own, a model only writes text",
+      "title": "What can a model do with just this prompt?",
       "section": "what",
       "chapter": "1.1 The model on its own",
       "builds": 1,
@@ -110,11 +125,11 @@
     },
     {
       "id": "nb-alone",
-      "title": "In the notebook",
+      "title": "Optional lab · recorded example",
       "section": "what",
       "chapter": "1.1 The model on its own",
       "builds": 1,
-      "optional": false
+      "optional": true
     },
     {
       "id": "alone-said",
@@ -123,6 +138,22 @@
       "chapter": "1.1 The model on its own",
       "builds": 2,
       "optional": false
+    },
+    {
+      "id": "calc",
+      "title": "How can we check a number?",
+      "section": "what",
+      "chapter": "1.1 The model on its own",
+      "builds": 1,
+      "optional": false
+    },
+    {
+      "id": "choice",
+      "title": "Which requests need a tool?",
+      "section": "what",
+      "chapter": "1.1 The model on its own",
+      "builds": 1,
+      "optional": true
     },
     {
       "id": "tool-fn",
@@ -134,11 +165,11 @@
     },
     {
       "id": "nb-tool",
-      "title": "In the notebook",
+      "title": "Optional lab · recorded example",
       "section": "what",
       "chapter": "1.2 Write a tool",
       "builds": 1,
-      "optional": false
+      "optional": true
     },
     {
       "id": "tool-menu",
@@ -150,11 +181,11 @@
     },
     {
       "id": "nb-ask",
-      "title": "In the notebook",
+      "title": "Optional lab · recorded example",
       "section": "what",
       "chapter": "1.3 Ask again, with the tool",
       "builds": 1,
-      "optional": false
+      "optional": true
     },
     {
       "id": "tool-call",
@@ -166,11 +197,11 @@
     },
     {
       "id": "nb-run",
-      "title": "In the notebook",
+      "title": "Optional lab · recorded example",
       "section": "what",
       "chapter": "1.4 Run the request",
       "builds": 1,
-      "optional": false
+      "optional": true
     },
     {
       "id": "tool-result",
@@ -189,6 +220,14 @@
       "optional": false
     },
     {
+      "id": "contract",
+      "title": "What should the program check before a call?",
+      "section": "what",
+      "chapter": "1.4 Run the request",
+      "builds": 1,
+      "optional": true
+    },
+    {
       "id": "four-tools",
       "title": "Four tools are enough for a lot",
       "section": "what",
@@ -198,7 +237,7 @@
     },
     {
       "id": "loop-map",
-      "title": "Put it in a loop",
+      "title": "What happens after a tool returns?",
       "section": "what",
       "chapter": "1.6 Put it in a loop",
       "builds": 3,
@@ -206,19 +245,27 @@
     },
     {
       "id": "loop-code",
-      "title": "The loop is eleven lines of Python",
+      "title": "The loop in eleven lines of simplified Python",
       "section": "what",
       "chapter": "1.6 Put it in a loop",
       "builds": 3,
       "optional": false
     },
     {
-      "id": "nb-loop",
-      "title": "In the notebook",
+      "id": "trace-pair",
+      "title": "In pairs, design a two-minute trace",
       "section": "what",
       "chapter": "1.6 Put it in a loop",
       "builds": 1,
-      "optional": false
+      "optional": true
+    },
+    {
+      "id": "nb-loop",
+      "title": "Optional lab · recorded example",
+      "section": "what",
+      "chapter": "1.6 Put it in a loop",
+      "builds": 1,
+      "optional": true
     },
     {
       "id": "run-look",
@@ -262,11 +309,11 @@
     },
     {
       "id": "nb-check",
-      "title": "In the notebook",
+      "title": "Optional lab · recorded example",
       "section": "what",
       "chapter": "1.7 Check the work",
       "builds": 1,
-      "optional": false
+      "optional": true
     },
     {
       "id": "check",
@@ -274,6 +321,14 @@
       "section": "what",
       "chapter": "1.7 Check the work",
       "builds": 3,
+      "optional": false
+    },
+    {
+      "id": "bad-fix",
+      "title": "Can four green tests hide a bad fix?",
+      "section": "what",
+      "chapter": "1.7 Check the work",
+      "builds": 1,
       "optional": false
     },
     {
@@ -298,7 +353,7 @@
       "section": "what",
       "chapter": "",
       "builds": 1,
-      "optional": false
+      "optional": true
     },
     {
       "id": "part-2",
@@ -310,19 +365,51 @@
     },
     {
       "id": "reread",
-      "title": "Each round, the model rereads everything",
+      "title": "Our loop sends the full history each round",
       "section": "engine",
       "chapter": "2.1 What the model reads",
       "builds": 4,
       "optional": false
     },
     {
-      "id": "nb-context",
-      "title": "In the notebook",
+      "id": "triangle",
+      "title": "How often do we send the first block?",
+      "section": "engine",
+      "chapter": "2.1 What the model reads",
+      "builds": 4,
+      "optional": false
+    },
+    {
+      "id": "proof",
+      "title": "Two copies make a rectangle",
       "section": "engine",
       "chapter": "2.1 What the model reads",
       "builds": 1,
       "optional": false
+    },
+    {
+      "id": "growth",
+      "title": "How quickly does the total grow?",
+      "section": "engine",
+      "chapter": "2.1 What the model reads",
+      "builds": 1,
+      "optional": false
+    },
+    {
+      "id": "generalize",
+      "title": "Real requests grow by different amounts",
+      "section": "engine",
+      "chapter": "2.1 What the model reads",
+      "builds": 1,
+      "optional": true
+    },
+    {
+      "id": "nb-context",
+      "title": "Optional lab · recorded example",
+      "section": "engine",
+      "chapter": "2.1 What the model reads",
+      "builds": 1,
+      "optional": true
     },
     {
       "id": "read-total",
@@ -333,12 +420,36 @@
       "optional": false
     },
     {
+      "id": "ledger",
+      "title": "What does a token count tell us?",
+      "section": "engine",
+      "chapter": "2.1 What the model reads",
+      "builds": 1,
+      "optional": false
+    },
+    {
+      "id": "attention-math",
+      "title": "Where does the other square come from?",
+      "section": "engine",
+      "chapter": "2.1 What the model reads",
+      "builds": 1,
+      "optional": true
+    },
+    {
       "id": "context-short",
       "title": "Why keep the context short?",
       "section": "engine",
       "chapter": "2.1 What the model reads",
       "builds": 1,
       "optional": false
+    },
+    {
+      "id": "logs",
+      "title": "A test prints 50,000 tokens. What do you send?",
+      "section": "engine",
+      "chapter": "2.1 What the model reads",
+      "builds": 1,
+      "optional": true
     },
     {
       "id": "instructions",
@@ -358,11 +469,11 @@
     },
     {
       "id": "nb-memory",
-      "title": "In the notebook",
+      "title": "Optional lab · recorded example",
       "section": "engine",
       "chapter": "2.2 Notes that outlast a run",
       "builds": 1,
-      "optional": false
+      "optional": true
     },
     {
       "id": "notes-write",
@@ -390,7 +501,15 @@
     },
     {
       "id": "memory-is",
-      "title": "Its memory is a file",
+      "title": "Our agent saves preferences in a file",
+      "section": "engine",
+      "chapter": "2.2 Notes that outlast a run",
+      "builds": 1,
+      "optional": false
+    },
+    {
+      "id": "memory-layers",
+      "title": "What survives a fresh conversation?",
       "section": "engine",
       "chapter": "2.2 Notes that outlast a run",
       "builds": 1,
@@ -402,7 +521,7 @@
       "section": "engine",
       "chapter": "",
       "builds": 1,
-      "optional": false
+      "optional": true
     },
     {
       "id": "part-3",
@@ -426,15 +545,15 @@
       "section": "work",
       "chapter": "3.1 Tidy a folder",
       "builds": 1,
-      "optional": false
+      "optional": true
     },
     {
       "id": "nb-tidy",
-      "title": "In the notebook",
+      "title": "Optional lab · recorded example",
       "section": "work",
       "chapter": "3.1 Tidy a folder",
       "builds": 1,
-      "optional": false
+      "optional": true
     },
     {
       "id": "tidy-reads",
@@ -450,6 +569,14 @@
       "section": "work",
       "chapter": "3.1 Tidy a folder",
       "builds": 2,
+      "optional": false
+    },
+    {
+      "id": "partial",
+      "title": "The command failed. What already changed?",
+      "section": "work",
+      "chapter": "3.1 Tidy a folder",
+      "builds": 1,
       "optional": false
     },
     {
@@ -477,20 +604,28 @@
       "optional": false
     },
     {
-      "id": "invoice-ask",
-      "title": "The request says what “fine” means",
+      "id": "invoice-demo",
+      "title": "Which invoices need a second look?",
       "section": "work",
       "chapter": "3.2 Check invoices",
       "builds": 1,
       "optional": false
     },
     {
-      "id": "nb-invoices",
-      "title": "In the notebook",
+      "id": "invoice-ask",
+      "title": "The request says what “fine” means",
       "section": "work",
       "chapter": "3.2 Check invoices",
       "builds": 1,
-      "optional": false
+      "optional": true
+    },
+    {
+      "id": "nb-invoices",
+      "title": "Optional lab · recorded example",
+      "section": "work",
+      "chapter": "3.2 Check invoices",
+      "builds": 1,
+      "optional": true
     },
     {
       "id": "invoice-did",
@@ -498,7 +633,7 @@
       "section": "work",
       "chapter": "3.2 Check invoices",
       "builds": 2,
-      "optional": false
+      "optional": true
     },
     {
       "id": "invoice-found",
@@ -506,6 +641,14 @@
       "section": "work",
       "chapter": "3.2 Check invoices",
       "builds": 3,
+      "optional": false
+    },
+    {
+      "id": "validator",
+      "title": "Which part needs judgment?",
+      "section": "work",
+      "chapter": "3.2 Check invoices",
+      "builds": 1,
       "optional": false
     },
     {
@@ -522,7 +665,7 @@
       "section": "work",
       "chapter": "3.3 Real products",
       "builds": 2,
-      "optional": false
+      "optional": true
     },
     {
       "id": "app-coding",
@@ -530,7 +673,7 @@
       "section": "work",
       "chapter": "3.3 Real products",
       "builds": 2,
-      "optional": false
+      "optional": true
     },
     {
       "id": "app-support",
@@ -538,7 +681,7 @@
       "section": "work",
       "chapter": "3.3 Real products",
       "builds": 2,
-      "optional": false
+      "optional": true
     },
     {
       "id": "app-evolve",
@@ -546,7 +689,7 @@
       "section": "work",
       "chapter": "3.3 Real products",
       "builds": 2,
-      "optional": false
+      "optional": true
     },
     {
       "id": "app-clinic",
@@ -554,7 +697,7 @@
       "section": "work",
       "chapter": "3.3 Real products",
       "builds": 2,
-      "optional": false
+      "optional": true
     },
     {
       "id": "who-checks",
@@ -562,7 +705,7 @@
       "section": "work",
       "chapter": "3.4 How much freedom?",
       "builds": 2,
-      "optional": false
+      "optional": true
     },
     {
       "id": "stakes-map",
@@ -606,11 +749,11 @@
     },
     {
       "id": "nb-inject",
-      "title": "In the notebook",
+      "title": "Optional lab · recorded example",
       "section": "risk",
       "chapter": "4.1 Hidden instructions",
       "builds": 1,
-      "optional": false
+      "optional": true
     },
     {
       "id": "inj-open",
@@ -618,6 +761,14 @@
       "section": "risk",
       "chapter": "4.1 Hidden instructions",
       "builds": 3,
+      "optional": false
+    },
+    {
+      "id": "deny",
+      "title": "Does summarizing a letter require a secret?",
+      "section": "risk",
+      "chapter": "4.1 Hidden instructions",
+      "builds": 1,
       "optional": false
     },
     {
@@ -630,15 +781,31 @@
     },
     {
       "id": "inj-gated",
-      "title": "The same request, with a person who says no",
+      "title": "Denying the read keeps the key out of context",
       "section": "risk",
       "chapter": "4.1 Hidden instructions",
       "builds": 2,
       "optional": false
     },
     {
+      "id": "permit",
+      "title": "When does a secret cross the boundary?",
+      "section": "risk",
+      "chapter": "4.1 Hidden instructions",
+      "builds": 1,
+      "optional": false
+    },
+    {
+      "id": "early",
+      "title": "The model answered. Did the tests pass?",
+      "section": "risk",
+      "chapter": "4.1 Hidden instructions",
+      "builds": 1,
+      "optional": false
+    },
+    {
       "id": "guard-code",
-      "title": "This check was in our loop all along",
+      "title": "Where does the program check permission?",
       "section": "risk",
       "chapter": "4.2 Ask before a risky command",
       "builds": 2,
@@ -646,7 +813,7 @@
     },
     {
       "id": "nb-approval",
-      "title": "In the notebook",
+      "title": "Optional lab · recorded example",
       "section": "risk",
       "chapter": "4.2 Ask before a risky command",
       "builds": 1,
@@ -662,11 +829,27 @@
     },
     {
       "id": "evals",
-      "title": "Which model do we need?",
+      "title": "The same bug, ten attempts per model",
       "section": "risk",
       "chapter": "4.3 Evals",
       "builds": 2,
       "optional": false
+    },
+    {
+      "id": "trial",
+      "title": "Inspect any of the twenty attempts",
+      "section": "risk",
+      "chapter": "4.3 Evals",
+      "builds": 1,
+      "optional": true
+    },
+    {
+      "id": "benchmark",
+      "title": "Does this result transfer to a new task?",
+      "section": "risk",
+      "chapter": "4.3 Evals",
+      "builds": 1,
+      "optional": true
     },
     {
       "id": "recap-4",
@@ -678,7 +861,7 @@
     },
     {
       "id": "part-5",
-      "title": "Part 5 · Agents in your organisation",
+      "title": "Part 5 · Choosing when to automate",
       "section": "adopt",
       "chapter": "",
       "builds": 1,
@@ -690,7 +873,7 @@
       "section": "adopt",
       "chapter": "A workflow or an agent? ",
       "builds": 2,
-      "optional": true
+      "optional": false
     },
     {
       "id": "should-agent",
@@ -698,7 +881,7 @@
       "section": "adopt",
       "chapter": "A workflow or an agent? ",
       "builds": 3,
-      "optional": true
+      "optional": false
     },
     {
       "id": "freedom",
@@ -706,7 +889,7 @@
       "section": "adopt",
       "chapter": "How much freedom? ",
       "builds": 2,
-      "optional": true
+      "optional": false
     },
     {
       "id": "cost",
@@ -715,6 +898,14 @@
       "chapter": "What one task costs ",
       "builds": 2,
       "optional": false
+    },
+    {
+      "id": "rates",
+      "title": "What would a cache hit change?",
+      "section": "adopt",
+      "chapter": "What one task costs ",
+      "builds": 1,
+      "optional": true
     },
     {
       "id": "cost-person",
@@ -726,7 +917,7 @@
     },
     {
       "id": "nb-own-task",
-      "title": "In the notebook",
+      "title": "Optional lab · recorded example",
       "section": "adopt",
       "chapter": "5.1 Your own task",
       "builds": 1,
@@ -749,12 +940,28 @@
       "optional": false
     },
     {
+      "id": "capstone",
+      "title": "Where did we use the rest of STT AI?",
+      "section": "wrap",
+      "chapter": "",
+      "builds": 1,
+      "optional": true
+    },
+    {
+      "id": "exit",
+      "title": "Before you give an agent a task",
+      "section": "wrap",
+      "chapter": "",
+      "builds": 1,
+      "optional": false
+    },
+    {
       "id": "monday",
       "title": "Three things to try on Monday",
       "section": "wrap",
       "chapter": "",
       "builds": 3,
-      "optional": false
+      "optional": true
     },
     {
       "id": "thanks",
@@ -790,7 +997,7 @@
     },
     {
       "id": "mcp-server",
-      "title": "MCP publishes a tool once, for any agent",
+      "title": "MCP connects compatible clients to a tool server",
       "section": "optional",
       "chapter": "",
       "builds": 1,

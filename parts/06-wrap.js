@@ -23,30 +23,30 @@ const qr=(k,color=COL.ink)=>`<svg viewBox="-2 -2 ${Q[k].size+4} ${Q[k].size+4}" 
 
 // ---------------------------------------------------------------------------------------- the talk on one map
 // One build per part: the boxes that part was about, tagged with the part's name. The two guards appear with Part 4.
-const SUM=[{hi:['ask','tool'],here:{ask:'',tool:'Part 1'}},{hi:['model','result'],here:{model:'Part 2',result:''}},{hi:'goal',here:'Part 3'},
- {hi:'gate',here:'Part 4',guards:true},{hi:['gate','answer'],here:{gate:'',answer:'Part 5'},guards:true}];
+const SUM=[{hi:['ask','tool']},{hi:['model','result']},{hi:'goal'},
+ {hi:['gate','limit'],guards:true},{hi:['answer','check'],guards:true}];
 S_('summary','wrap','The whole talk, on one loop',{builds:5,
- body:SUM.map((o,i)=>only(String(i+1),loopMap({...o,alt:`The agent loop as a flowchart, with the boxes of Part ${i+1} highlighted`}))).join(''),
+ body:SUM.map((o,i)=>only(String(i+1),loopMap(o))).join(''),
  lines:['Part 1: the model writes a request and our code runs the tool, again and again, until the model stops asking.',
-  'Part 2: each round the model rereads the whole conversation, which only grows. To remember across runs, it writes notes to a file.',
-  'Part 3: the same loop, given a new goal, tidied a folder and checked invoices. Real products run this loop too.',
+  'Part 2: our loop sends the retained history on each call. To remember across runs, it writes notes to a file.',
+  'Part 3: the same loop, given a new goal, tidied a folder and checked invoices. A fixed comparison can verify the amounts.',
   'Part 4: a file carried hidden instructions, so a person approves risky requests. Evals count how often it works.',
-  'Part 5: a run cost less than a rupee. The person who checks it costs far more, so make results quick to check.'],
+  'Part 5: our example API estimate was under ₹1. Review time dominated, so make results quick to check.'],
  ask:['Who runs the tool: the model, or our code?','What does the model remember from one run to the next?','What did we change between the three jobs?','Which of these two guards would your first agent need?','Which box costs the most?'],
  expected:['Our code. The model only writes the request.','Nothing, unless something was written to a file that the next run reads.','Only the sentence that states the goal. The tools and the loop stayed the same.',
   'Both. The step limit always; the approval before anything that cannot be undone.','The last one: a person’s time to check the answer costs far more than the model.'],
  point:'The whole talk sits on the loop from Part 1.',
- transition:'So what can you do on Monday?'});
+ transition:'What should we ask before giving an agent a task?'});
 
 // ---------------------------------------------------------------------------------------- three things for Monday
 const MON=[[COL.target,'Run the notebook','In Colab, with no key.'],
- [COL.amber,'Give it a task from your own work','One sentence, in section 5.1.'],
+ [COL.amber,'Give it a task from your own work','Extend the challenge in 5.1.'],
  [COL.green,'Write down the checks first','How will you know it is right?']];
 S_('monday','wrap','Three things to try on Monday',{builds:3,nb:nb('part-0','▶ The notebook'),
  body:`<div class="w6-monday"><div class="w6-mon">${MON.map(([c,t,d],i)=>`<div style="--c:${c}"><span class="n">${i+1}</span><div><h3>${t}</h3><p>${d}</p></div></div>`).join('')}</div>
   <div class="w6-qr"><figure>${qr('notebook')}<figcaption>The notebook<small>Opens in Colab</small></figcaption></figure></div></div>`,
- lines:['First, run the notebook. Every run you saw today came from it, on an open model, with no key and no bill.',
-  'Then change one sentence in section 5.1, and give the agent a task from your own work.',
+ lines:['Run the offline lab. The reference traces are embedded.',
+  'Adapt the invoice challenge to a synthetic example from your own work.',
   'But before you run it, write down how you will check the result. Those checks are your first evals.'],
  ask:['Who has a laptop open? Scan the code and run the first cell now.','Which task from your week would you type in?','For that task, what would a correct result look like?'],
  expected:['A few will open it. Promise help after the session.','Reconciliations, weekly reports, sorting a shared folder, checking one document against another.',

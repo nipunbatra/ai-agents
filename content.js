@@ -5,5 +5,6 @@ const FILES=['00-opening','01-what','02-engine','03a-work','03b-work','04-risk',
 const one=new URLSearchParams(location.search).get('part');
 if(one&&!FILES.some(f=>f.startsWith(one+'-')))throw new Error('No part '+one);
 for(const f of FILES)if(!one||f.startsWith(one+'-'))await import(`./parts/${f}.js`);
+const studio=one?null:await import('./studio.js');
 export {meta,slides};
-export const mount=(stage,ctx)=>mountWidgets(stage,ctx,{});
+export const mount=(stage,ctx)=>{mountWidgets(stage,ctx,{});studio?.bind(stage,ctx)};

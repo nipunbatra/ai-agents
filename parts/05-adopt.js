@@ -47,7 +47,7 @@ css(`.p5-wf .p5-later{transition:opacity .38s ease}.scene[data-build="1"] .p5-wf
  .reading .p5-pay>div{grid-template-columns:120px minmax(0,1fr)}.reading .p5-pay b{font-size:38px}.reading .p5-quote{font-size:24px}
  .reading .p5-why{grid-template-columns:max-content 24px minmax(0,1fr);font-size:18px;gap:10px 8px;padding-left:0}.reading .p5-why .g{min-width:0;overflow-wrap:anywhere}}`);
 
-partBreak(5,'Agents in your organisation','You have seen one small agent do three jobs, and fail. Now, what one task costs a team.',
+partBreak(5,'Choosing when to automate','You have seen one small agent do three jobs, and fail. Now, what one task costs a team.',
  ['What the model costs','What the person who checks costs'],
  {img:'part-adopt.jpg',alt:'Illustration: colleagues at a table looking at a flowchart on a screen, with a small staircase beside them',nb:nb('nb-5-1'),
   line:'Key question: what does one task cost, once a person has checked the result?',
@@ -64,10 +64,10 @@ chap('A workflow or an agent?','');
  // Click 2 adds the route for an invoice that does not match: down to the person and the model of the loop.
  const W=1152,H=400,X0=372,GREY='#7B8698';
  const strip=loopStrip({you:'2',model:'2'}),vb=strip.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/)||[0,576,174],VW=+vb[1],VH=+vb[2];
- const you=(strip.match(/<g opacity="\.7"><rect x="([\d.]+)" y="([\d.]+)" width="([\d.]+)" height="([\d.]+)"/)||[0,4,60,72,44]).slice(1).map(Number);
+ const you=(strip.match(/<g opacity="\.92"><rect x="([\d.]+)" y="([\d.]+)" width="([\d.]+)" height="([\d.]+)"/)||[0,4,60,72,44]).slice(1).map(Number);
  const k=(W-X0)/VW,SY=H-VH*k,ph=you[3]*k,fs=+(strip.match(/font-size="(\d+)"[^>]*>You</)||[0,21])[1]*k;
  const youX=X0+(you[0]+you[2]/2)*k,youTop=SY+you[1]*k,y2=youTop+ph/2,y1=ph/2+14;
- const PILLS=[['Invoice',COL.data,0],['Read',COL.target,1],['Match',COL.target,1],['Pay',COL.target,1]];
+ const PILLS=[['Invoice',COL.data,0],['Read',COL.target,1],['Match',COL.target,1],['Log',COL.target,1]];
  const ws=PILLS.map(([t])=>t.length*fs*.58+ph*.8),xs=[X0,X0+ws[0]+56,X0+ws[0]+ws[1]+112,W-ws[3]];
  let g='';
  PILLS.forEach(([t,c,lit],i)=>{const x=xs[i],w=ws[i];
@@ -83,12 +83,12 @@ chap('A workflow or an agent?','');
  g+=gat(2,`<path d="M${xm.toFixed(1)},${(y1+ph/2+6).toFixed(1)} V${yk.toFixed(1)} H${youX.toFixed(1)}" fill="none" stroke="${DK}" stroke-width="3.2" stroke-linejoin="round"/>`+
   arrow(youX,yk,youX,youTop-9,{stroke:DK,w:3.2,head:15})+label((xm+youX)/2,yk-13,'it does not match',{size:22,fill:DK,anchor:'middle',weight:700}));
  S_('workflow','adopt','A workflow or an agent?',{builds:2,
-  body:fig(W,H,g,'One invoice, two routes. If it matches its order it is read, matched and paid: a workflow, whose steps we write. If it does not match, it goes to a person and an agent: the loop, where the model chooses each step.','p5-wf'),
-  lines:['An invoice that matches its order is read, matched and paid. Those steps never change, so we write them once, as code.',
+  body:fig(W,H,g,'One invoice, two routes. If it matches its order it is read, matched and logged: a workflow, whose steps we write. If it does not match, it goes to a person and an agent: the loop, where the model chooses each step.','p5-wf'),
+  lines:['An invoice that matches its order is read, matched and logged. Those steps never change, so we write them once, as code.',
    'One that does not match needs judgement: what is wrong, and what next? That goes to an agent, or to a person.'],
   ask:['Name a job in your team that follows the same steps every time.','In Part 3 our agent checked the invoices. Which part of that job would you now write as a workflow?'],
   expected:['Monthly reports, standard approvals, payroll runs, matching invoices to orders.',
-   `Reading each invoice and comparing it with its order: the same steps for all ${word(NI)}. The ${word(IV.problems)} that do not match are where the judgement is, and that goes to an agent or a person.`],
+   `Reading each invoice and comparing it with its order takes the same steps for all ${word(NI)}. The ${word(IV.problems)} that do not match are where the judgement is, and that goes to an agent or a person.`],
   point:'A workflow has steps we fix in advance. An agent chooses each step after reading the last result.',
   misconception:'That a workflow cannot use a model. A model can do one step, such as reading the invoice, while our code still fixes the order of the steps.',
   demo:`Part 3 had no workflow, so the agent did the whole job: it checked the ${word(NI)} invoices and flagged ${word(FLAGGED)}. A team that pays invoices every week writes the matching down once, and keeps the agent, or a person, for the ones that fail. The bug fix of Part 1 could not be written down: each step depended on what the last one found.`,
@@ -139,18 +139,18 @@ S_('should-agent','adopt','Should this task be an agent?',{builds:3,
  body:['q1','q2','q3'].map((q,i)=>only(String(i+1),decide(q))).join(''),
  lines:['Take one task from your team. First question: do its steps change from case to case? If not, write a workflow.',
   'If they do, an agent may help. Second question: can a person check its result in a minute or two?',
-  'Third: is a mistake costly, or impossible to undo? Your answers lead to one of the four corners of Part 3’s map.'],
+  'Third: is a mistake costly, or impossible to undo? Use the risk and the cost of checking to choose who approves.'],
  ask:['Take the task you named a minute ago. Does it follow the same steps every time?',
   'How did we check each of our three jobs today, and how long did it take?',
   'Our agent edits a file in a test folder, or it pays a supplier. Which mistake is costly?'],
  expected:['Often yes: monthly reports, standard approvals, matching invoices. That is good news: a workflow is cheaper to build and to run.',
   'The bug fix: run the tests and read a one-line change. The folder: list it. The invoices: compare with the orders. Seconds each. A strategy memo or a diagnosis would take an expert an hour.',
-  `The payment. A wrong edit can be undone in a second; money that has left cannot. On Part 3’s map these could run on their own: ${byZone(true,false)}. These needed approval: ${byZone(true,true)}.`],
+  `The payment. A wrong edit can be undone in a second; money that has left cannot. In our examples these could run on their own: ${byZone(true,false)}. These needed approval: ${byZone(true,true)}.`],
  point:'Three questions place a task: do the steps change, can a person check the result cheaply, and what does a mistake cost?',
  misconception:'That a more capable model moves a task to a safer box. It can make mistakes rarer, but what a mistake costs stays the same, so the approval before a step that cannot be undone stays.',
  demo:'Read the third click as two pairs. Cheap to check: if a mistake is costly the agent acts and a person approves; if not, let it run. Hard to check: if a mistake is costly a person leads; if not, the agent only drafts.',
  transition:'A person approves: that is something our own code arranges. How often should it ask?',
- source:'The four boxes on the right are the four zones of the stakes map in Part 3.'});
+ source:'Compare the four cases in the optional stakes map.'});
 
 // ---------------------------------------------------------------------------------------- how much freedom
 chap('How much freedom?','');
@@ -174,7 +174,7 @@ chap('How much freedom?','');
  g+=gat(2,riser(0)+riser(1));
  S_('freedom','adopt','Give an agent more freedom in steps',{builds:2,nb:nb('nb-4-2','▶ Open 4.2 in Colab'),
   body:fig(W,H,g,'Three steps: always ask, ask when it is risky, never ask. Our notebook is on the middle step. At each step up: move up when the evals pass, and step back down when errors rise.'),
-  lines:['Before a request runs, our code can ask a person: always, when it is risky, or never. Our notebook asked when it was risky.',
+  lines:['Before a request runs, our code can ask a person: always, when it is risky, or never. Our recorded program asked about selected requests.',
    'Start on the bottom step. Move up when evals on your own past cases pass. Step back when errors rise.'],
   ask:['What happened in Part 4 when the agent asked to delete files?','What would convince you to move up a step?'],
   expected:['The loop stopped and asked us first. rm is not on the list of safe commands, so it could not run until a person answered.',
@@ -191,14 +191,14 @@ chap('What one task costs','');
 S_('cost','adopt','What did the bug fix cost?',{builds:2,
  body:`<div class="duo" style="--l:.9fr;--r:1.1fr;align-items:stretch"><div><div class="p5-bill"><small>The bug fix</small>
    <div><span>rounds</span><b>${A.rounds}</b></div><div><span>tokens read</span><b>${big(A.tokens_read)}</b></div><div><span>tokens written</span><b>${big(A.tokens_written)}</b></div></div></div>
-  <div class="p5-pay"><div style="--c:${COL.target}"><b>₹0</b><div><small>On our laptop</small><p>${esc(MODEL)}, an open model</p></div></div>
-   <div style="--c:${COL.guess}"><b><span data-only="1">₹ ?</span><span data-only="2">₹${num(A.inr_hosted,2)}</span></b><div><small>On a hosted model</small><p>${esc(H.name)}, same tokens</p></div></div></div></div>`,
+  <div class="p5-pay"><div style="--c:${COL.target}"><b>₹0</b><div><small>Local API fee</small><p>${esc(MODEL)}, an open model</p></div></div>
+   <div style="--c:${COL.guess}"><b><span data-only="1">₹ ?</span><span data-only="2">₹${num(A.inr_hosted,2)}</span></b><div><small>Illustrative · uncached</small><p>${esc(H.name)}, same tokens</p></div></div></div></div>`,
  lines:[`The bug fix took ${word(A.rounds)} rounds. ${esc(MODEL)} ran on a laptop, so we paid nothing per token. What would a hosted model charge?`,
   `${CHEAP?'Less than a rupee.':`About ₹${num(A.inr_hosted,0)}.`} Hosted models charge per million tokens, read and written.`],
  ask:['Guess: what would the same run cost on a hosted model?','Is that the whole cost of the task?'],
  expected:['Take three guesses before the click.','No. Someone still has to check the result.'],
- point:CHEAP?'One run of our agent costs less than a rupee in model time, even at a hosted price.':'The model’s price for one run is small, and easy to work out from the tokens.',
- misconception:`That agents are as cheap as a chat. Agents typically use about ${word(D.tokens_vs_chat.agent)} times more tokens than chat interactions (Anthropic, ${D.tokens_vs_chat.when}). Every round rereads the whole conversation.`,
+ point:CHEAP?'Applying one historical rate to these counts gives a hypothetical price.':'The model’s price for one run is small, and easy to work out from the tokens.',
+ misconception:`That agents are as cheap as a chat. One study observed about ${word(D.tokens_vs_chat.agent)} times more tokens than chat interactions (Anthropic, ${D.tokens_vs_chat.when}). The ratio depends on the task and history policy.`,
  demo:'A run on your own machine is not free either: someone bought the laptop. But there is no bill per token, and no file leaves the machine.',
  transition:'Now add the person who checks the result.',
  source:`Our recorded run (${esc(T.model)}, ${T.date_text}). Hosted price: ${esc(H.name)}, $${num(H.usd_in,2)} and $${num(H.usd_out,2)} per million tokens read and written, at ₹${H.inr_per_usd} to the dollar (checked ${H.checked}).`});
@@ -246,8 +246,7 @@ S_('cost','adopt','What did the bug fix cost?',{builds:2,
   expected:[`At ₹${big(CO.inr_per_hour)} an hour, ${word(CO.review_min)} minutes is about ₹${Math.round(CO.person_inr)}. With overheads it is more.`,
    'On making the check quick: tests, totals that reconcile, a short list of what changed. That is what we did in Part 1. A cheaper model matters far less.'],
   point:'For a run like ours the model costs very little and a person’s check costs far more, so results that are quick to check save the most.',
-  misconception:H.name===PC.model?`That the hosted price will stay where it is. From ${PC.when}, ${esc(H.name)} costs $${num(PC.usd_in,2)} and $${num(PC.usd_out,2)} per million tokens read and written, twice today’s price. Even then, a ${SC.rounds_max}-round run costs less than the ${word(CO.review_min)}-minute check.`
-   :'That the model’s price decides whether an agent pays for itself. The person’s time decides it.',
+  misconception:'Rates and exchange rates change. Recalculate with the appropriate model, cache policy and current prices before budgeting.',
   demo:'Drag the rounds slider: each round rereads everything before it, so the cost grows faster than the rounds. Drag the checking time down to one minute, and the two bars come closer.',
   transition:'To close: the talk in one slide.',
   source:`Tokens: our recorded run; for other lengths, each round rereads all before it, fitted to that run. Price: ${esc(H.name)}, checked ${H.checked}. Minutes and hourly cost: the speaker’s assumptions.`});

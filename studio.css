@@ -1,0 +1,37 @@
+.studio{font-size:24px;line-height:1.36;color:#20293b;width:100%;font-variant-numeric:tabular-nums}
+.studio *{min-width:0}
+.studio .split{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}
+.studio .pair{display:grid;grid-template-columns:25% 1fr;gap:26px;border-bottom:1px solid #cdd5e2;padding:17px 0;align-items:baseline}
+.studio .split .pair{grid-template-columns:31% 1fr;gap:14px;font-size:22px}
+.studio .pair b,.studio small{color:#075e57;font-weight:700}
+.studio small{display:block;font-size:16px;letter-spacing:1.3px;text-transform:uppercase;margin-bottom:12px}
+.studio pre{background:#101828;color:#f5f8ff;border-radius:14px;padding:22px;font:21px/1.5 var(--mono,monospace);white-space:pre-wrap;overflow-wrap:anywhere;margin:14px 0}
+.studio .key{font-size:32px;letter-spacing:-.6px;font-weight:650;color:#1d4cb1;background:#e9f0ff;padding:17px 22px;margin:15px 0;border-left:5px solid #245edb}
+.studio svg{display:block;width:100%;max-height:345px}
+.studio label{display:block;margin:16px 0;font-size:21px;font-weight:600}
+.studio output{float:right;color:#245edb}
+.studio input{display:block;width:100%;accent-color:#245edb;margin:12px 0}
+.studio .tools{display:flex;gap:10px;align-items:center;font-size:16px;color:#48556a;margin:12px 0}
+.studio button{cursor:pointer;border:1px solid #a7b6c8;border-radius:8px;background:#fff;color:#203252;font:600 19px/1.2 var(--font);padding:10px 18px;white-space:nowrap}
+.studio button[aria-pressed=true],.studio button:hover{background:#1e50ba;color:white}
+.studio .playback{display:block;width:100%;height:auto;aspect-ratio:1152/354}
+.studio [data-film] a{color:#1e50ba;font-weight:650;padding:0 12px}
+.studio:has([data-film]) .tools{margin:6px 0;gap:12px}
+.studio:has([data-film]) button{font-size:17px;padding:6px 15px}
+.print .studio [data-film] .tools{display:none}
+.ed .ln .veil{opacity:.2}
+.print .ed .ln .veil,.reading .ed .ln .veil{opacity:0}
+.scene .footer .source{font-size:14px}
+@media(max-width:760px){
+.reading .studio .split,.reading .studio .pair,.reading .studio .screens{grid-template-columns:1fr;gap:8px}
+.reading .studio .tools{flex-wrap:wrap}
+.reading .studio,.reading .studio .key,.reading .studio .screens div{font-size:20px;overflow-wrap:anywhere}
+.reading .studio .frame{padding:15px}
+.reading .studio pre{font-size:15px}
+.reading .studio .screens strong{transform:rotate(90deg)}
+.reading .studio .katex{font-size:19px}
+}
+
+.studio [data-film] .stills{display:flex;gap:5px;flex-wrap:wrap}
+.studio [data-film] button[data-still]{font-size:16px;padding:6px 11px}
+.studio [data-film] .duration{margin-left:auto}

@@ -43,12 +43,12 @@ const replay=[{cmd:'python -m pytest -q'},{out:testRows(fail).at(-1).out,kind:'b
  ...A.steps.map(s=>({out:'  → '+callText(s.name,s.args,34),kind:'dim'})),{out:testRows(pass).at(-1).out,kind:'ok'}];
 S_('title','open',meta.title,{builds:1,
  body:`<div class="p0-cover"><div><h1>${meta.title}</h1><p class="sub">${meta.subtitle}</p>
-  <p class="who">${meta.series} · ${meta.date}<br>Session: The Engine of Autonomy<br>Nipun Batra · IIT Gandhinagar</p></div>
+  <p class="who">Nipun Batra · IIT Gandhinagar<br>${meta.kicker.includes("203")?meta.series:"Language models that use tools in a loop"}</p></div>
   ${term(replay,{title:'a real run, replayed',size:'s'})}</div>`,
- lines:['Today we build this: a small agent that finds a bug and fixes it. Then we give it other jobs, and try to break it.'],
+ lines:['What would you let a model do on your computer to fix these tests?'],
  ask:['Who here has used ChatGPT, Gemini or Claude this week? Who has let one of them finish a whole task for them?'],
  expected:['Most hands go up for the first question and few for the second. That gap is what today is about.'],
- point:'An agent is a model that uses tools in a loop until a goal is met. We will build one live.',
+ point:'Follow one recorded repair from the failing tests through an independent check.',
  transition:'Start with a real problem.',
  source:`The terminal replays our recorded run (${esc(T.model)}, ${T.date_text}). Slides and notebook: github.com/nipunbatra/ai-agents`});
 
@@ -57,12 +57,12 @@ S_('broken','open','A small project, and two failing tests',{builds:2,
  body:`<div class="duo p0-broken" style="--l:.8fr;--r:1.5fr"><div>${tree('workspace/',PROJECT,{marks:{'test_billing.py':[['2','run']]}})}</div>
   <div>${term(failRows(fail,{at:2,cmd:'python -m pytest -q'}),{size:'l'})}</div></div>`,
  lines:['This folder belongs to a small stationery shop: its billing code, some tests, an inbox and some invoices.',
-  `We run the tests. ${Word(+failed)} of ${word(T.check.passed)} fail, and we do not know why yet.`],
+  `Both failing tests involve discounts. Can a model see the files if we send just our request?`],
  ask:['What would you do first if this were your project?','What do the two failing tests have in common?'],
  expected:['Read the error, then open the code it points to. Remember that order: the agent will do the same.','Both involve a discount. The two tests without a discount pass.'],
  point:'A real, small problem: the code runs, but two tests say the answers are wrong.',
  transition:'We could debug it ourselves. Instead we ask in one sentence.',
- source:`Real output from our run on ${T.date_text}. The project is made up for this talk; the notebook creates it.`});
+ source:`Real output from our run on ${T.date_text}. The notebook includes the recorded example.`});
 
 S_('the-ask','open','We ask in one sentence',{builds:1,
  body:`<div class="p0-q">${request(esc(A.goal),{who:'Our request'})}</div>`,
@@ -72,10 +72,10 @@ S_('the-ask','open','We ask in one sentence',{builds:1,
  point:'The request names a goal. It gives no steps.',
  transition:'Here is what happened when we gave that sentence to an agent.'});
 
-S_('watch','open',`${num(A.seconds,0)} seconds later, the tests pass`,{builds:2,
+S_('watch','open',`${num(A.seconds,0)} s of model time, the tests pass`,{builds:2,
  body:`<div class="duo p0-watch" style="--l:1.05fr;--r:1.2fr"><div class="p0-calls">${A.steps.map((s,i)=>toolCall(s.name,s.args,{max:40,i})).join('')}</div>
   <div>${only('1',term(testRows(fail),{size:'s',title:'Terminal · before'}))}
-   ${only('2',diff('billing.py',[['-',T.check.minus[0]],['+',T.check.plus[0]]],{size:'s'})+term(testRows(pass),{size:'s',title:`Terminal · ${num(A.seconds,0)} seconds later`}))}</div></div>`,
+   ${only('2',diff('billing.py',[['-',T.check.minus[0]],['+',T.check.plus[0]]],{size:'s'})+term(testRows(pass),{size:'s',title:`Terminal · ${num(A.seconds,0)} s of model time`}))}</div></div>`,
  lines:[`The agent made ${word(A.calls)} requests, one after another. Nobody told it which ones.`,
   `It changed one line of the billing code, and all ${word(T.check.passed)} tests pass.`],
  ask:['Read the six requests. What is it doing?','Is the new line right?'],
@@ -91,9 +91,9 @@ const ICON=['spark','zap','building','alert','approve'];
 const mins=meta.sections.filter(s=>PARTS.some(pp=>pp[0]===s.id)).map(s=>s.minutes);
 S_('route','open','Today’s plan',{builds:1,nb:nb('part-0','▶ The notebook'),
  body:`<div class="p0-route">${PARTS.map(([,name],i)=>`<div>${iconHTML(ICON[i],COL.guess,40)}<b>Part ${i+1}</b><p>${name}</p><small>${mins[i]} minutes</small></div>`).join('')}</div>
-  <p class="p0-nb">${iconHTML('code',COL.target,30)}<span>The notebook runs in Colab on an open model, Gemma 4. It needs no key.</span></p>`,
- lines:['Five parts. When a slide says “In the notebook”, we switch over and run the code.'],
+  <p class="p0-nb">${iconHTML('code',COL.target,30)}<span>Follow every step here. The optional lab lets you run the code yourself.</span></p>`,
+ lines:['We will predict the next action, inspect the result and decide what counts as success.'],
  ask:['Which part matters most for your work?'],
  expected:['Most will say Part 3 or Part 5. Promise both, and say that Part 4 is the one to remember.'],
- point:'A map of the talk, and its rhythm: a few slides, then a run in the notebook.',
+ point:'A map of the talk, and its rhythm: the demonstrations are embedded in the slides.',
  transition:'Part 1: from a model to an agent.',source:'Notebook: github.com/nipunbatra/ai-agents (notebook/agents.ipynb). Open it in Colab from the link at the top right.'});

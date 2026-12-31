@@ -210,7 +210,7 @@ const result=s=>!s?'the result of its last request':isTest(s)?'the test output':
     if(want&&scene.classList.contains('current')){pin=Math.min(want,shown());want=0;show();}})
    .observe(scene,{attributes:true,attributeFilter:['class','data-build']});
  });
- S_('reread','engine','Each round, the model rereads everything',{builds:4,nb:nb('nb-2-1','▶ Open 2.1 in Colab'),
+ S_('reread','engine','Our loop sends the full history each round',{builds:4,nb:nb('nb-2-1','▶ Open 2.1 in Colab'),
   body:widget('p2-reread',ALT),
   lines:[`Round 1. The model reads our instructions, the tool menu and the request: ${big(RD[0])} tokens.`,
    `Round 2 reads all of that again, plus its own first request and ${result(S.find(s=>s.round===1))}.`,
@@ -239,7 +239,7 @@ nbRun('nb-context','engine','2.1','What the model read each round',{
 
 {
  const W=1152,BW=1152,h=74,sc=v=>v/TOTAL*BW,y1=44,y2=y1+h+82,times=TOTAL/LAST;
- let g=label(0,y1-16,'The conversation when the run ended',{size:22,fill:MUTED,weight:650})+
+ let g=label(0,y1-16,'Input to the final model call',{size:22,fill:MUTED,weight:650})+
   `<rect x="0" y="${y1}" width="${sc(LAST).toFixed(1)}" height="${h}" rx="8" fill="${BLUE}"/>`+
   label(sc(LAST)+18,y1+h/2+16,big(LAST),{size:46,fill:COL.ink,weight:700})+label(sc(LAST)+18+String(big(LAST)).length*27+10,y1+h/2+15,'tokens',{size:24,fill:MUTED});
  let x=0,b=label(0,y2-16,`What the model read, round by round`,{size:22,fill:MUTED,weight:650});
@@ -249,30 +249,30 @@ nbRun('nb-context','engine','2.1','What the model read each round',{
  const empty=label(0,y2-16,'What the model read, round by round',{size:22,fill:MUTED,weight:650})+
   `<rect x="1.5" y="${y2+1.5}" width="${BW-7}" height="${h-3}" rx="8" fill="none" stroke="#B8BFC7" stroke-width="2.5" stroke-dasharray="9 9"/>`+
   label(0,y2+h+52,'?',{size:46,fill:'#B8BFC7',weight:700})+label(40,y2+h+51,'tokens',{size:24,fill:MUTED});
- b+=label(0,y2+h+52,big(TOTAL),{size:46,fill:COL.ink,weight:700})+label(String(big(TOTAL)).length*27+10,y2+h+51,`tokens, ${num(times,1)} times the conversation`,{size:24,fill:MUTED});
+ b+=label(0,y2+h+52,big(TOTAL),{size:46,fill:COL.ink,weight:700})+label(String(big(TOTAL)).length*27+10,y2+h+51,`tokens, ${num(times,1)} times the last input`,{size:24,fill:MUTED});
  S_('read-total','engine','How much did it read in all?',{builds:2,nb:nb('nb-2-1','▶ Open 2.1 in Colab'),
-  body:fig(W,y2+h+72,g+gonly('1',empty)+gat(2,b),`The conversation at the end was ${big(LAST)} tokens. Over ${word(N)} rounds the model read ${big(TOTAL)} tokens.`),
-  lines:[`When the run ended, the whole conversation was ${big(LAST)} tokens long.`,
+  body:fig(W,y2+h+72,g+gonly('1',empty)+gat(2,b),`The last input was ${big(LAST)} tokens. Over ${word(N)} rounds the model read ${big(TOTAL)} tokens.`),
+  lines:[`Before the final reply, the last input was ${big(LAST)} tokens long.`,
    `To get there, the model read ${big(TOTAL)} tokens. It read the same text again and again.`],
   ask:['How much do you think the model read to get this far?','What happens to the total if a run takes twice as many rounds?'],
   expected:['Guesses are usually near the size of the conversation. The real number is several times that.',
-   'It grows much more than twice, because every extra round rereads all the rounds before it.'],
+   'With equal additions and full history it grows faster than the round count.'],
   point:'The reading adds up faster than the conversation grows. Long runs are mostly rereading.',
   transition:'Does that matter? Yes, for three reasons.',
   source:`Our recorded run of Part 1, ${T.date_text} (notebook 2.1). It wrote ${big(A.tokens_written)} tokens in the same ${word(N)} rounds.`});
 }
 
 {
- const WHY=[['rupee',BLUE,'Cost','A hosted model charges for every token it reads, in every round.'],
-  ['clock',BLUE,'Time','More to read makes each round slower.'],
+ const WHY=[['rupee',BLUE,'Cost','Repeated input can add cost. Cached input may have a lower rate.'],
+  ['clock',BLUE,'Time','Processing new input takes time. Reusing a prefix can save work.'],
   ['search',BLUE,'Attention','In a long text, the one line that matters is easier to miss.']];
  S_('context-short','engine','Why keep the context short?',{builds:1,
   body:`<div class="p2-why">${WHY.map(([ic,c,t,d])=>`<div style="--c:${c}">${iconHTML(ic,c,54)}<h3>${t}</h3><p>${d}</p></div>`).join('')}</div>`,
   lines:['What the model reads in a round is called its context. We try to keep it short.'],
   ask:['How would you keep it short, in a long job?'],
   expected:['Return short tool results, such as the last lines of a test run. Offer only the tools the job needs. Start a new run for a new job.'],
-  point:`Every round pays again, in money and in time, for everything read so far. Our ${word(N)}-round run would cost ₹${num(A.inr_hosted,2)} at the price of ${esc(T.hosted.name)}, a hosted model; Part 5 has the cost slide.`,
-  misconception:'That a model with a larger context window solves this. It lets the conversation grow longer, and every round still pays for all of it.',
+  point:`These are logical input counts. Pricing and prefix reuse vary. Our ${word(N)}-round run would cost ₹${num(A.inr_hosted,2)} at the price of ${esc(T.hosted.name)}, a hosted model; Part 5 has the cost slide.`,
+  misconception:'That a model with a larger context window solves this. It lets the conversation grow longer, but repeated input still occupies space.',
   transition:'One piece of the context is read first in every round, and we wrote it ourselves.',
   source:''});
 }
@@ -311,7 +311,7 @@ const write=F.steps.find(s=>s.name==='write_file')||F.steps.at(-1),noteFile=writ
    <div class="p2-run"><h3>Next week’s run</h3><div class="p2-what" data-only="1">?</div>
     <div class="p2-items" data-only="2">${it('notes',MUTED,'Instructions and tools')}${it('person',COL.amber,'A new request')}<div class="it none">Nothing from this week</div></div></div></div>`,
   lines:['This week we tell the agent two things about our shop. They are now in its conversation.',
-   'When a run ends, its conversation is thrown away. The next run starts without any of it.'],
+   'Our program starts the next run with a fresh message list. Project files persist.'],
   ask:['Where exactly is that sentence stored?','How would you make the agent remember it?'],
   expected:['In the list of messages inside one run of our loop, and nowhere else. The model itself did not change.',
    'Write it down somewhere the next run will look. For an agent that works in a folder, that is a file.'],
@@ -387,7 +387,7 @@ function callOf(s){return `${s.name} ${Object.values(s.args).join(' ')}`;}
   source:`Our recorded run, ${T.date_text} (notebook 2.2): ${L.rounds} rounds, ${L.calls} tool calls, ${num(L.seconds,1)} seconds of model time.`});
 }
 
-S_('memory-is','engine','Its memory is a file',{builds:1,
+S_('memory-is','engine','Our agent saves preferences in a file',{builds:1,
  body:statement(`It remembers by <span class="p2-kB">writing a file</span>, and <span class="p2-kB">reading it</span> at the start of the next run.`,
   'Coding agents do the same, with a file such as <span class="mono">AGENTS.md</span> or <span class="mono">CLAUDE.md</span>.'),
  lines:['Between the two runs the model did not change at all. The folder did.'],
@@ -397,10 +397,10 @@ S_('memory-is','engine','Its memory is a file',{builds:1,
  misconception:'That more notes are always better. Every line of the notes is read in every round of every run, so the file should stay short.',
  transition:'Part 2 in one slide.'});
 
-recap(2,['Each round, the model rereads the whole conversation.','Its instructions are a paragraph of plain English.','Notes in a file outlast a run.'],
+recap(2,['Our loop resends its entire history each round.','Its instructions are a paragraph of plain English.','Notes in a file outlast a run.'],
  'the same agent, other jobs.',
  {card:{goal:'Work out a school’s bill',model:esc(T.model),tools:`${chip('eye','read')} ${chip('pen','write, edit')} ${chip('terminal','bash')}`,
-   memory:`The conversation, and <span class="p2-kB">${esc(noteFile)}</span>`,stop:'An answer, or 12 rounds',guard:'Works in one folder',human:'Says what to remember'},
+   memory:`The conversation, and <span class="p2-kB">${esc(noteFile)}</span>`,stop:'An answer, or 12 rounds',guard:'Project working directory',human:'Says what to remember'},
   hi:['memory'],title:'Our agent, with notes',
   ask:'Which line of the card changed since Part 1?',
   expected:'Memory: the conversation lasts for one run, and the notes file lasts across runs. The model, the tools and the loop are the same.',

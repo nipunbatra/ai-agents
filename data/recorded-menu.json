@@ -1,0 +1,87 @@
+{
+  "tools": [
+    {
+      "name": "read_file",
+      "description": "Read a text file in the project and return its contents.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "the file's path inside the project, for example \"billing.py\""
+          }
+        },
+        "required": [
+          "path"
+        ]
+      }
+    },
+    {
+      "name": "write_file",
+      "description": "Create a file in the project, or replace it completely, with the given content.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "the file's path inside the project, for example \"report.md\""
+          },
+          "content": {
+            "type": "string",
+            "description": "the full text of the file"
+          }
+        },
+        "required": [
+          "path",
+          "content"
+        ]
+      }
+    },
+    {
+      "name": "edit_file",
+      "description": "Change part of a file: replace one exact piece of text with another. Read the file first and copy the old text exactly.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "the file's path inside the project"
+          },
+          "old": {
+            "type": "string",
+            "description": "the exact text to replace; it must appear exactly once in the file"
+          },
+          "new": {
+            "type": "string",
+            "description": "the text to put in its place"
+          }
+        },
+        "required": [
+          "path",
+          "old",
+          "new"
+        ]
+      }
+    },
+    {
+      "name": "bash",
+      "description": "Run a shell command in the project folder and return what it printed, for example \"ls\" or \"python -m pytest -q\".",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "command": {
+            "type": "string",
+            "description": "the shell command to run; put quotes around any file name that contains spaces"
+          }
+        },
+        "required": [
+          "command"
+        ]
+      }
+    }
+  ],
+  "settings": {
+    "temperature": 0.2,
+    "max_tokens": 3000
+  }
+}

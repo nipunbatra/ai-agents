@@ -2,5 +2,8 @@
  "name": "ai-agents-talk",
  "private": true,
  "type": "module",
- "description": "Slides and notebook for the IITGN-X talk on AI agents. Node is used only for the checks in scripts/."
+ "description": "Slides and notebook for the interactive lecture on AI agents. Node is used only for the checks in scripts/.",
+ "devDependencies": {
+  "puppeteer": "^26.3.0"
+ }
 }

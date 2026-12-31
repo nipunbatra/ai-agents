@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI agents · Slides and teaching materials</title>
+<style>
+*{box-sizing:border-box}body{max-width:1120px;margin:auto;padding:5vw 32px;background:#f6f7fc;color:#151d33;font:18px/1.5 system-ui}
+header,section{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}
+h1{font-size:clamp(62px,7vw,96px);letter-spacing:-.055em;line-height:1;margin:20px 0}
+small{font-size:14px;letter-spacing:2px;text-transform:uppercase;color:#08665b;font-weight:700}
+header p{font-size:26px;color:#5142a5;max-width:360px}img,video{width:100%;border-radius:14px;display:block}header img{max-height:330px;object-fit:contain}
+article{display:flex;align-items:center;gap:20px;border-top:1px solid #c8cee1;padding:16px 0}article b{flex:1}
+a{color:#174da7;text-underline-offset:4px}article a:first-of-type{background:#1f50bf;color:white;padding:8px 18px;border-radius:9px;text-decoration:none}h2{margin-top:44px;letter-spacing:-.03em}nav{display:flex;flex-wrap:wrap;gap:14px 28px}figure{margin:0}figcaption{margin-top:8px}figcaption a{float:right}
+@media(max-width:700px){header,section{grid-template-columns:1fr}header img{display:none}article{flex-wrap:wrap;gap:10px}article b{flex-basis:100%}}
+</style>
+<header><div><small>Nipun Batra · IIT Gandhinagar</small><h1>AI agents</h1><p>From answering questions to getting things done</p></div><img src="figures/part-what.jpg" alt="A small assistant reaches for tools"></header>
+<main>
+<article><b>General talk · 60 min</b><a href="./">Start</a><a href="exports/ai-agents.pdf">PDF</a><a href="?reading">Read</a></article>
+<article><b>CS 203 · STT AI · 80 min</b><a href="?course=stt">Start</a><a href="exports/ai-agents-stt.pdf">PDF</a><a href="?course=stt&reading">Read</a></article>
+<article><b>Short talk · 25 min</b><a href="?short">Start</a><a href="exports/ai-agents-short.pdf">PDF</a><a href="?short&reading">Read</a></article>
+<p>Use the arrow keys to step through the lecture. Press F for full screen, O for the outline and N for speaker notes.</p>
+<h2>Try the interactive examples</h2>
+<nav><a href="./#compare">Three workspaces</a><a href="./#reread/4">Seven requests</a><a href="./#triangle">Counting blocks</a><a href="./#growth">Context growth</a><a href="./#permit">Permission check</a><a href="?course=stt#trial">Twenty attempts</a><a href="?course=stt#rates">Pricing assumptions</a></nav>
+<h2>Illustrated replays</h2>
+<section id="media"></section>
+<h2>Teaching materials</h2>
+<nav><a href="exports/ai-agents.html" download>Download offline slides</a><a href="?all">All slides</a><a href="exports/ai-agents-all.pdf">Complete PDF</a><a href="exports/ai-agents-builds.pdf">Every reveal</a><a href="notebook/agents.ipynb" download>Offline lab</a><a href="speaker-notes.md">Notes</a></nav>
+<p>The offline slides include all five animations. Open the downloaded HTML file in a browser. Colab and external links require an internet connection.</p>
+</main>
+<script>for(const [id,title] of Object.entries({manual:'Copy, apply, test',upload:'Upload a copy',connected:'Connected project',invoice:'Check supplier invoices',permission:'Refuse a sensitive read'})){
+ const base='exports/clips/'+id;
+ document.querySelector('#media').insertAdjacentHTML('beforeend','<figure><video controls preload="metadata" src="'+base+'.mp4#t=0.1"></video><figcaption>'+title+'<a href="'+base+'.gif">GIF</a></figcaption></figure>')
+}</script></html>

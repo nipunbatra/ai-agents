@@ -9,21 +9,25 @@ export * from './widgets.js';
 export * from './figures.js';
 export * from './stage.js';
 
+const query=new URLSearchParams(location.search);
+export const course=query.get('course')==='stt', brief=query.has('short');
 export const meta={
- id:'ai-agents',kicker:'IITGN-X',title:'AI agents',series:'IITGN-X Residency Program',
- subtitle:'Language models that use tools in a loop',date:'3 December 2026',minutes:64,
+ id:'ai-agents',kicker:course?'CS 203 · STT AI':'AI agents',title:'AI agents',series:course?'Software Tools and Techniques for AI':'IIT Gandhinagar',
+ subtitle:'From answering questions to getting things done',minutes:brief?25:course?80:60,
  sections:[
   {id:'open',title:'Opening',minutes:4},
   {id:'what',title:'Part 1 · From a model to an agent',minutes:22},
   {id:'engine',title:'Part 2 · Inside one run',minutes:10},
   {id:'work',title:'Part 3 · The same agent, other jobs',minutes:15},
   {id:'risk',title:'Part 4 · How agents fail',minutes:7},
-  {id:'adopt',title:'Part 5 · Agents in your organisation',minutes:3},
+  {id:'adopt',title:'Part 5 · Choosing the right level of automation',minutes:3},
   {id:'wrap',title:'Wrap-up',minutes:3},
   {id:'optional',title:'Appendix · More depth',minutes:0},
  ]};
 /** The five parts: [section id, short name for the route strip]. */
-export const PARTS=[['what','From a model to an agent'],['engine','Inside one run'],['work','Other jobs'],['risk','How agents fail'],['adopt','In your organisation']];
+const timings=brief?[3,8,5,2,5,1,1,0]:course?[6,23,14,8,12,10,7,0]:[5,20,10,7,10,5,3,0];
+meta.sections.forEach((s,i)=>s.minutes=timings[i]);
+export const PARTS=[['what','From a model to an agent'],['engine','Inside one run'],['work','Other jobs'],['risk','How agents fail'],['adopt','When to automate']];
 export const REPO='https://github.com/nipunbatra/ai-agents';
 export const SITE='https://nipunbatra.github.io/ai-agents/';
 export const COLAB='https://colab.research.google.com/github/nipunbatra/ai-agents/blob/main/notebook/agents.ipynb';
@@ -38,12 +42,12 @@ export const nb=(anchor,label='▶ Notebook')=>({href:`${COLAB}#scrollTo=${ancho
 export function nbRun(id,section,num,title,o){
  if(!/^\d\.\d$/.test(num))throw new Error(`${id}: notebook section must look like 1.2`);
  if(!Array.isArray(o.look)||!o.look.length||o.look.length>2)throw new Error(`${id}: look needs one or two entries`);
- S_(id,section,'In the notebook',{builds:1,nb:nb('nb-'+num.replace('.','-'),`▶ Open ${num} in Colab`),
+ S_(id,section,'Optional lab · recorded example',{builds:1,nb:nb('nb-'+num.replace('.','-'),`▶ Open ${num} in Colab`),
   body:`<div class="nbrun"><div class="nb-head">${iconHTML('code','#fff',30)}<span class="nb-num">${num}</span><span class="nb-title">${title}</span></div>
-   <div class="nb-rows">${o.run?`<div class="nb-row"><small>We run</small>${editor('',o.run,{bare:true,size:o.run.split('\n').length>3?'s':''})}</div>`:''}
+   <div class="nb-rows">${o.run?`<div class="nb-row"><small>Example</small>${editor('',o.run,{bare:true,size:o.run.split('\n').length>3?'s':''})}</div>`:''}
    <div class="nb-row"><small>Look for</small><ul>${o.look.map(x=>`<li>${x}</li>`).join('')}</ul></div></div></div>`,
   lines:[o.line],ask:[o.ask],expected:[o.expected],point:o.point||'',transition:o.transition||'',
-  demo:o.demo||`Notebook ${num}: run the cells under “${title}”. If the run is slow or fails, move on: the next slide shows our recorded run.`,
+  demo:`Open section ${num} for an optional exploration of this recording.`,
   source:o.source||''});
 }
 

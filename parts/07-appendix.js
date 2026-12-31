@@ -35,7 +35,7 @@ GLOSS.forEach(([id,title,line,terms],i)=>O(id,title,{
 
 // ---------------------------------------------------------------------------------------- MCP in one slide
 const AGENTS=['Our notebook’s agent','A coding agent','A chat assistant'];
-O('mcp-server','MCP publishes a tool once, for any agent',{nb:nb('nb-5-2','▶ Open 5.2 in Colab'),
+O('mcp-server','MCP connects compatible clients to a tool server',{nb:nb('nb-5-2','▶ Open 5.2 in Colab'),
  body:`<div class="duo" style="--l:1.55fr;--r:.8fr"><div>${editor('server.py',`from mcp.server.fastmcp import FastMCP
 
 mcp = FastMCP("workspace")
@@ -47,7 +47,7 @@ def read_file(path: str) -> str:
 
 mcp.run()`,{notes:{3:['a name for the server',COL.target],5:['it was @tool',COL.guess],10:['waits for requests',COL.target]}})}</div>
   <div class="p7-any"><small>Any agent that supports MCP</small>${AGENTS.map(a=>`<div>${iconHTML('spark',COL.guess,28)}${a}</div>`).join('')}</div></div>`,
- lines:['This is read_file from Part 1, published as an MCP server. Any agent that supports MCP can now call it.'],
+ lines:['This is read_file from Part 1, published as an MCP server. A configured client can request access under the server’s policy.'],
  ask:['What changes for the model when the tool moves behind MCP?'],
  expected:['Nothing. It still reads a name, a description and the arguments, and still writes a request. What changes is who can use the tool: any agent, with no new code.'],
  point:'MCP, the Model Context Protocol, is a shared standard for offering tools to agents. A server is about as short as the tool itself.',

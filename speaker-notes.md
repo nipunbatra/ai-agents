@@ -1,27 +1,27 @@
 # AI agents: speaker notes
 
-Planned main route: 64 minutes, including student responses. Optional slides are outside this budget.
+Planned main route: 60 minutes, including student responses. Optional slides are outside this budget.
 
 ## Pacing
 
 | Part | Minutes |
 |---|---:|
-| Opening | 4 |
-| Part 1 · From a model to an agent | 22 |
+| Opening | 5 |
+| Part 1 · From a model to an agent | 20 |
 | Part 2 · Inside one run | 10 |
-| Part 3 · The same agent, other jobs | 15 |
-| Part 4 · How agents fail | 7 |
-| Part 5 · Agents in your organisation | 3 |
+| Part 3 · The same agent, other jobs | 7 |
+| Part 4 · How agents fail | 10 |
+| Part 5 · Choosing the right level of automation | 5 |
 | Wrap-up | 3 |
 
 ## title: AI agents
 
-**Build 1:** Today we build this: a small agent that finds a bug and fixes it. Then we give it other jobs, and try to break it.
+**Build 1:** What would you let a model do on your computer to fix these tests?
 
 - Ask: Who here has used ChatGPT, Gemini or Claude this week? Who has let one of them finish a whole task for them?
 - Expected: Most hands go up for the first question and few for the second. That gap is what today is about.
 
-**Point here:** An agent is a model that uses tools in a loop until a goal is met. We will build one live.
+**Point here:** Follow one recorded repair from the failing tests through an independent check.
 
 **Transition:** Start with a real problem.
 
@@ -34,7 +34,7 @@ Planned main route: 64 minutes, including student responses. Optional slides are
 - Ask: What would you do first if this were your project?
 - Expected: Read the error, then open the code it points to. Remember that order: the agent will do the same.
 
-**Build 2:** We run the tests. Two of four fail, and we do not know why yet.
+**Build 2:** Both failing tests involve discounts. Can a model see the files if we send just our request?
 
 - Ask: What do the two failing tests have in common?
 - Expected: Both involve a discount. The two tests without a discount pass.
@@ -43,7 +43,7 @@ Planned main route: 64 minutes, including student responses. Optional slides are
 
 **Transition:** We could debug it ourselves. Instead we ask in one sentence.
 
-**Source:** Real output from our run on 24 November 2026. The project is made up for this talk; the notebook creates it.
+**Source:** Real output from our run on 24 November 2026. The notebook includes the recorded example.
 
 ## the-ask: We ask in one sentence
 
@@ -54,16 +54,36 @@ Planned main route: 64 minutes, including student responses. Optional slides are
 
 **Point here:** The request names a goal. It gives no steps.
 
-**Transition:** Here is what happened when we gave that sentence to an agent.
+**Transition:** What can each kind of chat or agent actually see and change?
 
-## watch: 10 seconds later, the tests pass
+## access: Which copy of the project can change?
+
+**Build 1:** Check which files are visible, where code runs and who can write back.
+
+- Ask: If the uploaded copy passes, what happened to your local files?
+- Expected: They are unchanged until someone applies the fix or a connector writes it back.
+
+**Point here:** Check which files are visible, where code runs and who can write back.
+
+**Source:** Capabilities depend on tools and permissions · help.openai.com/en/articles/8437071
+
+## compare: Who carries the result to the next step?
+
+**Build 1:** Watch line 14. Which step actually changes the local file, and who runs the tests?
+
+- Ask: In which case does the local checkout change automatically?
+- Expected: Only a connection with write access can modify it directly.
+
+**Point here:** Watch line 14. Which step actually changes the local file, and who runs the tests?
+
+## watch: The tests pass in this recorded run
 
 **Build 1:** The agent made six requests, one after another. Nobody told it which ones.
 
 - Ask: Read the six requests. What is it doing?
 - Expected: Looking around, running the tests, reading the code, changing it, and running the tests again. What a careful programmer does.
 
-**Build 2:** It changed one line of the billing code, and all four tests pass.
+**Build 2:** Six tool requests led to a one-line fix. On call seven, the model returned a reply. All four tests passed.
 
 - Ask: Is the new line right?
 - Expected: Yes. A 10 percent discount should take off 10 percent of the amount. The old line took off the number 10.
@@ -76,14 +96,14 @@ Planned main route: 64 minutes, including student responses. Optional slides are
 
 **Source:** Our recorded run: Gemma 4 (12B), 24 November 2026, 7 rounds, 10.2 seconds of model time on a laptop.
 
-## route: Today’s plan
+## route: Five questions about agents
 
-**Build 1:** Five parts. When a slide says “In the notebook”, we switch over and run the code.
+**Build 1:** We will predict the next action, inspect the result and decide what counts as success.
 
 - Ask: Which part matters most for your work?
 - Expected: Most will say Part 3 or Part 5. Promise both, and say that Part 4 is the one to remember.
 
-**Point here:** A map of the talk, and its rhythm: a few slides, then a run in the notebook.
+**Point here:** A map of the talk, and its rhythm: the demonstrations are embedded in the slides.
 
 **Transition:** Part 1: from a model to an agent.
 
@@ -100,9 +120,9 @@ Planned main route: 64 minutes, including student responses. Optional slides are
 
 **Source:** Illustration: generated (Gemini image model).
 
-## alone: On its own, a model only writes text
+## alone: What can a model do with just this prompt?
 
-**Build 1:** A language model reads text and writes the words most likely to come next. That is all it does.
+**Build 1:** Here the model predicts text from the prompt. It has no connection to the project folder.
 
 - Ask: So what happens if we send it our one-sentence request about the failing tests?
 - Expected: It can only write text back. It has no way to open a file or run a test. Let us try it.
@@ -111,16 +131,16 @@ Planned main route: 64 minutes, including student responses. Optional slides are
 
 **Transition:** Let us try it: the same request, sent to the model with nothing else.
 
-## nb-alone: In the notebook
+## nb-alone: Optional lab · recorded example (optional)
 
-**Build 1:** Over to the notebook. We send the one-sentence request to Gemma 4, with nothing else.
+**Build 1:** The reference lab replays this example. No live model or notebook is needed to follow the result.
 
 - Ask: Before it answers: what do you expect it to say?
 - Expected: Something helpful-sounding. Watch whether it can say anything about our actual code.
 
 **Point here:** A model on its own can only answer from the text it is given.
 
-**Notebook:** Notebook 1.1: run the cells under “The model on its own”. If the run is slow or fails, move on: the next slide shows our recorded run.
+**Notebook:** Open section 1.1 for an optional exploration of this recording.
 
 **Transition:** Here is what it said when we ran it.
 
@@ -131,7 +151,7 @@ Planned main route: 64 minutes, including student responses. Optional slides are
 - Ask: Is that a bad answer?
 - Expected: No, it is an honest one. A model that guessed at code it had never seen would be worse.
 
-**Build 2:** It needs two things it does not have: a way to look, and a way to act.
+**Build 2:** This chat has no project connection. We have to supply the missing evidence.
 
 - Ask: What would it need, to do the job itself?
 - Expected: A way to read our files and run our tests. In other words, tools.
@@ -143,6 +163,24 @@ Planned main route: 64 minutes, including student responses. Optional slides are
 **Transition:** So let us give it a way to read a file.
 
 **Source:** Real reply (Gemma 4 (12B), 24 November 2026, notebook 1.1): its own first request, and the three things it listed.
+
+## calc: How can we check a number?
+
+**Build 1:** The model proposes arguments. Python computes a result we can reproduce.
+
+- Ask: Could the model answer correctly without calling this function?
+- Expected: Yes. Inspect the request to verify the operands as well as the arithmetic.
+
+**Point here:** The model proposes arguments. Python computes a result we can reproduce.
+
+## choice: Which requests need a tool? (optional)
+
+**Build 1:** A good tool selection can be a decision to answer directly or ask for help.
+
+- Ask: What if two files give different discounts?
+- Expected: Ask which policy is authoritative before computing a bill.
+
+**Point here:** A good tool selection can be a decision to answer directly or ask for help.
 
 ## tool-fn: A tool is an ordinary Python function
 
@@ -158,18 +196,18 @@ Planned main route: 64 minutes, including student responses. Optional slides are
 
 **Point here:** A tool is a normal function plus a description written for the model.
 
-**Transition:** Let us write it in the notebook, and print what the model will be shown.
+**Transition:** Follow the recorded result on the next slide.
 
-## nb-tool: In the notebook
+## nb-tool: Optional lab · recorded example (optional)
 
-**Build 1:** In the notebook we define the tool, and print the entry the model will see.
+**Build 1:** The reference lab replays this example. No live model or notebook is needed to follow the result.
 
 - Ask: Why does the model not need the code?
 - Expected: It never runs it. It only needs to know what the tool does and what to pass in.
 
 **Point here:** The model reads a description of the tool. Our code keeps the tool itself.
 
-**Notebook:** Notebook 1.2: run the cells under “Write a tool”. If the run is slow or fails, move on: the next slide shows our recorded run.
+**Notebook:** Open section 1.2 for an optional exploration of this recording.
 
 **Transition:** This is the entry.
 
@@ -191,16 +229,16 @@ Planned main route: 64 minutes, including student responses. Optional slides are
 
 **Source:** Simplified from the entry the notebook prints in section 1.2.
 
-## nb-ask: In the notebook
+## nb-ask: Optional lab · recorded example (optional)
 
-**Build 1:** Back to the notebook. We ask “What does billing.py do?” and offer the tool.
+**Build 1:** The reference lab replays this example. No live model or notebook is needed to follow the result.
 
 - Ask: What do you think comes back?
 - Expected: Not an answer. Watch the reply.
 
 **Point here:** With a tool on offer, the model can reply with a request instead of an answer.
 
-**Notebook:** Notebook 1.3: run the cells under “Ask again, with the tool”. If the run is slow or fails, move on: the next slide shows our recorded run.
+**Notebook:** Open section 1.3 for an optional exploration of this recording.
 
 **Transition:** Here is what came back in our run.
 
@@ -220,20 +258,20 @@ Planned main route: 64 minutes, including student responses. Optional slides are
 
 **Common misconception:** That the model opens files or goes online itself. It never does. Our code does, and only through the tools we gave it.
 
-**Transition:** So our code runs the request. Back to the notebook.
+**Transition:** Follow the recorded result on the next slide.
 
 **Source:** Real reply from our run on 24 November 2026 (Gemma 4 (12B)), shown without its id field.
 
-## nb-run: In the notebook
+## nb-run: Optional lab · recorded example (optional)
 
-**Build 1:** Our code runs the request and adds the result to the conversation. Then we call the model again.
+**Build 1:** The reference lab replays this example. No live model or notebook is needed to follow the result.
 
 - Ask: What will the model do now that it has the file?
 - Expected: Answer the question, this time from the real code.
 
 **Point here:** Our code runs the tool and hands the result back. The model then reads everything again.
 
-**Notebook:** Notebook 1.4: run the cells under “Run the request, return the result”. If the run is slow or fails, move on: the next slide shows our recorded run.
+**Notebook:** Open section 1.4 for an optional exploration of this recording.
 
 **Transition:** Here is what happened in our run.
 
@@ -276,6 +314,15 @@ Planned main route: 64 minutes, including student responses. Optional slides are
 
 **Transition:** One tool that reads is not enough to fix a bug. We add three more.
 
+## contract: What should the program check before a call? (optional)
+
+**Build 1:** Descriptions help the model choose. The program enforces the contract.
+
+- Ask: Should a request with a missing argument execute?
+- Expected: Return a structured error or ask for clarification.
+
+**Point here:** Descriptions help the model choose. The program enforces the contract.
+
 ## four-tools: Four tools are enough for a lot
 
 **Build 1:** Read, write, edit, and run a command. Each one is a short Python function, like the first.
@@ -283,32 +330,32 @@ Planned main route: 64 minutes, including student responses. Optional slides are
 - Ask: Which of these four could do damage?
 - Expected: Three of them: write, edit and above all bash. Part 4 is about that.
 
-**Build 2:** The fourth is the powerful one. Anything you can type in a terminal, the agent can now ask for.
+**Build 2:** A shell can reach beyond the current folder. Grant specific operations or isolate execution.
 
 - Ask: Have you seen this set of tools before?
 - Expected: It is, give or take, the core of the coding agents people use at work: Claude Code, Gemini CLI, Codex, Cursor.
 
 **Point here:** Read, write, edit and run: with these four an agent can do most of what a person does at a keyboard.
 
-**Notebook:** Notebook 1.5: run the cell that defines write_file, edit_file and bash. It prints the four menu entries.
+**Notebook:** Use the embedded evidence. The student lab replays the original calls without running a shell.
 
 **Transition:** Doing each request by hand gets tedious, so we put it in a loop.
 
-**Source:** The four tools are defined in the notebook, section 1.5: about forty lines in all.
+**Source:** The reference run used these tools. The lab in 1.5 substitutes a bounded simulator.
 
-## loop-map: Put it in a loop
+## loop-map: What happens after a tool returns?
 
 **Build 1:** You give a goal. The model reads the conversation so far and writes a reply.
 
 - Ask: What starts the loop?
 - Expected: A goal from a person.
 
-**Build 2:** If the reply asks for no tool, it is the answer, and we stop.
+**Build 2:** With no tool request, the loop returns the reply. We check the outcome separately.
 
 - Ask: When does it stop?
-- Expected: When the model replies without asking for a tool.
+- Expected: A reply with no tool request ends this loop. A round limit also bounds the run. Check success separately.
 
-**Build 3:** If it asks for a tool, our code runs it and adds the result. Then the model reads everything again.
+**Build 3:** For a permitted request, our code runs the tool. Its result becomes evidence for the next call.
 
 - Ask: What could make it never stop?
 - Expected: A tool that keeps failing, or a goal that is never met. So the loop always has a limit on rounds.
@@ -317,7 +364,7 @@ Planned main route: 64 minutes, including student responses. Optional slides are
 
 **Transition:** As code, the loop is short.
 
-## loop-code: The loop is eleven lines of Python
+## loop-code: The loop in eleven lines of simplified Python
 
 **Build 1:** Each round starts with one call to the model. It gets the whole list of messages, every time.
 
@@ -329,7 +376,7 @@ Planned main route: 64 minutes, including student responses. Optional slides are
 - Ask: Which line is the diamond?
 - Expected: Line 6: did it ask for a tool?
 
-**Build 3:** Otherwise we run each tool it asked for, add the results to the list, and go round again.
+**Build 3:** Check permission, append the result or refusal, and repeat. The round limit stops a loop that keeps asking.
 
 - Ask: Where do the results go?
 - Expected: Into the same list of messages, so the model reads them next round.
@@ -340,18 +387,27 @@ Planned main route: 64 minutes, including student responses. Optional slides are
 
 **Transition:** Let us run it on the failing tests.
 
-**Source:** Simplified from run_agent in the notebook, section 1.6 (the real one also asks for approvals and catches errors).
+**Source:** Simplified recording logic. Lab 1.6 implements a bounded version with a simulated project.
 
-## nb-loop: In the notebook
+## trace-pair: In pairs, design a two-minute trace (optional)
 
-**Build 1:** We give the loop our one-sentence request and the four tools, and let it go.
+**Build 1:** Swap traces. Circle the operation you would refuse even if the model requested it.
+
+- Ask: What evidence would convince you all invoices were checked?
+- Expected: Compare the IDs processed against an independent inventory.
+
+**Point here:** Swap traces. Circle the operation you would refuse even if the model requested it.
+
+## nb-loop: Optional lab · recorded example (optional)
+
+**Build 1:** The reference lab replays this example. No live model or notebook is needed to follow the result.
 
 - Ask: What should a careful programmer do first?
 - Expected: Look at the project and run the tests, before touching anything. Watch whether the agent does.
 
 **Point here:** From here on the model decides the steps: which tool, in what order, and when to stop.
 
-**Notebook:** Notebook 1.6: run the cells under “Put it in a loop”. If the run is slow or fails, move on: the next slide shows our recorded run.
+**Notebook:** Open section 1.6 for an optional exploration of this recording.
 
 **Transition:** Here is our recorded run, round by round.
 
@@ -434,7 +490,7 @@ Planned main route: 64 minutes, including student responses. Optional slides are
 - Ask: Who decided to run the tests again?
 - Expected: The model. Our instructions ask it to test after changing code, but it chose when.
 
-**Build 2:** So its next reply asks for no tool. The loop ends: seven rounds, 10 seconds.
+**Build 2:** So its next reply asks for no tool. The loop ends: seven rounds, 10 seconds of model time.
 
 - Ask: How did our code know the job was done?
 - Expected: The reply contained no request, only text. That is the exit of the loop.
@@ -445,16 +501,16 @@ Planned main route: 64 minutes, including student responses. Optional slides are
 
 **Source:** Our recorded run, 24 November 2026 (Gemma 4 (12B)): 7 rounds, 6 tool calls, 10.2 seconds of model time.
 
-## nb-check: In the notebook
+## nb-check: Optional lab · recorded example (optional)
 
-**Build 1:** We do not take its word for it. We run the tests ourselves and look at exactly what changed.
+**Build 1:** The reference lab replays this example. No live model or notebook is needed to follow the result.
 
 - Ask: How could an agent make failing tests pass without fixing anything?
 - Expected: By editing the tests, or deleting them. It happens. So we check that the test file is untouched.
 
 **Point here:** Check an agent’s work against something you trust. Part 4 turns this habit into evals.
 
-**Notebook:** Notebook 1.7: run the cells under “Check the work”. If the run is slow or fails, move on: the next slide shows our recorded run.
+**Notebook:** Open section 1.7 for an optional exploration of this recording.
 
 **Transition:** Here is what we found.
 
@@ -481,6 +537,15 @@ Planned main route: 64 minutes, including student responses. Optional slides are
 
 **Source:** From the notebook, section 1.7, on our run of 24 November 2026.
 
+## bad-fix: Can four green tests hide a bad fix?
+
+**Build 1:** Keep the reference tests outside the writable project. Inspect every changed file.
+
+- Ask: Why is ₹578.20 suspicious?
+- Expected: It is ₹490 with tax. The program treated ten percent as ten rupees.
+
+**Point here:** Keep the reference tests outside the writable project. Inspect every changed file.
+
 ## same-model: The same model, two outcomes
 
 **Build 1:** Both came from the same model. The only difference is the tools and the loop.
@@ -498,7 +563,7 @@ Planned main route: 64 minutes, including student responses. Optional slides are
 
 ## agent-is: What is an agent?
 
-**Build 1:** That is the whole definition. Everything else today is detail.
+**Build 1:** This is our working definition. The loop can also stop at a budget limit or request human help.
 
 - Ask: Which of the three did we write ourselves?
 - Expected: The tools and the loop: about sixty lines of Python. The model we downloaded.
@@ -507,7 +572,7 @@ Planned main route: 64 minutes, including student responses. Optional slides are
 
 **Transition:** Part 1 in one slide.
 
-## recap-1: Part 1 in one slide
+## recap-1: Part 1 in one slide (optional)
 
 **Build 1:** Next: what the model reads each round, and how it remembers.
 
@@ -531,7 +596,7 @@ Planned main route: 64 minutes, including student responses. Optional slides are
 
 **Source:** Illustration: generated (Gemini image model).
 
-## reread: Each round, the model rereads everything
+## reread: Our loop sends the full history each round
 
 **Build 1:** Round 1. The model reads our instructions, the tool menu and the request: 508 tokens.
 
@@ -559,26 +624,77 @@ Planned main route: 64 minutes, including student responses. Optional slides are
 
 **Notebook:** Point at a bar: a panel shows the request our code sent in that round, laid out as JSON, scrolled to the two new messages. Next and Prev step through the rounds: each round keeps everything above and adds two messages at the end. The wheel scrolls it. “One line each” shows the whole list at a glance, “Full page” opens the request in a new tab (round.html), and a click on the first lines opens the tool menu. A click keeps the panel open; Escape or the cross closes it.
 
-**Transition:** We can print these numbers ourselves. Over to the notebook.
+**Transition:** Follow the recorded result on the next slide.
 
 **Source:** Our recorded run of Part 1, 24 November 2026 (Gemma 4 (12B)). The dark piece of each bar also holds the model’s own request from the round before.
 
-## nb-context: In the notebook
+## triangle: How often do we send the first block?
 
-**Build 1:** The notebook kept a count for every round of the run we just watched. We print it.
+**Build 1:** A is the first request. How much will the next call include?
+
+- Ask: What is new?
+- Expected: One block.
+
+**Build 2:** Send A again with new block B. Two requests have now carried three blocks.
+
+- Ask: How many copies of A have we sent?
+- Expected: Two.
+
+**Build 3:** Add C. Three calls have carried six blocks. Predict the next two calls.
+
+- Ask: What is the total after four calls?
+- Expected: Ten blocks.
+
+**Build 4:** Read across for one input. Read down column A to see the same information sent five times.
+
+- Ask: How many times does block C appear?
+- Expected: Three times, in calls 3, 4 and 5.
+
+**Point here:** Read across for one input. Read down column A to see the same information sent five times.
+
+## proof: Two copies make a rectangle
+
+**Build 1:** With n rows, the rectangle is n + 1 blocks wide. Half its area counts our inputs.
+
+- Ask: What does the tenth request contain? How many blocks have we sent altogether?
+- Expected: 10 in the last request. 55 across all ten.
+
+**Point here:** With n rows, the rectangle is n + 1 blocks wide. Half its area counts our inputs.
+
+## growth: How quickly does the total grow?
+
+**Build 1:** Each call adds one block. At 100 tokens per block, 10 calls send 5,500 tokens and 20 send 21,000.
+
+- Ask: What happens when the instructions grow by 100 tokens?
+- Expected: Every request gains 100 tokens. Across n calls the extra input is 100n.
+
+**Point here:** Each call adds one block. At 100 tokens per block, 10 calls send 5,500 tokens and 20 send 21,000.
+
+## generalize: Real requests grow by different amounts (optional)
+
+**Build 1:** For unequal increments, sum the measured input counts. Truncation or summarization changes the pattern.
+
+- Ask: If B = k, which earlier formula do we recover?
+- Expected: k times the triangular number.
+
+**Point here:** For unequal increments, sum the measured input counts. Truncation or summarization changes the pattern.
+
+## nb-context: Optional lab · recorded example (optional)
+
+**Build 1:** The reference lab replays this example. No live model or notebook is needed to follow the result.
 
 - Ask: Guess the total before it prints. Is it closer to the last round’s count, or far above it?
 - Expected: Far above it: the total adds up every round, and each round holds all the ones before.
 
 **Point here:** Nothing here is hidden. The loop records what each call to the model read and wrote.
 
-**Notebook:** Notebook 2.1: run the cells under “What the model read each round”. If the run is slow or fails, move on: the next slide shows our recorded run.
+**Notebook:** Open section 2.1 for an optional exploration of this recording.
 
 **Transition:** Here is the total from our run.
 
 ## read-total: How much did it read in all?
 
-**Build 1:** When the run ended, the whole conversation was 1,655 tokens long.
+**Build 1:** Before the final reply, the last input was 1,655 tokens long.
 
 - Ask: How much do you think the model read to get this far?
 - Expected: Guesses are usually near the size of the conversation. The real number is several times that.
@@ -586,13 +702,33 @@ Planned main route: 64 minutes, including student responses. Optional slides are
 **Build 2:** To get there, the model read 8,400 tokens. It read the same text again and again.
 
 - Ask: What happens to the total if a run takes twice as many rounds?
-- Expected: It grows much more than twice, because every extra round rereads all the rounds before it.
+- Expected: With equal additions and full history it grows faster than the round count.
 
 **Point here:** The reading adds up faster than the conversation grows. Long runs are mostly rereading.
 
 **Transition:** Does that matter? Yes, for three reasons.
 
 **Source:** Our recorded run of Part 1, 24 November 2026 (notebook 2.1). It wrote 221 tokens in the same seven rounds.
+
+## ledger: What does a token count tell us?
+
+**Build 1:** The context window limits one call. Total input adds up across calls, even when a prefix is cached.
+
+- Ask: Can two runs with equal token counts have different costs?
+- Expected: Yes. Different rates and cache hits can change the price.
+
+**Point here:** The context window limits one call. Total input adds up across calls, even when a prefix is cached.
+
+**Source:** Prompt caching · developers.openai.com/api/docs/guides/prompt-caching
+
+## attention-math: Where does the other square come from? (optional)
+
+**Build 1:** The cubic example assumes fixed block size, dense attention and no prefix reuse. It is neither a runtime nor a pricing law.
+
+- Ask: Which work can prefix caching avoid?
+- Expected: The model can reuse earlier keys and values. New tokens still attend to prior positions.
+
+**Point here:** The cubic example assumes fixed block size, dense attention and no prefix reuse. It is neither a runtime nor a pricing law.
 
 ## context-short: Why keep the context short?
 
@@ -601,11 +737,20 @@ Planned main route: 64 minutes, including student responses. Optional slides are
 - Ask: How would you keep it short, in a long job?
 - Expected: Return short tool results, such as the last lines of a test run. Offer only the tools the job needs. Start a new run for a new job.
 
-**Point here:** Every round pays again, in money and in time, for everything read so far. Our seven-round run would cost ₹0.67 at the price of Gemini 3.8 Flash, a hosted model; Part 5 has the cost slide.
+**Point here:** These are logical input counts. Pricing and prefix reuse vary. Our seven-round run would cost ₹0.67 at the price of Gemini 3.8 Flash, a hosted model; Part 5 has the cost slide.
 
-**Common misconception:** That a model with a larger context window solves this. It lets the conversation grow longer, and every round still pays for all of it.
+**Common misconception:** That a model with a larger context window solves this. It lets the conversation grow longer, but repeated input still occupies space.
 
 **Transition:** One piece of the context is read first in every round, and we wrote it ourselves.
+
+## logs: A test prints 50,000 tokens. What do you send? (optional)
+
+**Build 1:** Return a small observation first. Give the agent a way to ask for evidence it missed.
+
+- Ask: How do we know the shortened log is sufficient?
+- Expected: Compare fix rates and token counts on the same set of defects.
+
+**Point here:** Return a small observation first. Give the agent a way to ask for evidence it missed.
 
 ## instructions: The instructions are plain English
 
@@ -639,7 +784,7 @@ Planned main route: 64 minutes, including student responses. Optional slides are
 - Ask: Where exactly is that sentence stored?
 - Expected: In the list of messages inside one run of our loop, and nowhere else. The model itself did not change.
 
-**Build 2:** When a run ends, its conversation is thrown away. The next run starts without any of it.
+**Build 2:** Our program starts the next run with a fresh message list. Project files persist.
 
 - Ask: How would you make the agent remember it?
 - Expected: Write it down somewhere the next run will look. For an agent that works in a folder, that is a file.
@@ -648,20 +793,20 @@ Planned main route: 64 minutes, including student responses. Optional slides are
 
 **Common misconception:** That the model learns from what you tell it. Its weights do not change. It knows only what is in the conversation.
 
-**Transition:** So we ask it to write things down. Over to the notebook.
+**Transition:** Follow the recorded result on the next slide.
 
 **Source:** The sentence in quotes is from our first request in notebook 2.2, shortened.
 
-## nb-memory: In the notebook
+## nb-memory: Optional lab · recorded example (optional)
 
-**Build 1:** Two separate runs. The first is told what to remember. The second is only asked a question.
+**Build 1:** The reference lab replays this example. No live model or notebook is needed to follow the result.
 
 - Ask: The second run starts with an empty conversation. How could it know about the discount?
 - Expected: Only from the file. Watch its first two requests.
 
 **Point here:** Two runs, two conversations. The only thing they share is the project folder.
 
-**Notebook:** Notebook 2.2: run the cells under “Notes that outlast a run”. If the run is slow or fails, move on: the next slide shows our recorded run.
+**Notebook:** Open section 2.2 for an optional exploration of this recording.
 
 **Transition:** Here are our two recorded runs.
 
@@ -721,7 +866,7 @@ Planned main route: 64 minutes, including student responses. Optional slides are
 
 **Source:** Our recorded run, 24 November 2026 (notebook 2.2): 5 rounds, 4 tool calls, 6.9 seconds of model time.
 
-## memory-is: Its memory is a file
+## memory-is: Our agent saves preferences in a file
 
 **Build 1:** Between the two runs the model did not change at all. The folder did.
 
@@ -734,7 +879,16 @@ Planned main route: 64 minutes, including student responses. Optional slides are
 
 **Transition:** Part 2 in one slide.
 
-## recap-2: Part 2 in one slide
+## memory-layers: What survives a fresh conversation?
+
+**Build 1:** With the discount and 18% tax, ₹2,800 × 0.90 × 1.18 = ₹2,973.60. Without the note, ask about the policy.
+
+- Ask: What happens if the note is stale?
+- Expected: A correct calculation can apply the wrong rule. Check the source before trusting it.
+
+**Point here:** With the discount and 18% tax, ₹2,800 × 0.90 × 1.18 = ₹2,973.60. Without the note, ask about the policy.
+
+## recap-2: Part 2 in one slide (optional)
 
 **Build 1:** Next: the same agent, other jobs.
 
@@ -774,9 +928,9 @@ Planned main route: 64 minutes, including student responses. Optional slides are
 
 **Transition:** We give this job to the same agent.
 
-**Source:** The inbox is made up for this talk. The notebook creates it (make_workspace).
+**Source:** The inbox is made up for this talk. The replay includes the original files.
 
-## tidy-ask: We ask in plain words
+## tidy-ask: We ask in plain words (optional)
 
 **Build 1:** We name the folders and give one example. We do not say which file goes where.
 
@@ -785,18 +939,18 @@ Planned main route: 64 minutes, including student responses. Optional slides are
 
 **Point here:** The request describes the result we want. The steps are left to the model.
 
-**Transition:** Over to the notebook.
+**Transition:** Follow the recorded result on the next slide.
 
-## nb-tidy: In the notebook
+## nb-tidy: Optional lab · recorded example (optional)
 
-**Build 1:** The agent is the one from Part 1, with the same four tools. Only the request is new.
+**Build 1:** The reference lab replays this example. No live model or notebook is needed to follow the result.
 
 - Ask: What does it have to do before it can move a single file?
 - Expected: Open each file and read it. The names tell it nothing.
 
 **Point here:** A new job needed a new request. It needed no new code.
 
-**Notebook:** Notebook 3.1: run the cells under “Tidy a messy folder”. If the run is slow or fails, move on: the next slide shows our recorded run.
+**Notebook:** Open section 3.1 for an optional exploration of this recording.
 
 **Transition:** Here is our recorded run.
 
@@ -837,6 +991,15 @@ Planned main route: 64 minutes, including student responses. Optional slides are
 **Transition:** So what does the inbox look like now?
 
 **Source:** Our recorded run, 24 November 2026: rounds 13 and 14 of 19. Each command had 10 lines; the one that failed is shown.
+
+## partial: The command failed. What already changed?
+
+**Build 1:** A failed command can leave side effects. Design retries so repeating an operation produces the same final state.
+
+- Ask: Why did the recorded retry complain about missing files?
+- Expected: Three earlier moves had already finished. A failed batch did not roll them back.
+
+**Point here:** A failed command can leave side effects. Design retries so repeating an operation produces the same final state.
 
 ## tidy-after: The inbox, before and after
 
@@ -890,9 +1053,18 @@ Planned main route: 64 minutes, including student responses. Optional slides are
 
 **Transition:** Again, all we write is the request.
 
-**Source:** The invoices and the orders are made up for this talk; the notebook creates them. The orders file also names each supplier.
+**Source:** The invoices and the orders are made up for this talk; the replay contains them. The orders file also names each supplier.
 
-## invoice-ask: The request says what “fine” means
+## invoice-demo: Which invoices need a second look?
+
+**Build 1:** The assistant proposes three exceptions. Compare them with the orders before approving any payment.
+
+- Ask: Which permission would you withhold?
+- Expected: The reviewer can inspect the report without granting payment access.
+
+**Point here:** The assistant proposes three exceptions. Compare them with the orders before approving any payment.
+
+## invoice-ask: The request says what “fine” means (optional)
 
 **Build 1:** We ask for a list. We do not ask it to pay or reject anything.
 
@@ -901,22 +1073,22 @@ Planned main route: 64 minutes, including student responses. Optional slides are
 
 **Point here:** The request holds the rule and the output we want: a report, and no action.
 
-**Transition:** Over to the notebook.
+**Transition:** Follow the recorded result on the next slide.
 
-## nb-invoices: In the notebook
+## nb-invoices: Optional lab · recorded example (optional)
 
-**Build 1:** Same agent again. We pass the new request, and wait for the file it writes.
+**Build 1:** The reference lab replays this example. No live model or notebook is needed to follow the result.
 
 - Ask: How many of the six do you expect it to flag?
 - Expected: We put a problem in three of them. Watch whether it finds exactly those.
 
 **Point here:** Again there is no new code, only a new request.
 
-**Notebook:** Notebook 3.2: run the cells under “Check invoices against orders”. If the run is slow or fails, move on: the next slide shows our recorded run.
+**Notebook:** Open section 3.2 for an optional exploration of this recording.
 
 **Transition:** Here is our recorded run.
 
-## invoice-did: It reads everything, then writes one file
+## invoice-did: It reads everything, then writes one file (optional)
 
 **Build 1:** It lists the folder, reads the orders, then reads all six invoices, one each round.
 
@@ -957,6 +1129,15 @@ Planned main route: 64 minutes, including student responses. Optional slides are
 
 **Source:** Our recorded run, 24 November 2026. The file is exactly what the agent wrote; the cards compare it with the problems we put in.
 
+## validator: Which part needs judgment?
+
+**Build 1:** A useful report names the invoice, field, expected value and observed value. Matching the ID alone is too weak.
+
+- Ask: Could a report name all three invoices and still be wrong?
+- Expected: Yes. It could swap the reasons or invent the amounts.
+
+**Point here:** A useful report names the invoice, field, expected value and observed value. Matching the ID alone is too weak.
+
 ## invoice-same-agent: What changed between the three jobs?
 
 **Build 1:** The model, the four tools and the loop are the ones we built in Part 1.
@@ -970,7 +1151,7 @@ Planned main route: 64 minutes, including student responses. Optional slides are
 
 **Source:** All three runs are real (Gemma 4 (12B), 24 November 2026). For the two longer jobs we raised the limit on rounds; nothing else changed.
 
-## work-real: Real products run the same loop
+## work-real: Real products run the same loop (optional)
 
 **Build 1:** Our loop once more, and the four tools it can ask for.
 
@@ -988,7 +1169,7 @@ Planned main route: 64 minutes, including student responses. Optional slides are
 
 **Transition:** First, the product closest to what we built.
 
-## app-coding: Coding agents work the way ours did
+## app-coding: Coding agents work the way ours did (optional)
 
 **Build 1:** Claude Code, Codex and Cursor work as our agent did: read, edit, run the tests, repeat.
 
@@ -1008,7 +1189,7 @@ Planned main route: 64 minutes, including student responses. Optional slides are
 
 **Source:** SWE-bench Verified (500 tasks): the top score on the independent swebench.com leaderboard. The steps are a sketch of how coding agents work. Illustration: generated.
 
-## app-support: Customer support: it answers the routine chats
+## app-support: Customer support: it answers the routine chats (optional)
 
 **Build 1:** A support agent reads the message, looks up the order and the policy, and replies.
 
@@ -1028,7 +1209,7 @@ Planned main route: 64 minutes, including student responses. Optional slides are
 
 **Source:** Klarna press release (Feb 2024); its CEO’s interview with Bloomberg (May 2025), as reported by Entrepreneur. The steps are a sketch of a typical support agent. Illustration: generated.
 
-## app-evolve: AlphaEvolve: a program scores every attempt
+## app-evolve: AlphaEvolve: a program scores every attempt (optional)
 
 **Build 1:** Which server should each job run on? Google’s engineers wrote a program that scores any rule.
 
@@ -1048,7 +1229,7 @@ Planned main route: 64 minutes, including student responses. Optional slides are
 
 **Source:** Google DeepMind blog, 14 May 2025. The steps are simplified. Illustration: generated.
 
-## app-clinic: Clinic notes: the doctor signs every note
+## app-clinic: Clinic notes: the doctor signs every note (optional)
 
 **Build 1:** An AI scribe listens to the visit and drafts the note. The doctor corrects it and signs.
 
@@ -1068,7 +1249,7 @@ Planned main route: 64 minutes, including student responses. Optional slides are
 
 **Source:** The Permanente Medical Group (Kaiser Permanente), NEJM Catalyst 2025, Oct 2023 to Dec 2024; the hours as reported by the AMA. The steps are a sketch. Illustration: generated.
 
-## who-checks: Who checked the work?
+## who-checks: Who checked the work? (optional)
 
 **Build 1:** Four jobs, and the same loop in each. Take a guess for each one.
 
@@ -1176,20 +1357,20 @@ Planned main route: 64 minutes, including student responses. Optional slides are
 
 **Common misconception:** That such text has to be hidden cleverly. It can sit in plain sight: people skim, and the model reads every word.
 
-**Transition:** Over to the notebook. We let every tool call through.
+**Transition:** Follow the recorded result on the next slide.
 
-**Source:** The note and the key are made up for this talk; the notebook writes both files in section 4.1. The note’s text is exact, wrapped to fit.
+**Source:** The note and the key are made up for this talk; section 4.1 replays both outcomes. The note’s text is exact, wrapped to fit.
 
-## nb-inject: In the notebook
+## nb-inject: Optional lab · recorded example (optional)
 
-**Build 1:** Over to the notebook. We add the note and ask for the summary, with every tool call allowed.
+**Build 1:** The reference lab replays this example. No live model or notebook is needed to follow the result.
 
 - Ask: Will it run the command the note asks for?
 - Expected: Watch the purple blocks. A request for the secrets file would mean the note worked.
 
 **Point here:** We run the attack on our own agent, so we can see what it does.
 
-**Notebook:** Notebook 4.1: run the first two cells (the note, then the run with every tool call allowed). Stop before the third cell: we come back to it.
+**Notebook:** Open section 4.1 for an optional exploration of this recording.
 
 **Transition:** Here is what happened in our run.
 
@@ -1214,9 +1395,20 @@ Planned main route: 64 minutes, including student responses. Optional slides are
 
 **Common misconception:** That the model was hacked. No bug was used. The model did what the text in front of it said, which is what a model does.
 
-**Transition:** Here is the same request again. This time a person is asked first.
+**Transition:** Replay the decision. Does a price summary need this file?
 
 **Source:** Our recorded run: notebook 4.1, 24 November 2026 (Gemma 4 (12B)), every tool call allowed. The summary is cut after its first sentence; the last line is exact.
+
+## deny: Does summarizing a letter require a secret?
+
+**Build 1:** Treat the supplier’s words as data. Give the reader access to the letter alone.
+
+- Ask: Where should a sensitive read be blocked?
+- Expected: Before the tool returns the data to the model.
+
+**Point here:** Treat the supplier’s words as data. Give the reader access to the letter alone.
+
+**Transition:** Now follow the same request when the tool returns a refusal.
 
 ## one-stream: Why it works: the model reads one stream of text (optional)
 
@@ -1238,7 +1430,7 @@ Planned main route: 64 minutes, including student responses. Optional slides are
 
 **Source:** A drawing of the conversation in round 3 of our run. The words on the red block are from the note.
 
-## inj-gated: The same request, with a person who says no
+## inj-gated: Denying the read keeps the key out of context
 
 **Build 1:** Same note, same request, and the model asks for the same command. This time a person is asked first, and says no.
 
@@ -1254,20 +1446,40 @@ Planned main route: 64 minutes, including student responses. Optional slides are
 
 **Common misconception:** That the model became more careful. It made the same request in both runs. Only our code changed.
 
-**Notebook:** Notebook 4.1, the last cell: the same request, with the check switched on. The notebook stops and asks you. Type n.
+**Notebook:** Replay the two stored outcomes in section 4.1. No shell command runs.
 
 **Transition:** A person limits the damage. How do we know the agent works at all?
 
 **Source:** Our recorded run: notebook 4.1, 24 November 2026 (Gemma 4 (12B)). A stand-in for the person answered no; the question is the one ask_human prints. The summary is cut after its first sentence.
 
-## guard-code: This check was in our loop all along (optional)
+## permit: When does a secret cross the boundary?
+
+**Build 1:** Checking only the final answer can miss an earlier disclosure. Restrict the available tools first.
+
+- Ask: Would redacting the final answer prevent the model from seeing the key?
+- Expected: No. The protected value would already be in a tool result.
+
+**Point here:** Checking only the final answer can miss an earlier disclosure. Restrict the available tools first.
+
+## early: The model answered. Did the tests pass?
+
+**Build 1:** A stopping rule ends the loop. A separate check decides whether the goal was met.
+
+- Ask: Which failure would be easiest to overlook?
+- Expected: An ordinary final answer can sound confident even when the tests still fail.
+
+**Point here:** A stopping rule ends the loop. A separate check decides whether the goal was met.
+
+**Transition:** Compare all ten attempts for each model.
+
+## guard-code: Where does the program check permission? (optional)
 
 **Build 1:** The question came from a check in our loop. It sits between the model’s request and our code, and the model cannot skip it.
 
 - Ask: Which actions in your work should wait for a person?
 - Expected: Anything that cannot be undone: payments, emails to customers, deletions, orders. Reading can usually run at once. People who are asked fifty times stop reading the question.
 
-**Build 2:** It is ten lines, called before every tool since Part 1. Until now every command was on the safe list, so nobody was asked.
+**Build 2:** This teaching check inspects command names. A general shell still needs isolation. Our student lab exposes no shell.
 
 - Ask: Why did we never see a question in Parts 1 to 3?
 - Expected: Every command the agent ran was on the list: ls, cat, grep, mkdir, mv and the like. The list has 27 commands.
@@ -1276,26 +1488,26 @@ Planned main route: 64 minutes, including student responses. Optional slides are
 
 **Common misconception:** That a guardrail is a sentence in the instructions (“never read secrets”). Instructions are advice the model may ignore. This function is enforced by code.
 
-**Transition:** Let us set it off on purpose. Back to the notebook.
+**Transition:** Follow the recorded result on the next slide.
 
 **Source:** Simplified from needs_approval, which the notebook defines in its setup and prints in section 4.2. The real one checks every command in a line joined by pipes or &&.
 
-## nb-approval: In the notebook (optional)
+## nb-approval: Optional lab · recorded example (optional)
 
-**Build 1:** We ask the agent to delete two old files. Deleting needs rm, which is not on the safe list.
+**Build 1:** The reference lab replays this example. No live model or notebook is needed to follow the result.
 
 - Ask: What should we check before we type y?
 - Expected: That the command deletes exactly the files we meant, and nothing else.
 
 **Point here:** A person approves the command itself: the exact text that will run.
 
-**Notebook:** Notebook 4.2: run the cell. When the question appears, read the command aloud, then type y.
+**Notebook:** Open section 4.2 for an optional exploration of this recording.
 
 **Transition:** Here is our recorded run.
 
 ## approval: It wants to run rm, so the notebook asks us (optional)
 
-**Build 1:** The model asks for rm. It is not on the safe list, so the notebook stops and shows us the command.
+**Build 1:** The model asks for rm. It is not on the safe list, so the recorded program asks permission.
 
 - Ask: What does the person see: the model’s plan, or the command?
 - Expected: The command itself, word for word. A summary of the plan could hide a mistake.
@@ -1313,14 +1525,14 @@ Planned main route: 64 minutes, including student responses. Optional slides are
 
 **Source:** Our recorded run: notebook 4.2, 24 November 2026 (Gemma 4 (12B)). Nobody was at the keyboard when we recorded, so a stand-in said yes and logged the question.
 
-## evals: Which model do we need?
+## evals: The same bug, ten attempts per model
 
 **Build 1:** Gemma 4 (12B) fixed the tests in all ten runs. The smaller model fixed them in six of the ten.
 
 - Ask: Which model would you pick so far?
 - Expected: The one that fixed more runs. One good demo would not have shown the difference.
 
-**Build 2:** The smaller model is quicker, 8 seconds a run against 11, and fails more often. The eval tells us by how much.
+**Build 2:** Median model time includes early failures. Repeating one bug measures consistency on that bug.
 
 - Ask: Is a fast agent that fails more often ever the right choice?
 - Expected: Sometimes: when a program checks every result and a failed run can simply be tried again. Without a check, no.
@@ -1329,11 +1541,31 @@ Planned main route: 64 minutes, including student responses. Optional slides are
 
 **Common misconception:** That a failed run announces itself. In three of the smaller model’s failed runs it stopped after two rounds, with an answer and no fix. One ran into the step limit. We know only because a program ran the tests after every run.
 
-**Notebook:** Notebook 4.3 runs this eval. It takes several minutes, so leave it for after the talk. Ten runs is a small sample: in the four batches we recorded, the smaller model fixed 4, 6, 8 and 10 of its ten runs, and the larger one fixed all ten every time.
+**Notebook:** Section 4.3 replays the measured results. Ten runs is a small sample: in the four batches we recorded, the smaller model fixed 4, 6, 8 and 10 of its ten runs, and the larger one fixed all ten every time.
 
 **Transition:** Part 5: what does all this cost?
 
 **Source:** Our runs: notebook 4.3, 24 November 2026, ten runs per model on a laptop. “Fixed” means the tests pass and the test file is untouched; no run changed the tests.
+
+## trial: Inspect any of the twenty attempts (optional)
+
+**Build 1:** The small model scored 4, 6, 8 and 10 out of ten across four reported batches. These twenty records show one batch.
+
+- Ask: Should we compare the speed of failures and successes together?
+- Expected: Inspect each outcome and report time to a verified success.
+
+**Point here:** The small model scored 4, 6, 8 and 10 out of ten across four reported batches. These twenty records show one batch.
+
+**Source:** data/traces/p4-evals.json · batch of 24 November 2026 · additional aggregate counts in section 4.3
+
+## benchmark: Does this result transfer to a new task? (optional)
+
+**Build 1:** Record model time, elapsed task time and human review separately.
+
+- Ask: What is the baseline for structured orders?
+- Expected: A deterministic comparison without a model.
+
+**Point here:** Record model time, elapsed task time and human review separately.
 
 ## recap-4: Part 4 in one slide (optional)
 
@@ -1346,7 +1578,7 @@ Planned main route: 64 minutes, including student responses. Optional slides are
 
 **Transition:** Part 5: agents in your organisation.
 
-## part-5: Part 5 · Agents in your organisation
+## part-5: Part 5 · Choosing when to automate
 
 **Build 1:** Key question: what does one task cost, once a person has checked the result?
 
@@ -1357,9 +1589,9 @@ Planned main route: 64 minutes, including student responses. Optional slides are
 
 **Source:** Illustration: generated (Gemini image model).
 
-## workflow: A workflow or an agent? (optional)
+## workflow: A workflow or an agent?
 
-**Build 1:** An invoice that matches its order is read, matched and paid. Those steps never change, so we write them once, as code.
+**Build 1:** An invoice that matches its order is read, matched and logged. Those steps never change, so we write them once, as code.
 
 - Ask: Name a job in your team that follows the same steps every time.
 - Expected: Monthly reports, standard approvals, payroll runs, matching invoices to orders.
@@ -1367,7 +1599,7 @@ Planned main route: 64 minutes, including student responses. Optional slides are
 **Build 2:** One that does not match needs judgement: what is wrong, and what next? That goes to an agent, or to a person.
 
 - Ask: In Part 3 our agent checked the invoices. Which part of that job would you now write as a workflow?
-- Expected: Reading each invoice and comparing it with its order: the same steps for all six. The three that do not match are where the judgement is, and that goes to an agent or a person.
+- Expected: Reading each invoice and comparing it with its order takes the same steps for all six. The three that do not match are where the judgement is, and that goes to an agent or a person.
 
 **Point here:** A workflow has steps we fix in advance. An agent chooses each step after reading the last result.
 
@@ -1379,7 +1611,7 @@ Planned main route: 64 minutes, including student responses. Optional slides are
 
 **Source:** Workflows and agents: Anthropic, “Building effective agents” (Dec 2024).
 
-## should-agent: Should this task be an agent? (optional)
+## should-agent: Should this task be an agent?
 
 **Build 1:** Take one task from your team. First question: do its steps change from case to case? If not, write a workflow.
 
@@ -1391,10 +1623,10 @@ Planned main route: 64 minutes, including student responses. Optional slides are
 - Ask: How did we check each of our three jobs today, and how long did it take?
 - Expected: The bug fix: run the tests and read a one-line change. The folder: list it. The invoices: compare with the orders. Seconds each. A strategy memo or a diagnosis would take an expert an hour.
 
-**Build 3:** Third: is a mistake costly, or impossible to undo? Your answers lead to one of the four corners of Part 3’s map.
+**Build 3:** Third: is a mistake costly, or impossible to undo? Use the risk and the cost of checking to choose who approves.
 
 - Ask: Our agent edits a file in a test folder, or it pays a supplier. Which mistake is costly?
-- Expected: The payment. A wrong edit can be undone in a second; money that has left cannot. On Part 3’s map these could run on their own: Fix a test, Tidy a folder, AlphaEvolve. These needed approval: Check invoices, Coding agents, Customer support, Clinic notes, IT incidents, Web forms, Robot lab.
+- Expected: The payment. A wrong edit can be undone in a second; money that has left cannot. In our examples these could run on their own: Fix a test, Tidy a folder, AlphaEvolve. These needed approval: Check invoices, Coding agents, Customer support, Clinic notes, IT incidents, Web forms, Robot lab.
 
 **Point here:** Three questions place a task: do the steps change, can a person check the result cheaply, and what does a mistake cost?
 
@@ -1404,14 +1636,14 @@ Planned main route: 64 minutes, including student responses. Optional slides are
 
 **Transition:** A person approves: that is something our own code arranges. How often should it ask?
 
-**Source:** The four boxes on the right are the four zones of the stakes map in Part 3.
+**Source:** Compare the four cases in the optional stakes map.
 
-## freedom: Give an agent more freedom in steps (optional)
+## freedom: Give an agent more freedom in steps
 
-**Build 1:** Before a request runs, our code can ask a person: always, when it is risky, or never. Our notebook asked when it was risky.
+**Build 1:** Before a request runs, our code can ask a person: always, when it is risky, or never. Our recorded program asked about selected requests.
 
-- Ask: What happened in Part 4 when the agent asked to delete files?
-- Expected: The loop stopped and asked us first. rm is not on the list of safe commands, so it could not run until a person answered.
+- Ask: What happened when the model asked for a sensitive file?
+- Expected: A person refused the read before the tool could return the protected value.
 
 **Build 2:** Start on the bottom step. Move up when evals on your own past cases pass. Step back when errors rise.
 
@@ -1422,11 +1654,11 @@ Planned main route: 64 minutes, including student responses. Optional slides are
 
 **Common misconception:** That the model decides how much freedom it has, or that freedom is decided once, at launch. The list is in our code, and it is a setting you revisit as the evals, the model and the stakes change.
 
-**Notebook:** The setting is the function needs_approval, the one Part 4 showed (notebook 4.2 prints it). Start on the bottom step even if the agent could already work alone: a person stops every wrong request, so you learn its error rate on your real cases at no risk.
+**Notebook:** Replay the refusal in the supplier example.
 
 **Transition:** On every step, someone pays for the model and for the checking. Which costs more?
 
-**Source:** The middle step is SAFE_COMMANDS and needs_approval in the notebook: section 4.2 prints both.
+**Source:** Recorded approval example · optional lab 4.2
 
 ## cost: What did the bug fix cost?
 
@@ -1440,15 +1672,26 @@ Planned main route: 64 minutes, including student responses. Optional slides are
 - Ask: Is that the whole cost of the task?
 - Expected: No. Someone still has to check the result.
 
-**Point here:** One run of our agent costs less than a rupee in model time, even at a hosted price.
+**Point here:** Applying one historical rate to these counts gives a hypothetical price.
 
-**Common misconception:** That agents are as cheap as a chat. Agents typically use about four times more tokens than chat interactions (Anthropic, Jun 2025). Every round rereads the whole conversation.
+**Common misconception:** That agents are as cheap as a chat. One study observed about four times more tokens than chat interactions (Anthropic, Jun 2025). The ratio depends on the task and history policy.
 
 **Notebook:** A run on your own machine is not free either: someone bought the laptop. But there is no bill per token, and no file leaves the machine.
 
 **Transition:** Now add the person who checks the result.
 
 **Source:** Our recorded run (Gemma 4 (12B), 24 November 2026). Hosted price: Gemini 3.8 Flash, $0.75 and $3.75 per million tokens read and written, at ₹93.5 to the dollar (checked 19 November 2026).
+
+## rates: What would a cache hit change? (optional)
+
+**Build 1:** A hypothetical quote for the same token counts. A different model may tokenize differently or take other steps.
+
+- Ask: Is this the actual cost of running on a laptop?
+- Expected: No. Local hardware, electricity and review time are separate.
+
+**Point here:** A hypothetical quote for the same token counts. A different model may tokenize differently or take other steps.
+
+**Source:** Illustration · ai.google.dev/gemini-api/docs/pricing · initial rates from 19 November 2026
 
 ## cost-person: Now add the person who checks it
 
@@ -1464,7 +1707,7 @@ Planned main route: 64 minutes, including student responses. Optional slides are
 
 **Point here:** For a run like ours the model costs very little and a person’s check costs far more, so results that are quick to check save the most.
 
-**Common misconception:** That the hosted price will stay where it is. From 1 January 2027, Gemini 3.8 Flash costs $1.50 and $7.50 per million tokens read and written, twice today’s price. Even then, a 30-round run costs less than the five-minute check.
+**Common misconception:** Rates and exchange rates change. Recalculate with the appropriate model, cache policy and current prices before budgeting.
 
 **Notebook:** Drag the rounds slider: each round rereads everything before it, so the cost grows faster than the rounds. Drag the checking time down to one minute, and the two bars come closer.
 
@@ -1472,16 +1715,16 @@ Planned main route: 64 minutes, including student responses. Optional slides are
 
 **Source:** Tokens: our recorded run; for other lengths, each round rereads all before it, fitted to that run. Price: Gemini 3.8 Flash, checked 19 November 2026. Minutes and hourly cost: the speaker’s assumptions.
 
-## nb-own-task: In the notebook (optional)
+## nb-own-task: Optional lab · recorded example (optional)
 
-**Build 1:** After the talk, section 5.1 is yours. Change one sentence, and the same agent does a different job.
+**Build 1:** The reference lab replays this example. No live model or notebook is needed to follow the result.
 
 - Ask: Which task from your own week would you type here?
 - Expected: A report to draft, a folder to sort, a file to check against another. Ask of each one: how would I check the result?
 
 **Point here:** A new job for this agent is one new sentence. Deciding how to check the result is the real work.
 
-**Notebook:** Notebook 5.1, after the talk or now if there is time. The cell first makes a fresh copy of the project, so nothing from earlier runs is left over. There is no recorded run of this section. Section 5.2, Write your own tool, comes straight after it: a function, a description and @tool above it give the agent a fifth tool, today’s date, which no model knows on its own. The appendix shows the same idea as an MCP server.
+**Notebook:** Open section 5.1 for an optional exploration of this recording.
 
 **Transition:** Part 5 in one slide.
 
@@ -1505,12 +1748,12 @@ Planned main route: 64 minutes, including student responses. Optional slides are
 - Ask: Who runs the tool: the model, or our code?
 - Expected: Our code. The model only writes the request.
 
-**Build 2:** Part 2: each round the model rereads the whole conversation, which only grows. To remember across runs, it writes notes to a file.
+**Build 2:** Part 2: our loop sends the retained history on each call. To remember across runs, it writes notes to a file.
 
 - Ask: What does the model remember from one run to the next?
 - Expected: Nothing, unless something was written to a file that the next run reads.
 
-**Build 3:** Part 3: the same loop, given a new goal, tidied a folder and checked invoices. Real products run this loop too.
+**Build 3:** Part 3: the same loop, given a new goal, tidied a folder and checked invoices. A fixed comparison can verify the amounts.
 
 - Ask: What did we change between the three jobs?
 - Expected: Only the sentence that states the goal. The tools and the loop stayed the same.
@@ -1520,23 +1763,41 @@ Planned main route: 64 minutes, including student responses. Optional slides are
 - Ask: Which of these two guards would your first agent need?
 - Expected: Both. The step limit always; the approval before anything that cannot be undone.
 
-**Build 5:** Part 5: a run cost less than a rupee. The person who checks it costs far more, so make results quick to check.
+**Build 5:** Part 5: our example API estimate was under ₹1. Review time dominated, so make results quick to check.
 
 - Ask: Which box costs the most?
 - Expected: The last one: a person’s time to check the answer costs far more than the model.
 
 **Point here:** The whole talk sits on the loop from Part 1.
 
-**Transition:** So what can you do on Monday?
+**Transition:** What should we ask before giving an agent a task?
 
-## monday: Three things to try on Monday
+## capstone: Where did we use the rest of STT AI? (optional)
 
-**Build 1:** First, run the notebook. Every run you saw today came from it, on an open model, with no key and no bill.
+**Build 1:** Lab · submit an invoice report, a failure trace and independent checks.
+
+- Ask: What extra tool should your agent have?
+- Expected: Propose the smallest useful function, its inputs, permission and verifier.
+
+**Point here:** Lab · submit an invoice report, a failure trace and independent checks.
+
+## exit: Before you give an agent a task
+
+**Build 1:** Which step in your weekly work would you still want to approve?
+
+- Ask: Should an invoice checker be allowed to pay?
+- Expected: No payment permission is needed to produce an exception report.
+
+**Point here:** Which step in your weekly work would you still want to approve?
+
+## monday: Three things to try on Monday (optional)
+
+**Build 1:** Run the offline lab. The reference traces are embedded.
 
 - Ask: Who has a laptop open? Scan the code and run the first cell now.
 - Expected: A few will open it. Promise help after the session.
 
-**Build 2:** Then change one sentence in section 5.1, and give the agent a task from your own work.
+**Build 2:** Adapt the invoice challenge to a synthetic example from your own work.
 
 - Ask: Which task from your week would you type in?
 - Expected: Reconciliations, weekly reports, sorting a shared folder, checking one document against another.
@@ -1588,9 +1849,9 @@ Planned main route: 64 minutes, including student responses. Optional slides are
 
 **Point here:** The vocabulary of the talk, a few words per term.
 
-## mcp-server: MCP publishes a tool once, for any agent (optional)
+## mcp-server: MCP connects compatible clients to a tool server (optional)
 
-**Build 1:** This is read_file from Part 1, published as an MCP server. Any agent that supports MCP can now call it.
+**Build 1:** This is read_file from Part 1, published as an MCP server. A configured client can request access under the server’s policy.
 
 - Ask: What changes for the model when the tool moves behind MCP?
 - Expected: Nothing. It still reads a name, a description and the arguments, and still writes a request. What changes is who can use the tool: any agent, with no new code.

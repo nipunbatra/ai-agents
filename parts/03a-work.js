@@ -112,7 +112,7 @@ const TS=TD.steps,of=s=>`Round ${s.round} of ${TD.rounds}`;
   expected:['Nobody can tell from the names. Someone has to open each file and read it.','Then any file browser lists the folder in date order.'],
   point:`A dull, real office chore: open, read, decide, file and rename. ${Word(N)} times here, and thousands of times in a real office.`,
   transition:'We give this job to the same agent.',
-  source:'The inbox is made up for this talk. The notebook creates it (make_workspace).'});
+  source:'The inbox is made up for this talk. The replay includes the original files.'});
 }
 
 S_('tidy-ask','work','We ask in plain words',{builds:1,
@@ -243,7 +243,7 @@ const NI=IV.invoices.length,IS=IV.steps;
   expected:['The order number first, then the quantity and the unit price against that order.','Usually someone in accounts, by eye, near the end of the month. It is slow work, and a tired reader misses things.'],
   point:'Checking one document against another is careful, repetitive work, and a lot of office work looks like it.',
   transition:'Again, all we write is the request.',
-  source:'The invoices and the orders are made up for this talk; the notebook creates them. The orders file also names each supplier.'});
+  source:'The invoices and the orders are made up for this talk; the replay contains them. The orders file also names each supplier.'});
 }
 
 S_('invoice-ask','work','The request says what “fine” means',{builds:1,

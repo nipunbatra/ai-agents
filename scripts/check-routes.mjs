@@ -1,0 +1,48 @@
+import puppeteer from 'puppeteer';
+import assert from 'node:assert/strict';
+const base=process.env.DECK_URL||'http://127.0.0.1:8795';
+const browser=await puppeteer.launch({headless:true,executablePath:process.env.PUPPETEER_EXECUTABLE_PATH});
+try{
+ const p=await browser.newPage(),errors=[];
+ p.on('pageerror',e=>errors.push(e.message));
+ await p.goto(base+'/review.html');
+ const paths=await p.$$eval('a,video',els=>els.map(e=>e.href||e.src));
+ for(const path of new Set(paths))assert((await fetch(path,{method:'HEAD'})).ok,path);
+ for(const query of ['','?reading','?course=stt','?short','?course=stt&reading','?short&reading']){
+  await p.goto(base+'/'+query);
+  await p.waitForFunction(()=>window.deckReady);
+  const info=await p.evaluate(()=>{
+   const ids=lecture.slides.map(x=>x.id),check=(test,name)=>{if(!test)throw Error(name)};
+   check(ids.length===(location.search.includes('stt')?87:location.search.includes('short')?27:73),'route count '+ids.length);
+   if(ids.includes('deny'))check(ids.indexOf('inj-open')<ids.indexOf('deny')&&ids.indexOf('deny')<ids.indexOf('inj-gated'),'security example order');
+   check(ids.includes('capstone')===location.search.includes('stt'),'STT scope');
+   check(ids.every(id=>!id.startsWith('nb-')),'no mandatory lab');
+   check(lecture.mathsErrors.length===0,'widget errors');
+   const q=s=>document.querySelector(s);
+   const input=(s,v)=>{q(s).value=v;q(s).dispatchEvent(new Event('input',{bubbles:true}))};
+   input('#growth [name=n]',20);
+   check(q('#growth-result').textContent.includes('21,000'),'twenty rounds');
+   for(const mode of ['upload','connected','manual']){
+    q('[data-mode='+mode+']').click();q('#compare [data-step=play]').click();
+    check(q('#compare img').src.includes(mode+'.gif'),mode);
+    q('#compare [data-step=stop]').click();
+    check(q('#compare img').src.endsWith(mode+'.png'),mode);
+   }
+   q('[data-permission=open]').click();
+   check(q('#decision').textContent.includes('key in context'),'open');
+   q('[data-permission=gated]').click();
+   check(q('#decision').textContent.includes('refusal'),'denial');
+   if(ids.includes('trial')){
+    q('[data-model="0"]').click();
+    check(q('#trials').textContent.includes('Passed'),'large model');
+    q('[data-model="1"]').click();q('[data-trial="9"]').click();
+    check(q('#trials').textContent.includes('stopped after 12'),'small model');
+    input('[name=share]',100);
+    check(q('#estimate').textContent.includes('8,400'),'cache');
+   }
+   return [ids.length,lecture.meta.minutes];
+  });
+  console.log(query||'general',info);
+ }
+ assert.deepEqual(errors,[]);
+}finally{await browser.close()}

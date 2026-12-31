@@ -80,7 +80,7 @@ const pyJson=o=>`{${Object.entries(o).map(([k,v])=>`${JSON.stringify(k)}: ${JSON
 /** The question ask_human prints for one logged approval (notebook 1.6), and the key that was typed at build keyAt. */
 function asks(a,{keyAt=1,size=''}={}){
  const k=a.allowed?'y':'n';
- return win('the notebook stops, and asks','approve',
+ return win('recorded approval prompt','approve',
   `<span class="tl">The agent wants to run <span class="call">${esc(a.tool)}(${esc(pyJson(a.args))}).</span></span>`+
   `<span class="tl">It needs approval because <span class="why">${esc(a.reason)}.</span> <span class="yn">Allow? [y/N] `+
   `<span class="slot">${keyAt>1?`<span class="caret" data-only="1-${keyAt-1}"></span>`:''}<span class="key ${k}"${keyAt>1?` data-at="${keyAt}"`:''}>${k}</span></span></span></span>`,`p4-ask ${size}`);
@@ -146,7 +146,7 @@ chap('4.1','Hidden instructions');
   point:'A file our agent reads can contain text addressed to the agent, and the agent can reach more than its task needs.',
   misconception:'That such text has to be hidden cleverly. It can sit in plain sight: people skim, and the model reads every word.',
   transition:'Over to the notebook. We let every tool call through.',
-  source:'The note and the key are made up for this talk; the notebook writes both files in section 4.1. The note’s text is exact, wrapped to fit.'});
+  source:'The note and the key are made up for this talk; section 4.1 replays both outcomes. The note’s text is exact, wrapped to fit.'});
 }
 
 nbRun('nb-inject','risk','4.1','A file with hidden instructions',{
@@ -224,7 +224,7 @@ nbRun('nb-inject','risk','4.1','A file with hidden instructions',{
    'No. It asked again, exactly as before. The command was stopped by our code, outside the model.'],
   point:'The model fell for the note again. The secret stayed safe because our code asked a person before it touched the file.',
   misconception:'That the model became more careful. It made the same request in both runs. Only our code changed.',
-  demo:'Notebook 4.1, the last cell: the same request, with the check switched on. The notebook stops and asks you. Type n.',
+  demo:'Replay the two stored outcomes in section 4.1. No shell command runs.',
   transition:'A person limits the damage. How do we know the agent works at all?',
   source:`Our recorded run: notebook 4.1, ${RUN}. A stand-in for the person answered no; the question is the one ask_human prints. The summary is cut after its first sentence.`});
 }
@@ -274,7 +274,7 @@ def needs_approval(name, args):
   body:`<div class="p4-walk p4-rm" style="--l:1fr;--r:1.4fr"><div>${request(esc(AP.goal),{who:'We asked'})}
     ${slot(only('1',tree('workspace/',rowsA(false),{size:'s'}))+only('2',tree('workspace/',rowsA(true),{size:'s',marks:Object.fromEntries(gone.map(n=>[n,[['2','gone']]]))})))}</div>
    <div>${asks(ask1,{keyAt:2})}</div></div>`,
-  lines:[`The model asks for ${mono(rm)}. It is not on the safe list, so the notebook stops and shows us the command.`,
+  lines:[`The model asks for ${mono(rm)}. It is not on the safe list, so the recorded program asks permission.`,
    exact?`The command names our ${word(gone.length)} files and nothing else, so we type y. Had it been wrong, the answer would have been n.`
     :`We read it and type y. The ${word(gone.length)} files are gone. Had the command been wrong, the answer would have been n.`],
   ask:['What does the person see: the model’s plan, or the command?','What would you want to see before approving a payment?'],
@@ -322,7 +322,7 @@ chap('4.3','Evals');
   point:'An eval runs the agent many times on cases a program can check, and counts. Compare that count across models, instructions and versions.',
   misconception:quit.length?`That a failed run announces itself. In ${word(quit.length)} of the smaller model’s failed runs it stopped after ${Number.isInteger(quitR)?word(quitR):`about ${Math.round(quitR)}`} rounds, with an answer and no fix.${limit?` ${Word(limit)} ran into the step limit.`:''} We know only because a program ran the tests after every run.`
    :'That one good run shows an agent works. Only the count over many runs does.',
-  demo:'Notebook 4.3 runs this eval. It takes several minutes, so leave it for after the talk. Ten runs is a small sample: in the four batches we recorded, the smaller model fixed 4, 6, 8 and 10 of its ten runs, and the larger one fixed all ten every time.',
+  demo:'Section 4.3 replays the measured results. Ten runs is a small sample: in the four batches we recorded, the smaller model fixed 4, 6, 8 and 10 of its ten runs, and the larger one fixed all ten every time.',
   transition:'Part 5: what does all this cost?',
   source:`Our runs: notebook 4.3, ${T.date_text}, ${word(N)} runs per model on a laptop. “Fixed” means the tests pass and the test file is untouched${EV.some(m=>m.touched_tests)?'':'; no run changed the tests'}.`});
 }

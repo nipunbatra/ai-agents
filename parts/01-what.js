@@ -64,9 +64,9 @@ chap('1.1','The model on its own');
   arrow(674,y,754,y,{stroke:'#4B5563',w:3})+
   box(766,366,'chat','likely next words',COL.guess,'#8B2CDE0D')+
   out(400,'folder','your files')+out(752,'terminal','your terminal');
- S_('alone','what','On its own, a model only writes text',{builds:1,
+ S_('alone','what','What can a model do with just this prompt?',{builds:1,
   body:fig(W,H,g,'Your words go into a model, and likely next words come out. Your files and your terminal are not connected to it.'),
-  lines:['A language model reads text and writes the words most likely to come next. That is all it does.'],
+  lines:['Here the model predicts text from the prompt. It has no connection to the project folder.'],
   ask:['So what happens if we send it our one-sentence request about the failing tests?'],
   expected:['It can only write text back. It has no way to open a file or run a test. Let us try it.'],
   point:'A language model is a text predictor. Everything an agent adds comes from outside the model.',
@@ -200,28 +200,28 @@ chap('1.5','Four tools');
   ['edit_file','pen',COL.amber,'Change one part of a file.','edit_file("billing.py", …)'],['bash','terminal',COL.target,'Run a command in the terminal.','bash("python -m pytest -q")']];
  S_('four-tools','what','Four tools are enough for a lot',{builds:2,nb:nb('nb-1-5','▶ Open 1.5 in Colab'),
   body:`<div class="p1-tools">${TOOLS.map(([n,ic,c,d,ex],i)=>`<div style="--c:${c}">${iconHTML(ic,c,48)}<code>${n}</code><p>${d}</p><small class="mono">${esc(eg(n,ex))}</small>${i===3?`<span class="ring" data-at="2"></span>`:''}</div>`).join('')}</div>`,
-  lines:['Read, write, edit, and run a command. Each one is a short Python function, like the first.','The fourth is the powerful one. Anything you can type in a terminal, the agent can now ask for.'],
+  lines:['Read, write, edit, and run a command. Each one is a short Python function, like the first.','A shell can reach beyond the current folder. Grant specific operations or isolate execution.'],
   ask:['Which of these four could do damage?','Have you seen this set of tools before?'],
   expected:['Three of them: write, edit and above all bash. Part 4 is about that.','It is, give or take, the core of the coding agents people use at work: Claude Code, Gemini CLI, Codex, Cursor.'],
   point:'Read, write, edit and run: with these four an agent can do most of what a person does at a keyboard.',
   demo:'Notebook 1.5: run the cell that defines write_file, edit_file and bash. It prints the four menu entries.',
   transition:'Doing each request by hand gets tedious, so we put it in a loop.',
-  source:'The four tools are defined in the notebook, section 1.5: about forty lines in all.'});
+  source:'The reference run used these tools. The lab in 1.5 substitutes a bounded simulator.'});
 }
 
 chap('1.6','Put it in a loop');
-S_('loop-map','what','Put it in a loop',{builds:3,
- body:[['goal','model'],['ask','answer'],['tool','result','model']].map((hi,i)=>only(String(i+1),loopMap({hi,here:''}))).join(''),
+S_('loop-map','what','What happens after a tool returns?',{builds:3,
+ body:[['goal','model'],['ask','answer','check'],['tool','result','model']].map((hi,i)=>only(String(i+1),loopMap({hi}))).join(''),
  lines:['You give a goal. The model reads the conversation so far and writes a reply.',
-  'If the reply asks for no tool, it is the answer, and we stop.',
-  'If it asks for a tool, our code runs it and adds the result. Then the model reads everything again.'],
+  'With no tool request, the loop returns the reply. We check the outcome separately.',
+  'For a permitted request, our code runs the tool. Its result becomes evidence for the next call.'],
  ask:['What starts the loop?','When does it stop?','What could make it never stop?'],
  expected:['A goal from a person.','When the model replies without asking for a tool.','A tool that keeps failing, or a goal that is never met. So the loop always has a limit on rounds.'],
  point:'An agent is a model, some tools and this loop. We come back to this flowchart all through the talk.',
  transition:'As code, the loop is short.'});
 
 S_('loop-code','what','The loop is eleven lines of Python',{builds:3,
- body:editor('notebook · section 1.6, simplified',`def run_agent(goal, tools=TOOLS, max_rounds=12):
+ body:editor('recorded loop · simplified',`def run_agent(goal, tools=TOOLS, max_rounds=12):
     messages = [instructions, goal]
     for n in range(max_rounds):
         reply = chat(messages, tools)
@@ -229,19 +229,19 @@ S_('loop-code','what','The loop is eleven lines of Python',{builds:3,
         if not reply.tool_calls:
             return reply.content
         for call in reply.tool_calls:
-            result = run(call)
+            result = run_if_allowed(call)
             messages.append(result)
     return "stopped: too many rounds"`,{focus:{1:[4,5],2:[6,7],3:[[8,10]]},
-  notes:{4:['the model reads everything, and replies',COL.guess,[1]],6:['no tool asked for: that is the answer',COL.green,[2]],9:['our code runs the tool, and adds the result',COL.target,[3]]}}),
+  notes:{4:['the model reads everything, and replies',COL.guess,[1]],6:['no tool asked for: that is the answer',COL.green,[2]],9:['return a result or refusal',COL.target,[3]]}}),
  lines:['Each round starts with one call to the model. It gets the whole list of messages, every time.',
   'If the reply asks for no tool, we return it. That is the only normal way out.',
-  'Otherwise we run each tool it asked for, add the results to the list, and go round again.'],
+  'Check permission, append the result or refusal, and repeat. The round limit stops a loop that keeps asking.'],
  ask:['Which line is the “model” box of the flowchart?','Which line is the diamond?','Where do the results go?'],
  expected:['Line 4: the call to chat.','Line 6: did it ask for a tool?','Into the same list of messages, so the model reads them next round.'],
  point:'An agent is an ordinary loop around one model call. No framework is needed.',
  misconception:'That agents need special software. Frameworks add logging, retries and permissions around these lines.',
  transition:'Let us run it on the failing tests.',
- source:'Simplified from run_agent in the notebook, section 1.6 (the real one also asks for approvals and catches errors).'});
+ source:'Simplified recording logic. Lab 1.6 implements a bounded version with a simulated project.'});
 
 nbRun('nb-loop','what','1.6','Put it in a loop',{
  run:'run = run_agent(TASK)',
@@ -297,7 +297,7 @@ S_('run-pass','what','It runs the tests again, and stops',{builds:2,
  body:`<div class="p1-walk"><div><div>${only('1',loopStrip({tool:'1',result:'1'},{round:of(pass)}))}${only('2',loopStrip({model:'2',answer:'2'},{round:`Round ${A.rounds} of ${A.rounds}`}))}</div>
    <div>${only('1',toolCall(pass.name,pass.args))}${only('2',says(firstSentence(A.answer)))}</div></div>
   <div>${term(testRows(pass),{size:'l'})}</div></div>`,
- lines:[`Same command as before. This time all ${word(T.check.passed)} tests pass.`,`So its next reply asks for no tool. The loop ends: ${word(A.rounds)} rounds, ${num(A.seconds,0)} seconds.`],
+ lines:[`Same command as before. This time all ${word(T.check.passed)} tests pass.`,`So its next reply asks for no tool. The loop ends: ${word(A.rounds)} rounds, ${num(A.seconds,0)} seconds of model time.`],
  ask:['Who decided to run the tests again?','How did our code know the job was done?'],
  expected:['The model. Our instructions ask it to test after changing code, but it chose when.','The reply contained no request, only text. That is the exit of the loop.'],
  point:'The model chose every step, checked its own work, and decided when to stop. Our code only ran the tools.',
@@ -344,8 +344,8 @@ S_('same-model','what','The same model, two outcomes',{builds:1,
  source:`Both runs are real (${esc(T.model)}, ${T.date_text}, notebook 1.1 and 1.6).`});
 
 S_('agent-is','what','What is an agent?',{builds:1,
- body:statement(`An agent is a ${kA('model')} that uses ${kT('tools')} in a ${kY('loop')}.`,'The model writes requests. Our code runs them and returns the results, until the model stops asking.'),
- lines:['That is the whole definition. Everything else today is detail.'],
+ body:statement(`An agent is a ${kA('model')} that uses ${kT('tools')} in a ${kY('loop')}.`,'The model writes requests. The program checks permission and returns each result so the model can choose the next step.'),
+ lines:['This is our working definition. The loop can also stop at a budget limit or request human help.'],
  ask:['Which of the three did we write ourselves?'],
  expected:['The tools and the loop: about sixty lines of Python. The model we downloaded.'],
  point:'Model, tools, loop.',
@@ -353,7 +353,7 @@ S_('agent-is','what','What is an agent?',{builds:1,
 
 const CARD={goal:'Make the failing tests pass',model:esc(T.model),
  tools:`${chip('eye','read')} ${chip('pen','write, edit')} ${chip('terminal','bash')}`,memory:'The conversation',
- stop:`An answer, or 12 rounds`,guard:'Works in one folder',human:'Checks the change'};
+ stop:`An answer, or 12 rounds`,guard:'Project working directory',human:'Checks the change'};
 recap(1,['A tool call is a request; our code runs it.','The loop repeats until the model stops asking.','Then a person checks the work.'],
  'what the model reads each round, and how it remembers.',
  {card:CARD,title:'Our agent',ask:'Which line would change if this agent worked on your company’s real code?',

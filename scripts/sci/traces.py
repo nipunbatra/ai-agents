@@ -1,8 +1,5 @@
 """The real agent runs the slides show, condensed from the notebook's recordings in data/traces/.
 
-    sh scripts/serve_gemma.sh 12b &  sh scripts/serve_gemma.sh e4b &             (Gemma 4, served locally)
-    RECORD_DIR=data/traces AGENT_BASE_URL=http://127.0.0.1:8791/v1 \
-      AGENT_SERVERS='{"gemma4:e4b":"http://127.0.0.1:8792/v1"}' python scripts/build_notebook.py --run
     python3 scripts/sci/traces.py                                                writes data/traces.json
 
 Every run becomes a list of steps: the round, the tool the model asked for, its arguments, and what our code returned
@@ -102,18 +99,9 @@ out['agent']['before'], out['agent']['after'] = agent['billing_before'], agent['
 out['agent']['messages'] = agent['messages']
 assert len(agent['messages']) == 2 * agent['rounds'] + 1 and agent['messages'][-1]['role'] == 'assistant', \
     'the run no longer makes one tool call per round (slide 2.1 pairs each request with its result)'
-# The rest of the request: the tool menu and the two settings, built from the notebook's own code, so that the slide
-# can show the whole body of a round's request and not only its messages.
-import inspect, typing
-nb_src = (ROOT / 'notebook' / 'agents.py').read_text()
-ns = {'typing': typing, 'inspect': inspect, 're': re}
-exec(re.search(r'^def tool\(fn\):\n.*?\n(?=\S)', nb_src, re.M | re.S).group(0), ns)
-menu = [t.strip() for t in re.search(r'^TOOLS = \[(.+?)\]', nb_src, re.M).group(1).split(',')]
-for name in menu:                                       # each definition is only read for its name, docstring and hints
-    exec(re.search(rf'^@tool\ndef {name}\(.*?\n(?=\S)', nb_src, re.M | re.S).group(0), ns)
-out['tools'] = [ns[name].schema for name in menu]       # the tool menu sent with every round
-assert ns[out['request']['schema']['name']].schema == out['request']['schema'], 'the recorded menu entry differs from the notebook'
-out['settings'] = json.loads('{' + re.search(r'body = \{"model": model, "messages": messages, (.+?)\}', nb_src).group(1) + '}')
+# Preserve the original wire format independently of the bounded student simulator.
+out.update(json.loads((ROOT / 'data' / 'recorded-menu.json').read_text()))
+assert out['tools'][0] == out['request']['schema']
 
 check = load('p1-check')
 plus = [l[1:] for l in check['diff'].split('\n') if l.startswith('+') and not l.startswith('+++')]

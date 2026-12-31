@@ -60,7 +60,7 @@ try{
   await p.keyboard.press('f');check('F starts presenting',await p.evaluate(()=>document.body.classList.contains('presenting')));await p.keyboard.press('f');check('F stops presenting',await p.evaluate(()=>!document.body.classList.contains('presenting')));
   await p.goto(`${base}/?all#${multi.id}/2`,{waitUntil:'networkidle0'});await p.waitForFunction(()=>window.deckReady);check('fresh deep link',await p.evaluate(id=>lecture.current.id===id&&lecture.current.build===2,multi.id));
   await p.goto(`${base}/?present#title`,{waitUntil:'networkidle0'});await p.waitForFunction(()=>window.deckReady);check('old ?present#title link opens the cover',await p.evaluate(()=>lecture.current.id==='title'));
-  await p.setViewport({width:390,height:844});await p.goto(`${base}/?reading`,{waitUntil:'networkidle0'});await p.waitForFunction(()=>window.deckReady);
+  await p.setViewport({width:390,height:844});await p.goto(`${base}/?all&reading`,{waitUntil:'networkidle0'});await p.waitForFunction(()=>window.deckReady);
   check('mobile reading has no page overflow',await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));check('reading has all scenes',await p.$$eval('.scene',(e,count)=>e.length===count,names.length));
   const manifest={...state.meta,coreSlides:names.filter(s=>!s.optional).length,optionalSlides:names.filter(s=>s.optional).length,totalStates:names.reduce((a,s)=>a+s.builds,0),slides:names.map(s=>({id:s.id,title:s.title,section:s.section,chapter:s.chapter,builds:s.builds,optional:!!s.optional}))};
   fs.writeFileSync(path.join(root,'manifest.json'),JSON.stringify(manifest,null,2)+'\n');

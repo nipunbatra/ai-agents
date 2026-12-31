@@ -10,7 +10,7 @@ const executablePath=process.env.PUPPETEER_EXECUTABLE_PATH||['/Applications/Goog
 const b=await puppeteer.launch({headless:true,executablePath,args:['--no-sandbox']});
 const out=path.join(root,'exports');fs.mkdirSync(out,{recursive:true});
 try{
- for(const [query,name] of [['print','ai-agents.pdf'],['print=builds','ai-agents-builds.pdf']]){
+ for(const [query,name] of [['print&route','ai-agents.pdf'],['print&course=stt','ai-agents-stt.pdf'],['print&short','ai-agents-short.pdf'],['print&all','ai-agents-all.pdf'],['print=builds&all','ai-agents-builds.pdf']]){
   const p=await b.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.message));
   await p.setViewport({width:1280,height:720});await p.goto(`${base}/?${query}`,{waitUntil:'networkidle0'});
   await p.waitForFunction(()=>window.deckReady);await p.evaluate(()=>document.fonts.ready);await p.emulateMediaType('print');
