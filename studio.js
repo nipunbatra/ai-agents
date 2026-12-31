@@ -1,4 +1,4 @@
-import {slides,course,brief,data,esc} from './kit.js';
+import {slides,course,brief,detailed,data,esc} from './kit.js';
 const A=await data('traces/p1-agent'), trials=await data('traces/p4-evals'),H=(await data('traces')).hosted;
 const fmt=x=>x.toLocaleString('en-US'), money=x=>'₹'+x.toFixed(2);
 const find=id=>slides.find(s=>s.id===id);
@@ -25,7 +25,7 @@ for(const s of slides){
 find('watch').title='The tests pass in this recorded run';
 find('watch').prompts[1]='Six tool requests led to a one-line fix. On call seven, the model returned a reply. All four tests passed.';
 find('alone-said').prompts[1]='This chat has no project connection. We have to supply the missing evidence.';
-find('route').title='Five questions about agents';
+find('route').title=detailed?'Five questions about agents':'Four questions about agents';
 const questions=['Who chooses the next step?','What does the model see?','Where else does this work?','How do we catch mistakes?','When should we automate?'];
 let i=0;find('route').body=find('route').body.replace(/<p>[^<]+<\/p>/g,()=>`<p>${questions[i++]}</p>`);
 find('evals').title='The same bug, ten attempts per model';
@@ -177,15 +177,22 @@ after('summary','capstone','Where did we use the rest of STT AI?',
  list(['APIs + Python','Describe the request. Execute a Python function.'],['Validation + labels','Validate inputs. Compare results with labels.'],['Git + tests','Review the patch, protect the test suite and reproduce the failure.'],['Profiling + tracking','Log tokens, latency and task success by model and configuration.'],['Deployment','Preview changes and allow refusal.']),
  'Lab · submit an invoice report, a failure trace and independent checks.',
  'What extra tool should your agent have?','Propose the smallest useful function, its inputs, permission and verifier.',true);
-after('capstone','exit','Before you give an agent a task',
- list(['What can it see?','Messages and permitted resources.'],['What can it change?','Limit permissions to the task.'],['Who chooses?','Automate fixed rules. Let observations guide uncertain steps.'],['When does it stop?','Set a budget and explicit approval boundaries.'],['How will you know?','Define an independent check before the first call.']),
- 'Which step in your weekly work would you still want to approve?',
- 'Should an invoice checker be allowed to pay?','No payment permission is needed to produce an exception report.');
+// Keep the class exercises and their supporting data in the course and reference.
+if(!course){
+ for(const s of slides){
+  if(s.section==='adopt'||['invoice-same-agent','stakes-map','early','evals'].includes(s.id))s.optional=true;
+ }
+}
+if(!detailed){
+ find('validator').notes.transition='We asked the agent to read invoices. What if a supplier includes instructions in a file?';
+ find('permit').notes.transition='Return to the billing fix. Who decides whether a requested change is allowed?';
+ find('summary').notes.transition=brief?'How should we verify the repair and the invoice report?':'What would count as evidence for the other two jobs?';
+}
 // Reserve the longer derivation and calculator for the course and full reference.
 if(!course)for(const id of ['proof','growth','read-total','ledger','context-short'])find(id).optional=true;
 if(brief){
  triangle.notes.transition='Now change the goal and check the shop’s invoices.';
- const keep=new Set('title broken the-ask access compare watch calc tool-call actors loop-map run-edit check triangle invoice-job invoice-found validator inj-note permit early evals workflow exit thanks'.split(' '));
+ const keep=new Set('title broken the-ask access compare watch calc tool-call actors loop-map run-edit check triangle invoice-job invoice-found validator inj-note permit summary exit thanks'.split(' '));
  slides.forEach(s=>s.optional=!keep.has(s.id));
 }
 find('inj-open').notes.transition='Replay the decision. Does a price summary need this file?';

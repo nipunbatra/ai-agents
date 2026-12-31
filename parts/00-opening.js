@@ -31,7 +31,7 @@ css(`.p0-cover{display:grid;grid-template-columns:1fr 1.12fr;gap:40px;align-item
 .p0-calls .tc code{font-size:18px;white-space:pre}.p0-calls .tc-who{display:none}
 .p0-watch .state-slot{align-items:center}.p0-watch .state-slot>div{display:flex;flex-direction:column;gap:16px}
 .reveal-hidden .p0-calls .tc{animation:none}
-.p0-route{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.p0-route{display:grid;grid-template-columns:repeat(${PARTS.length},minmax(0,1fr));gap:14px}
 .p0-route>div{border:2px solid var(--line);border-top:6px solid var(--q);border-radius:16px;background:#fff;padding:22px 18px 18px;min-width:0;display:flex;flex-direction:column;gap:12px;min-height:250px}
 .p0-route b{font-size:16px;letter-spacing:1px;text-transform:uppercase;color:var(--q)}
 .p0-route p{font-size:26px;line-height:1.25;font-weight:650;text-wrap:balance}.p0-route small{font-size:18px;color:var(--muted);margin-top:auto}
@@ -94,6 +94,6 @@ S_('route','open','Today’s plan',{builds:1,nb:nb('part-0','▶ The notebook'),
   <p class="p0-nb">${iconHTML('code',COL.target,30)}<span>Follow every step here. The optional lab lets you run the code yourself.</span></p>`,
  lines:['We will predict the next action, inspect the result and decide what counts as success.'],
  ask:['Which part matters most for your work?'],
- expected:['Most will say Part 3 or Part 5. Promise both, and say that Part 4 is the one to remember.'],
+ expected:['Invite one example. Return to it at the end and ask what evidence would count as success.'],
  point:'A map of the talk, and its rhythm: the demonstrations are embedded in the slides.',
  transition:'Part 1: from a model to an agent.',source:'Notebook: github.com/nipunbatra/ai-agents (notebook/agents.ipynb). Open it in Colab from the link at the top right.'});

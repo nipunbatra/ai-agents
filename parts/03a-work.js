@@ -3,7 +3,7 @@
 // sender); 3.2 checks six supplier invoices against the purchase orders and writes a list of mismatches. Each job is
 // set up, run live in the notebook, then shown from our recorded run and checked against what we know to be true.
 // Everything shown is data/traces.json (keys tidy and invoices; scripts/sci/traces.py). parts/03b-work.js follows.
-import {S_,partBreak,chap,nbRun,nb,data,need,css,esc,at,only,request,word,Word,num,kY,
+import {S_,partBreak,detailed,chap,nbRun,nb,data,need,css,esc,at,only,request,word,Word,num,kY,
  COL,iconHTML,editor,term,tree,toolCall,statement,loopStrip,hl} from '../kit.js';
 
 const T=need(await data('traces'),'agent','tidy','invoices','model','date_text'),A=T.agent;
@@ -81,8 +81,9 @@ css(`.p3a-q .req{font-size:32px;line-height:1.42;padding:24px 32px 26px;border-r
  .reading .p3a-orders table{font-size:15px;min-width:0}.reading .p3a-orders td,.reading .p3a-orders th{padding:6px}.reading .p3a-calls .tc code{font-size:14px}
  .reading .p3a-six code{font-size:15px}.reading .p3a-six p{font-size:16px}.reading .p3a-who{font-size:18px}.reading .p3a-jobs h3{font-size:20px}}`);
 
-partBreak(3,'The same agent, other jobs','From here on the agent’s code does not change. Only the request does.',
- ['Tidy a messy folder','Check invoices against orders','The same loop in real products','How much freedom each job should get'],
+partBreak(3,'The same agent, other jobs','We keep the same model, tools and loop. What changes when we give the agent a different job?',
+ ['Tidy a messy folder','Recover from a failed move','Check invoices against orders',
+  detailed?'How much freedom each job should get':'Decide which cases need review'],
  {img:'part-work.jpg',alt:'Illustration: a small town with an office, a farm, a lab and a clinic, joined by thin lines to one small spark',nb:nb('part-3'),
   line:'Key question: what else can the same four tools and loop do, and who checks the result?',
   ask:'Which job in your week is mostly opening files, reading them and filing them?',
@@ -217,7 +218,7 @@ nbRun('nb-tidy','work','3.1','Tidy a messy folder',{
   lines:['We wrote these files, so we know what each one really is.',
    `${all?'Every file is in the right folder, with a dated name':`${Word(TD.right)} are in the right folder and ${word(TD.dated)} have a dated name`}.`],
   ask:['How would you check this in a real office, where nobody has an answer key?','Would you run this on your own documents folder tomorrow?'],
-  expected:['Check a sample by hand, or sort a small set yourself first and compare. That small labelled set is an eval; Part 4 builds one.',
+  expected:['Check a sample by hand, or sort a small set yourself first and compare. Those labels give you an independent check.',
    'On a copy, yes. It moves and renames real files, so a wrong move matters. Part 4 is about that.'],
   point:'We can count how well it did only because we know the right answers. Keep a small set like this for your own tasks.',
   transition:'The second job involves money.',
@@ -296,7 +297,7 @@ nbRun('nb-invoices','work','3.2','Check invoices against orders',{
    'Because we made the invoices, and we know which ones are wrong. In real use you would not know, so you check a sample.',
    'Not yet. A wrong rejection annoys a supplier and a wrong payment loses money. A list is cheap to check, and a payment is hard to undo.'],
   point:'A good first job for an agent: it reads and reports, and a person keeps the decision.',
-  transition:'That is three jobs. What changed between them?',
+  transition:'Which checks can we express as a rule?',
   source:`Our recorded run, ${T.date_text}. The file is exactly what the agent wrote; the cards compare it with the problems we put in.`});
 }
 

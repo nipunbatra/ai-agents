@@ -3,7 +3,7 @@
 // (notebook 4.1), and why that works. The same request with a person who says no, and the check that asked: it was in
 // our loop all along. A risky command a person allows (4.2). An eval on two model sizes (4.3, run after the talk).
 // Recorded runs: data/traces.json. Computed and published facts: data/p4.json (scripts/sci/p4.py).
-import {S_,offRoute,cols,at,only,data,need,css,esc,word,Word,num,big,kY,kT,kR,kG,
+import {S_,detailed,offRoute,cols,at,only,data,need,css,esc,word,Word,num,big,kY,kT,kR,kG,
  fig,label,line,arrow,path,dot,gat,gonly,panel,COL,MUTED,icon,iconHTML,chip,loopMap,
  widget,register,slider,nb,nbRun,partBreak,recap,chap,
  editor,term,tree,toolCall,toolBack,says,request,loopStrip,firstSentence} from '../kit.js';
@@ -94,8 +94,9 @@ const slot=html=>`<div class="state-slot">${html}</div>`;
 /** The loop map with one line under it: the box in question, and what happened there. */
 const onMap=(map,ic,col,what)=>`<div class="p4-map">${loopMap(map)}<p class="p4-what">${iconHTML(ic,col,30)}<span>${what}</span></p></div>`;
 
-partBreak(4,'How agents fail','Our agent fixed a test, tidied a folder and checked invoices. Now we break it, and add what stops the damage.',
- ['A file with hidden instructions','A person who can say no','An eval on two models'],
+partBreak(4,'How agents fail','The shop gets a letter from a supplier. What happens if the letter also tells the agent what to do?',
+ ['A file with hidden instructions','A request for a secret','A person who can say no',
+  ...(detailed?['An eval on two models']:[])],
  {img:'part-risk.jpg',alt:'Illustration: a small helper at a desk with a torn task card, an envelope on a hook, and a person with a hand on a stop button',nb:nb('nb-4-1'),
   line:'Key question: what must be in place before an agent touches anything that matters?',
   ask:'Has software ever done something you did not mean it to? What stopped the damage?',

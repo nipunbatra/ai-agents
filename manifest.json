@@ -9,12 +9,12 @@
     {
       "id": "open",
       "title": "Opening",
-      "minutes": 5
+      "minutes": 6
     },
     {
       "id": "what",
       "title": "Part 1 · From a model to an agent",
-      "minutes": 20
+      "minutes": 21
     },
     {
       "id": "engine",
@@ -24,22 +24,22 @@
     {
       "id": "work",
       "title": "Part 3 · The same agent, other jobs",
-      "minutes": 7
+      "minutes": 9
     },
     {
       "id": "risk",
       "title": "Part 4 · How agents fail",
-      "minutes": 10
+      "minutes": 9
     },
     {
       "id": "adopt",
       "title": "Part 5 · Choosing the right level of automation",
-      "minutes": 5
+      "minutes": 0
     },
     {
       "id": "wrap",
       "title": "Wrap-up",
-      "minutes": 3
+      "minutes": 5
     },
     {
       "id": "optional",
@@ -47,9 +47,9 @@
       "minutes": 0
     }
   ],
-  "coreSlides": 68,
-  "optionalSlides": 57,
-  "totalStates": 200,
+  "coreSlides": 58,
+  "optionalSlides": 67,
+  "totalStates": 197,
   "slides": [
     {
       "id": "title",
@@ -101,7 +101,7 @@
     },
     {
       "id": "route",
-      "title": "Five questions about agents",
+      "title": "Four questions about agents",
       "section": "open",
       "chapter": "",
       "builds": 1,
@@ -657,7 +657,7 @@
       "section": "work",
       "chapter": "",
       "builds": 1,
-      "optional": false
+      "optional": true
     },
     {
       "id": "work-real",
@@ -713,7 +713,7 @@
       "section": "work",
       "chapter": "3.4 How much freedom?",
       "builds": 4,
-      "optional": false
+      "optional": true
     },
     {
       "id": "recap-3",
@@ -801,7 +801,7 @@
       "section": "risk",
       "chapter": "4.1 Hidden instructions",
       "builds": 1,
-      "optional": false
+      "optional": true
     },
     {
       "id": "guard-code",
@@ -833,7 +833,7 @@
       "section": "risk",
       "chapter": "4.3 Evals",
       "builds": 2,
-      "optional": false
+      "optional": true
     },
     {
       "id": "trial",
@@ -865,7 +865,7 @@
       "section": "adopt",
       "chapter": "",
       "builds": 1,
-      "optional": false
+      "optional": true
     },
     {
       "id": "workflow",
@@ -873,7 +873,7 @@
       "section": "adopt",
       "chapter": "A workflow or an agent? ",
       "builds": 2,
-      "optional": false
+      "optional": true
     },
     {
       "id": "should-agent",
@@ -881,7 +881,7 @@
       "section": "adopt",
       "chapter": "A workflow or an agent? ",
       "builds": 3,
-      "optional": false
+      "optional": true
     },
     {
       "id": "freedom",
@@ -889,7 +889,7 @@
       "section": "adopt",
       "chapter": "How much freedom? ",
       "builds": 2,
-      "optional": false
+      "optional": true
     },
     {
       "id": "cost",
@@ -897,7 +897,7 @@
       "section": "adopt",
       "chapter": "What one task costs ",
       "builds": 2,
-      "optional": false
+      "optional": true
     },
     {
       "id": "rates",
@@ -913,7 +913,7 @@
       "section": "adopt",
       "chapter": "What one task costs ",
       "builds": 2,
-      "optional": false
+      "optional": true
     },
     {
       "id": "nb-own-task",
@@ -933,10 +933,10 @@
     },
     {
       "id": "summary",
-      "title": "The whole talk, on one loop",
+      "title": "Who decides whether the job is done?",
       "section": "wrap",
       "chapter": "",
-      "builds": 5,
+      "builds": 2,
       "optional": false
     },
     {
@@ -949,7 +949,7 @@
     },
     {
       "id": "exit",
-      "title": "Before you give an agent a task",
+      "title": "Same loop, different permissions and checks",
       "section": "wrap",
       "chapter": "",
       "builds": 1,

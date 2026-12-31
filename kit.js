@@ -11,6 +11,8 @@ export * from './stage.js';
 
 const query=new URLSearchParams(location.search);
 export const course=query.get('course')==='stt', brief=query.has('short');
+// The general talk closes with the safety case. The course and reference retain Part 5.
+export const detailed = course || query.has('all') || query.has('part');
 export const meta={
  id:'ai-agents',kicker:course?'CS 203 · STT AI':'AI agents',title:'AI agents',series:course?'Software Tools and Techniques for AI':'IIT Gandhinagar',
  subtitle:'From answering questions to getting things done',minutes:brief?25:course?80:60,
@@ -24,10 +26,11 @@ export const meta={
   {id:'wrap',title:'Wrap-up',minutes:3},
   {id:'optional',title:'Appendix · More depth',minutes:0},
  ]};
-/** The five parts: [section id, short name for the route strip]. */
-const timings=brief?[3,8,5,2,5,1,1,0]:course?[6,23,14,8,12,10,7,0]:[5,20,10,7,10,5,3,0];
+const timings=brief?[3,8,4,3,4,0,3,0]:course?[6,23,14,8,12,10,7,0]:
+ detailed?[5,20,10,7,10,5,3,0]:[6,21,10,9,9,0,5,0];
 meta.sections.forEach((s,i)=>s.minutes=timings[i]);
-export const PARTS=[['what','From a model to an agent'],['engine','Inside one run'],['work','Other jobs'],['risk','How agents fail'],['adopt','When to automate']];
+const allParts=[['what','From a model to an agent'],['engine','Inside one run'],['work','Other jobs'],['risk','How agents fail'],['adopt','When to automate']];
+export const PARTS=allParts.slice(0,detailed?5:4);
 export const REPO='https://github.com/nipunbatra/ai-agents';
 export const SITE='https://nipunbatra.github.io/ai-agents/';
 export const COLAB='https://colab.research.google.com/github/nipunbatra/ai-agents/blob/main/notebook/agents.ipynb';
@@ -106,21 +109,21 @@ export const offRoute=(...ids)=>{for(const id of ids){const s=slides.find(x=>x.i
 /** An appendix slide: off the main route, shown with ?all and in the reading and print views. */
 export const O=(id,title,o)=>S_(id,'optional',title,{...o,optional:true,lines:o.lines||o.ask});
 
-/** The route strip: where part k sits among the five. */
+/** The route strip: where part k sits in the selected talk. */
 export const strip=k=>`<div class="act-strip" role="img" aria-label="Part ${k} of ${PARTS.length}">${PARTS.map((t,i)=>`<span class="${i+1<k?'done':i+1===k?'now':''}">${i+1} · ${t[1]}</span>`).join('')}</div>`;
 /** The slide that opens part k: its aim (lead), three or four steps, and an illustration. id part-k.
  o: {line, ask, expected, transition, img, alt, nb}. */
 export function partBreak(k,title,lead,how,o){
  chapter=null;
  const text=`${p(lead)}<ol class="steps">${how.map(x=>`<li>${x}</li>`).join('')}</ol>`;
- S_(`part-${k}`,PARTS[k-1][0],`Part ${k} · ${title}`,{builds:1,nochap:true,nb:o.nb,
+ S_(`part-${k}`,allParts[k-1][0],`Part ${k} · ${title}`,{builds:1,nochap:true,nb:o.nb,
   body:`<div class="part-break">${strip(k)}${o.img?`<div class="columns" style="grid-template-columns:1.25fr 1fr">${`<div>${text}</div>`}${illo(o.img,o.alt||'')}</div>`:text}</div>`,
   lines:[o.line],ask:[o.ask],expected:[o.expected],transition:o.transition,point:o.point||'',source:o.source||''});
 }
 /** The slide that closes part k: what the part did (two or three lines) beside an agent card. id recap-k.
  o: {card, hi, title, ask, expected, point, transition}. */
 export function recap(k,did,next,o){
- S_(`recap-${k}`,PARTS[k-1][0],`Part ${k} in one slide`,{builds:1,nochap:true,
+ S_(`recap-${k}`,allParts[k-1][0],`Part ${k} in one slide`,{builds:1,nochap:true,
   body:`<div class="part-break">${strip(k)}<div class="columns" style="grid-template-columns:1fr 1.1fr;align-items:center"><ol class="steps">${did.map(x=>`<li>${x}</li>`).join('')}</ol>${o.card?agentCard(o.card,{hi:o.hi||[],title:o.title||'',dim:o.dim}):(o.right||'')}</div></div>`,
   lines:[`<b>Next:</b> ${next}`],ask:[o.ask],expected:[o.expected],point:o.point||'',transition:o.transition});
 }

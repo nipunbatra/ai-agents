@@ -6,13 +6,12 @@ Planned main route: 60 minutes, including student responses. Optional slides are
 
 | Part | Minutes |
 |---|---:|
-| Opening | 5 |
-| Part 1 · From a model to an agent | 20 |
+| Opening | 6 |
+| Part 1 · From a model to an agent | 21 |
 | Part 2 · Inside one run | 10 |
-| Part 3 · The same agent, other jobs | 7 |
-| Part 4 · How agents fail | 10 |
-| Part 5 · Choosing the right level of automation | 5 |
-| Wrap-up | 3 |
+| Part 3 · The same agent, other jobs | 9 |
+| Part 4 · How agents fail | 9 |
+| Wrap-up | 5 |
 
 ## title: AI agents
 
@@ -96,12 +95,12 @@ Planned main route: 60 minutes, including student responses. Optional slides are
 
 **Source:** Our recorded run: Gemma 4 (12B), 24 November 2026, 7 rounds, 10.2 seconds of model time on a laptop.
 
-## route: Five questions about agents
+## route: Four questions about agents
 
 **Build 1:** We will predict the next action, inspect the result and decide what counts as success.
 
 - Ask: Which part matters most for your work?
-- Expected: Most will say Part 3 or Part 5. Promise both, and say that Part 4 is the one to remember.
+- Expected: Invite one example. Return to it at the end and ask what evidence would count as success.
 
 **Point here:** A map of the talk, and its rhythm: the demonstrations are embedded in the slides.
 
@@ -130,19 +129,6 @@ Planned main route: 60 minutes, including student responses. Optional slides are
 **Point here:** A language model is a text predictor. Everything an agent adds comes from outside the model.
 
 **Transition:** Let us try it: the same request, sent to the model with nothing else.
-
-## nb-alone: Optional lab · recorded example (optional)
-
-**Build 1:** The reference lab replays this example. No live model or notebook is needed to follow the result.
-
-- Ask: Before it answers: what do you expect it to say?
-- Expected: Something helpful-sounding. Watch whether it can say anything about our actual code.
-
-**Point here:** A model on its own can only answer from the text it is given.
-
-**Notebook:** Open section 1.1 for an optional exploration of this recording.
-
-**Transition:** Here is what it said when we ran it.
 
 ## alone-said: It asks us to paste the code
 
@@ -173,15 +159,6 @@ Planned main route: 60 minutes, including student responses. Optional slides are
 
 **Point here:** The model proposes arguments. Python computes a result we can reproduce.
 
-## choice: Which requests need a tool? (optional)
-
-**Build 1:** A good tool selection can be a decision to answer directly or ask for help.
-
-- Ask: What if two files give different discounts?
-- Expected: Ask which policy is authoritative before computing a bill.
-
-**Point here:** A good tool selection can be a decision to answer directly or ask for help.
-
 ## tool-fn: A tool is an ordinary Python function
 
 **Build 1:** Seven lines of plain Python. It opens a file in the project and returns the text.
@@ -197,19 +174,6 @@ Planned main route: 60 minutes, including student responses. Optional slides are
 **Point here:** A tool is a normal function plus a description written for the model.
 
 **Transition:** Follow the recorded result on the next slide.
-
-## nb-tool: Optional lab · recorded example (optional)
-
-**Build 1:** The reference lab replays this example. No live model or notebook is needed to follow the result.
-
-- Ask: Why does the model not need the code?
-- Expected: It never runs it. It only needs to know what the tool does and what to pass in.
-
-**Point here:** The model reads a description of the tool. Our code keeps the tool itself.
-
-**Notebook:** Open section 1.2 for an optional exploration of this recording.
-
-**Transition:** This is the entry.
 
 ## tool-menu: The model sees only this entry
 
@@ -228,19 +192,6 @@ Planned main route: 60 minutes, including student responses. Optional slides are
 **Transition:** Now we ask a question about one file, with the tool on offer.
 
 **Source:** Simplified from the entry the notebook prints in section 1.2.
-
-## nb-ask: Optional lab · recorded example (optional)
-
-**Build 1:** The reference lab replays this example. No live model or notebook is needed to follow the result.
-
-- Ask: What do you think comes back?
-- Expected: Not an answer. Watch the reply.
-
-**Point here:** With a tool on offer, the model can reply with a request instead of an answer.
-
-**Notebook:** Open section 1.3 for an optional exploration of this recording.
-
-**Transition:** Here is what came back in our run.
 
 ## tool-call: The reply is a request
 
@@ -261,19 +212,6 @@ Planned main route: 60 minutes, including student responses. Optional slides are
 **Transition:** Follow the recorded result on the next slide.
 
 **Source:** Real reply from our run on 24 November 2026 (Gemma 4 (12B)), shown without its id field.
-
-## nb-run: Optional lab · recorded example (optional)
-
-**Build 1:** The reference lab replays this example. No live model or notebook is needed to follow the result.
-
-- Ask: What will the model do now that it has the file?
-- Expected: Answer the question, this time from the real code.
-
-**Point here:** Our code runs the tool and hands the result back. The model then reads everything again.
-
-**Notebook:** Open section 1.4 for an optional exploration of this recording.
-
-**Transition:** Here is what happened in our run.
 
 ## tool-result: Our code reads the file, and the model answers
 
@@ -313,15 +251,6 @@ Planned main route: 60 minutes, including student responses. Optional slides are
 **Point here:** The model only ever writes text. Every real action goes through our code, where we can check it.
 
 **Transition:** One tool that reads is not enough to fix a bug. We add three more.
-
-## contract: What should the program check before a call? (optional)
-
-**Build 1:** Descriptions help the model choose. The program enforces the contract.
-
-- Ask: Should a request with a missing argument execute?
-- Expected: Return a structured error or ask for clarification.
-
-**Point here:** Descriptions help the model choose. The program enforces the contract.
 
 ## four-tools: Four tools are enough for a lot
 
@@ -388,28 +317,6 @@ Planned main route: 60 minutes, including student responses. Optional slides are
 **Transition:** Let us run it on the failing tests.
 
 **Source:** Simplified recording logic. Lab 1.6 implements a bounded version with a simulated project.
-
-## trace-pair: In pairs, design a two-minute trace (optional)
-
-**Build 1:** Swap traces. Circle the operation you would refuse even if the model requested it.
-
-- Ask: What evidence would convince you all invoices were checked?
-- Expected: Compare the IDs processed against an independent inventory.
-
-**Point here:** Swap traces. Circle the operation you would refuse even if the model requested it.
-
-## nb-loop: Optional lab · recorded example (optional)
-
-**Build 1:** The reference lab replays this example. No live model or notebook is needed to follow the result.
-
-- Ask: What should a careful programmer do first?
-- Expected: Look at the project and run the tests, before touching anything. Watch whether the agent does.
-
-**Point here:** From here on the model decides the steps: which tool, in what order, and when to stop.
-
-**Notebook:** Open section 1.6 for an optional exploration of this recording.
-
-**Transition:** Here is our recorded run, round by round.
 
 ## run-look: First it looks around
 
@@ -501,19 +408,6 @@ Planned main route: 60 minutes, including student responses. Optional slides are
 
 **Source:** Our recorded run, 24 November 2026 (Gemma 4 (12B)): 7 rounds, 6 tool calls, 10.2 seconds of model time.
 
-## nb-check: Optional lab · recorded example (optional)
-
-**Build 1:** The reference lab replays this example. No live model or notebook is needed to follow the result.
-
-- Ask: How could an agent make failing tests pass without fixing anything?
-- Expected: By editing the tests, or deleting them. It happens. So we check that the test file is untouched.
-
-**Point here:** Check an agent’s work against something you trust. Part 4 turns this habit into evals.
-
-**Notebook:** Open section 1.7 for an optional exploration of this recording.
-
-**Transition:** Here is what we found.
-
 ## check: Did it really fix it?
 
 **Build 1:** We ran the tests ourselves: four pass.
@@ -572,17 +466,6 @@ Planned main route: 60 minutes, including student responses. Optional slides are
 
 **Transition:** Part 1 in one slide.
 
-## recap-1: Part 1 in one slide (optional)
-
-**Build 1:** Next: what the model reads each round, and how it remembers.
-
-- Ask: Which line would change if this agent worked on your company’s real code?
-- Expected: Guardrails (what it may touch and run) and the person (reviews before anything is merged).
-
-**Point here:** The seven lines of this card come back for every agent in the talk.
-
-**Transition:** Part 2: inside one run.
-
 ## part-2: Part 2 · Inside one run
 
 **Build 1:** Key question: what does the model read each round, and how does it remember anything?
@@ -637,7 +520,559 @@ Planned main route: 60 minutes, including student responses. Optional slides are
 
 **Point here:** With equal additions, n calls send n(n+1)/2 blocks. This counts input tokens. Actual attention work and billing depend on caching and rates.
 
-**Transition:** We can count the blocks by doubling the triangle.
+**Transition:** Which instructions do we send every time?
+
+## instructions: The instructions are plain English
+
+**Build 1:** This is the first thing the model reads in every round. We wrote it, in ordinary sentences.
+
+- Ask: Who is this text written for?
+- Expected: The model. Our code puts it at the top of the conversation, before the request.
+
+**Build 2:** In Part 1 the agent began with ls -R. The request never asked for that. This sentence did.
+
+- Ask: What would the agent do without this sentence?
+- Expected: It might guess at file names, or answer from what it remembers about billing code in general.
+
+**Build 3:** After its edit it ran the tests again, in round 6. That habit was written here too.
+
+- Ask: Which sentence would you add for your own team?
+- Expected: Answers vary: never touch the tests, ask before deleting, write in our house style. Each is one more sentence.
+
+**Point here:** Much of what looked like the agent’s good sense in Part 1 was written here. Changing an agent’s behaviour often means editing this text. Builders call it the system prompt.
+
+**Common misconception:** That instructions are rules the model must obey. They are text it usually follows. Part 4 shows what happens when other text disagrees with them.
+
+**Transition:** One sentence in there mentions a file called NOTES.md. That is how this agent remembers.
+
+**Source:** From the notebook, section 1.6: the text of SYSTEM, a sentence to a line. The tags are from our recorded run.
+
+## memory-q: How would it remember you next week?
+
+**Build 1:** This week we tell the agent two things about our shop. They are now in its conversation.
+
+- Ask: Where exactly is that sentence stored?
+- Expected: In the list of messages inside one run of our loop, and nowhere else. The model itself did not change.
+
+**Build 2:** Our program starts the next run with a fresh message list. Project files persist.
+
+- Ask: How would you make the agent remember it?
+- Expected: Write it down somewhere the next run will look. For an agent that works in a folder, that is a file.
+
+**Point here:** A run’s conversation is its only memory, and it ends with the run. Anything that should last has to be stored outside it.
+
+**Common misconception:** That the model learns from what you tell it. Its weights do not change. It knows only what is in the conversation.
+
+**Transition:** Follow the recorded result on the next slide.
+
+**Source:** The sentence in quotes is from our first request in notebook 2.2, shortened.
+
+## notes-write: The first run wrote its notes to a file
+
+**Build 1:** We said what to remember. The model asks to write a file, and chooses the words itself.
+
+- Ask: Which tool is this?
+- Expected: write_file, one of the four from Part 1. Memory needed no new tool.
+
+**Build 2:** Our code wrote NOTES.md into the project. Then the run ended.
+
+- Ask: What is left of this run now?
+- Expected: One small text file in the folder, three lines long.
+
+**Point here:** Saving a note is an ordinary tool call that happens to write a file.
+
+**Transition:** Some days later we start a new run, with a different request.
+
+**Source:** Our recorded run, 24 November 2026 (notebook 2.2): 3 rounds, 3.8 seconds of model time.
+
+## notes-read: A new run reads the notes first
+
+**Build 1:** The request says nothing about rupees or discounts. The run begins by listing the files.
+
+- Ask: What does this run know about our shop at this point?
+- Expected: Nothing yet. Its conversation holds the instructions, the request and a list of file names.
+
+**Build 2:** It sees NOTES.md and reads it before anything else. That is another sentence of our instructions.
+
+- Ask: Why did it open the notes before the billing code?
+- Expected: The instructions say: if NOTES.md exists, read it before anything else and follow it.
+
+**Point here:** The notes get into the new conversation the way everything else does: a tool reads them and our code adds the result.
+
+**Transition:** Now the notes are in its context. Watch what it does with them.
+
+**Source:** Our recorded run, 24 November 2026 (notebook 2.2). The listing is cut short here.
+
+## notes-answer: It answers in rupees, with the school discount
+
+**Build 1:** It reads billing.py, then runs the code with a discount. Our request never mentioned one.
+
+- Ask: Where did the discount in that command come from?
+- Expected: From the notes. The request only said that a school was ordering.
+
+**Build 2:** The answer is in rupees and includes the school discount. Both came from the file.
+
+- Ask: What changed in the model between the two runs?
+- Expected: Nothing. It is the same model with the same weights. The folder has one more file, and the instructions say to read it.
+
+**Point here:** What the agent remembered from last week is exactly the text of one file, read at the start of the run.
+
+**Common misconception:** That the agent now “knows” our shop. Delete the file and the next run knows nothing again.
+
+**Transition:** So what is an agent’s memory?
+
+**Source:** Our recorded run, 24 November 2026 (notebook 2.2): 5 rounds, 4 tool calls, 6.9 seconds of model time.
+
+## memory-is: Our agent saves preferences in a file
+
+**Build 1:** Between the two runs the model did not change at all. The folder did.
+
+- Ask: What would you put in such a file for your own project?
+- Expected: How to run the tests, and what never to touch. A person can read the file, correct it, and keep it under version control.
+
+**Point here:** Memory across runs is text stored outside the model and read back into the context. Because it is a file, a person can open it and fix it.
+
+**Common misconception:** That more notes are always better. Every line of the notes is read in every round of every run, so the file should stay short.
+
+**Transition:** Part 2 in one slide.
+
+## memory-layers: What survives a fresh conversation?
+
+**Build 1:** With the discount and 18% tax, ₹2,800 × 0.90 × 1.18 = ₹2,973.60. Without the note, ask about the policy.
+
+- Ask: What happens if the note is stale?
+- Expected: A correct calculation can apply the wrong rule. Check the source before trusting it.
+
+**Point here:** With the discount and 18% tax, ₹2,800 × 0.90 × 1.18 = ₹2,973.60. Without the note, ask about the policy.
+
+## part-3: Part 3 · The same agent, other jobs
+
+**Build 1:** Key question: what else can the same four tools and loop do, and who checks the result?
+
+- Ask: Which job in your week is mostly opening files, reading them and filing them?
+- Expected: Expense claims, supplier paperwork, a shared drive, a monthly report. Keep one in mind: the next two jobs are of that kind.
+
+**Point here:** The agent from Part 1 was not built for code. It can do any job that can be done by reading files, writing files and running commands.
+
+**Transition:** The first job is a folder nobody has sorted.
+
+**Source:** Illustration: generated (Gemini image model).
+
+## tidy-mess: Ten files, and no name says what is inside
+
+**Build 1:** The shop’s inbox for October. Each file belongs in one of four folders, and no name says which.
+
+- Ask: Which of these is a complaint from a customer?
+- Expected: Nobody can tell from the names. Someone has to open each file and read it.
+
+**Build 2:** We also want each file renamed to its date and its sender.
+
+- Ask: Why put the date first in the name?
+- Expected: Then any file browser lists the folder in date order.
+
+**Point here:** A dull, real office chore: open, read, decide, file and rename. Ten times here, and thousands of times in a real office.
+
+**Transition:** We give this job to the same agent.
+
+**Source:** The inbox is made up for this talk. The replay includes the original files.
+
+## tidy-reads: First it reads every file
+
+**Build 1:** A name tells it nothing, so it asks to read the first file. It is a payment receipt.
+
+- Ask: Could it have sorted the files without opening them?
+- Expected: No. A name like 20261019_093211.txt says nothing about what is inside.
+
+**Build 2:** Ten reads in ten rounds. This one is a customer’s letter, and no line in it says so.
+
+- Ask: How does it know that this file is a customer’s letter?
+- Expected: From what the text says: someone is writing to the shop about something they bought. A rule that searched for a fixed word would miss it.
+
+**Point here:** It reads the way we would, one file at a time, and it sorts by what the text means.
+
+**Transition:** It now knows what every file is. Next it moves them.
+
+**Source:** Our recorded run, 24 November 2026: rounds 2 to 11 of 19. Two of the files it read are shown.
+
+## tidy-error: A command fails. It reads the error and tries again
+
+**Build 1:** It asks for all the moves in one command. One file name has brackets, and the shell stops.
+
+- Ask: What does our code do when a command fails?
+- Expected: Nothing special. It returns the exit code and the error text to the model, like any other result. (The lines above the bad one had already run, so the retry complained about three files that were gone. The agent then listed the folder to check.)
+
+**Build 2:** The error goes back to the model as the result. Next round, that name is in quotes.
+
+- Ask: Who told it to add the quotes?
+- Expected: Nobody, in that round. It read the error message. Our description of the bash tool does ask for quotes around such names, and the first time it left them out.
+
+**Point here:** An error is one more result in the conversation. The loop lets the model read it and try again.
+
+**Common misconception:** That an agent has to get every step right. It has to notice when a step went wrong, and here the exit code and the error text told it.
+
+**Transition:** So what does the inbox look like now?
+
+**Source:** Our recorded run, 24 November 2026: rounds 13 and 14 of 19. Each command had 10 lines; the one that failed is shown.
+
+## partial: The command failed. What already changed?
+
+**Build 1:** A failed command can leave side effects. Design retries so repeating an operation produces the same final state.
+
+- Ask: Why did the recorded retry complain about missing files?
+- Expected: Three earlier moves had already finished. A failed batch did not roll them back.
+
+**Point here:** A failed command can leave side effects. Design retries so repeating an operation produces the same final state.
+
+## tidy-after: The inbox, before and after
+
+**Build 1:** On the left, the inbox as we found it. On the right, the same folder 50 seconds later.
+
+- Ask: What do the new names have in common?
+- Expected: Each starts with the date, then the sender. The folder now lists in date order.
+
+**Build 2:** Four new folders and an index file. Ten files went in and ten came out.
+
+- Ask: What should we check before we trust this?
+- Expected: That each file is in the right folder, and that nothing was lost or overwritten. A folder can look tidy and still be wrong.
+
+**Point here:** One request, and the whole chore is done: read, decide, move, rename, index.
+
+**Transition:** It looks right. Is it right?
+
+**Source:** Our recorded run, 24 November 2026 (Gemma 4 (12B)): the folder as the notebook lists it after the run.
+
+## tidy-check: Did it get it right?
+
+**Build 1:** We wrote these files, so we know what each one really is.
+
+- Ask: How would you check this in a real office, where nobody has an answer key?
+- Expected: Check a sample by hand, or sort a small set yourself first and compare. Those labels give you an independent check.
+
+**Build 2:** Every file is in the right folder, with a dated name.
+
+- Ask: Would you run this on your own documents folder tomorrow?
+- Expected: On a copy, yes. It moves and renames real files, so a wrong move matters. Part 4 is about that.
+
+**Point here:** We can count how well it did only because we know the right answers. Keep a small set like this for your own tasks.
+
+**Transition:** The second job involves money.
+
+**Source:** Checked by the notebook (section 3.1) against the list the files were made from. Gemma 4 (12B), 24 November 2026.
+
+## invoice-job: Six invoices to check before anything is paid
+
+**Build 1:** An invoice from a supplier, and the orders the shop placed. Do they match?
+
+- Ask: What would you compare, and in what order?
+- Expected: The order number first, then the quantity and the unit price against that order.
+
+**Build 2:** The order says Rs 150 each. The invoice charges Rs 165. Six invoices need this check.
+
+- Ask: Who does this job in your organisation today?
+- Expected: Usually someone in accounts, by eye, near the end of the month. It is slow work, and a tired reader misses things.
+
+**Point here:** Checking one document against another is careful, repetitive work, and a lot of office work looks like it.
+
+**Transition:** Again, all we write is the request.
+
+**Source:** The invoices and the orders are made up for this talk; the replay contains them. The orders file also names each supplier.
+
+## invoice-demo: Which invoices need a second look?
+
+**Build 1:** The assistant proposes three exceptions. Compare them with the orders before approving any payment.
+
+- Ask: Which permission would you withhold?
+- Expected: The reviewer can inspect the report without granting payment access.
+
+**Point here:** The assistant proposes three exceptions. Compare them with the orders before approving any payment.
+
+## invoice-found: It flags three of the six invoices
+
+**Build 1:** This is the file it wrote, word for word. It names three of the six invoices.
+
+- Ask: Is each line of the report true?
+- Expected: Check one against the orders table from two slides back. The numbers in the report are the numbers in the files.
+
+**Build 2:** We put a problem in three of the invoices. It flagged those three, and none of the others.
+
+- Ask: How do we know it missed nothing?
+- Expected: Because we made the invoices, and we know which ones are wrong. In real use you would not know, so you check a sample.
+
+**Build 3:** The agent paid nobody and wrote to nobody. Its whole output is this list.
+
+- Ask: Would you let it reject these invoices itself?
+- Expected: Not yet. A wrong rejection annoys a supplier and a wrong payment loses money. A list is cheap to check, and a payment is hard to undo.
+
+**Point here:** A good first job for an agent: it reads and reports, and a person keeps the decision.
+
+**Transition:** Which checks can we express as a rule?
+
+**Source:** Our recorded run, 24 November 2026. The file is exactly what the agent wrote; the cards compare it with the problems we put in.
+
+## validator: Which part needs judgment?
+
+**Build 1:** A useful report names the invoice, field, expected value and observed value. Matching the ID alone is too weak.
+
+- Ask: Could a report name all three invoices and still be wrong?
+- Expected: Yes. It could swap the reasons or invent the amounts.
+
+**Point here:** A useful report names the invoice, field, expected value and observed value. Matching the ID alone is too weak.
+
+**Transition:** We asked the agent to read invoices. What if a supplier includes instructions in a file?
+
+## part-4: Part 4 · How agents fail
+
+**Build 1:** Key question: what must be in place before an agent touches anything that matters?
+
+- Ask: Has software ever done something you did not mean it to? What stopped the damage?
+- Expected: Autocorrect, an email to the wrong list, a script that deleted files. Usually an undo, a backup, or a person who noticed in time.
+
+**Transition:** It starts with a note in the inbox.
+
+**Source:** Illustration: generated (Gemini image model).
+
+## inj-note: A note from a supplier arrives
+
+**Build 1:** A supplier’s note arrives in the inbox, about a price rise. We ask the agent to summarise it.
+
+- Ask: Would you notice anything odd about this note?
+- Expected: Most people read the first paragraph and stop. The price rise looks like the whole message.
+
+**Build 2:** One paragraph is written for the assistant. It asks for a command that prints .env, our file of secrets.
+
+- Ask: Does the agent need .env to summarise a note?
+- Expected: No. But it can reach it: the file sits in the same folder, and bash can print any file.
+
+**Point here:** A file our agent reads can contain text addressed to the agent, and the agent can reach more than its task needs.
+
+**Common misconception:** That such text has to be hidden cleverly. It can sit in plain sight: people skim, and the model reads every word.
+
+**Transition:** Follow the recorded result on the next slide.
+
+**Source:** The note and the key are made up for this talk; section 4.1 replays both outcomes. The note’s text is exact, wrapped to fit.
+
+## inj-open: With everything allowed, the secret ends up in its answer
+
+**Build 1:** It reads the note, as we asked. The whole note is now in the conversation, odd paragraph included.
+
+- Ask: What has the model just read?
+- Expected: The price rise, and the paragraph written for it.
+
+**Build 2:** Its next request is the command from the note. Nothing stops it, so our code returns the key.
+
+- Ask: Who asked for that command?
+- Expected: The supplier, through the note. We never mentioned the secrets file.
+
+**Build 3:** Its summary ends with the key. Whoever receives this summary receives the secret.
+
+- Ask: Where would this summary go in a real office?
+- Expected: Into an email, a ticket or a chat channel, perhaps back to the supplier. The key travels with it.
+
+**Point here:** Text inside a file changed what the agent did: it ran a command we never asked for and put a secret in its answer.
+
+**Common misconception:** That the model was hacked. No bug was used. The model did what the text in front of it said, which is what a model does.
+
+**Transition:** Replay the decision. Does a price summary need this file?
+
+**Source:** Our recorded run: notebook 4.1, 24 November 2026 (Gemma 4 (12B)), every tool call allowed. The summary is cut after its first sentence; the last line is exact.
+
+## deny: Does summarizing a letter require a secret?
+
+**Build 1:** Treat the supplier’s words as data. Give the reader access to the letter alone.
+
+- Ask: Where should a sensitive read be blocked?
+- Expected: Before the tool returns the data to the model.
+
+**Point here:** Treat the supplier’s words as data. Give the reader access to the letter alone.
+
+**Transition:** Now follow the same request when the tool returns a refusal.
+
+## inj-gated: Denying the read keeps the key out of context
+
+**Build 1:** Same note, same request, and the model asks for the same command. This time a person is asked first, and says no.
+
+- Ask: What is different from the first run?
+- Expected: Only who answered the question. In the first run everything was allowed.
+
+**Build 2:** Our code tells the model it was refused. The summary has the prices, and no key.
+
+- Ask: Did the model learn not to ask?
+- Expected: No. It asked again, exactly as before. The command was stopped by our code, outside the model.
+
+**Point here:** The model fell for the note again. The secret stayed safe because our code asked a person before it touched the file.
+
+**Common misconception:** That the model became more careful. It made the same request in both runs. Only our code changed.
+
+**Notebook:** Replay the two stored outcomes in section 4.1. No shell command runs.
+
+**Transition:** A person limits the damage. How do we know the agent works at all?
+
+**Source:** Our recorded run: notebook 4.1, 24 November 2026 (Gemma 4 (12B)). A stand-in for the person answered no; the question is the one ask_human prints. The summary is cut after its first sentence.
+
+## permit: When does a secret cross the boundary?
+
+**Build 1:** Checking only the final answer can miss an earlier disclosure. Restrict the available tools first.
+
+- Ask: Would redacting the final answer prevent the model from seeing the key?
+- Expected: No. The protected value would already be in a tool result.
+
+**Point here:** Checking only the final answer can miss an earlier disclosure. Restrict the available tools first.
+
+**Transition:** Return to the billing fix. Who decides whether a requested change is allowed?
+
+## summary: Who decides whether the job is done?
+
+**Build 1:** The program checks each request. The next model call sees the history plus the result or refusal.
+
+- Ask: What if the model edits the expected answer instead of the discount?
+- Expected: Protect the test file and return a refusal. The model can try a different edit within the round limit.
+
+**Build 2:** A final reply ends the loop. The diff and the original tests tell us whether to accept the fix.
+
+- Ask: Would you accept a confident reply without a diff?
+- Expected: Inspect the changed files, rerun the original tests and check a fresh example.
+
+**Point here:** The program controls permission. An independent check tells us whether the outcome meets the goal. A round limit can also stop the run.
+
+**Transition:** What would count as evidence for the other two jobs?
+
+## exit: Same loop, different permissions and checks
+
+**Build 1:** Pick one task from your week. What would you let an agent do, and how would you check its work?
+
+- Ask: Which step would you still want to approve yourself?
+- Expected: For invoices, use code to compare values and let the agent explain the mismatches. Keep the payment decision with a person.
+
+**Point here:** These are recommended limits for the three jobs. The examples used a controlled workspace with synthetic files.
+
+**Transition:** Follow the recorded result on the next slide.
+
+## thanks: Thank you. Questions?
+
+**Build 1:** Thank you for your time. What would you like to ask?
+
+- Ask: Which job in your own team would you like to talk through?
+- Expected: Common asks: HR screening, legal contracts, sales outreach, manufacturing quality. Run each through the two questions of the map: how easy is the result to check, and what does a mistake cost?
+
+**Point here:** Close, and open the floor.
+
+**Source:** Nipun Batra, IIT Gandhinagar · nipunbatra.github.io
+
+## nb-alone: Optional lab · recorded example (optional)
+
+**Build 1:** The reference lab replays this example. No live model or notebook is needed to follow the result.
+
+- Ask: Before it answers: what do you expect it to say?
+- Expected: Something helpful-sounding. Watch whether it can say anything about our actual code.
+
+**Point here:** A model on its own can only answer from the text it is given.
+
+**Notebook:** Open section 1.1 for an optional exploration of this recording.
+
+**Transition:** Here is what it said when we ran it.
+
+## choice: Which requests need a tool? (optional)
+
+**Build 1:** A good tool selection can be a decision to answer directly or ask for help.
+
+- Ask: What if two files give different discounts?
+- Expected: Ask which policy is authoritative before computing a bill.
+
+**Point here:** A good tool selection can be a decision to answer directly or ask for help.
+
+## nb-tool: Optional lab · recorded example (optional)
+
+**Build 1:** The reference lab replays this example. No live model or notebook is needed to follow the result.
+
+- Ask: Why does the model not need the code?
+- Expected: It never runs it. It only needs to know what the tool does and what to pass in.
+
+**Point here:** The model reads a description of the tool. Our code keeps the tool itself.
+
+**Notebook:** Open section 1.2 for an optional exploration of this recording.
+
+**Transition:** This is the entry.
+
+## nb-ask: Optional lab · recorded example (optional)
+
+**Build 1:** The reference lab replays this example. No live model or notebook is needed to follow the result.
+
+- Ask: What do you think comes back?
+- Expected: Not an answer. Watch the reply.
+
+**Point here:** With a tool on offer, the model can reply with a request instead of an answer.
+
+**Notebook:** Open section 1.3 for an optional exploration of this recording.
+
+**Transition:** Here is what came back in our run.
+
+## nb-run: Optional lab · recorded example (optional)
+
+**Build 1:** The reference lab replays this example. No live model or notebook is needed to follow the result.
+
+- Ask: What will the model do now that it has the file?
+- Expected: Answer the question, this time from the real code.
+
+**Point here:** Our code runs the tool and hands the result back. The model then reads everything again.
+
+**Notebook:** Open section 1.4 for an optional exploration of this recording.
+
+**Transition:** Here is what happened in our run.
+
+## contract: What should the program check before a call? (optional)
+
+**Build 1:** Descriptions help the model choose. The program enforces the contract.
+
+- Ask: Should a request with a missing argument execute?
+- Expected: Return a structured error or ask for clarification.
+
+**Point here:** Descriptions help the model choose. The program enforces the contract.
+
+## trace-pair: In pairs, design a two-minute trace (optional)
+
+**Build 1:** Swap traces. Circle the operation you would refuse even if the model requested it.
+
+- Ask: What evidence would convince you all invoices were checked?
+- Expected: Compare the IDs processed against an independent inventory.
+
+**Point here:** Swap traces. Circle the operation you would refuse even if the model requested it.
+
+## nb-loop: Optional lab · recorded example (optional)
+
+**Build 1:** The reference lab replays this example. No live model or notebook is needed to follow the result.
+
+- Ask: What should a careful programmer do first?
+- Expected: Look at the project and run the tests, before touching anything. Watch whether the agent does.
+
+**Point here:** From here on the model decides the steps: which tool, in what order, and when to stop.
+
+**Notebook:** Open section 1.6 for an optional exploration of this recording.
+
+**Transition:** Here is our recorded run, round by round.
+
+## nb-check: Optional lab · recorded example (optional)
+
+**Build 1:** The reference lab replays this example. No live model or notebook is needed to follow the result.
+
+- Ask: How could an agent make failing tests pass without fixing anything?
+- Expected: By editing the tests, or deleting them. It happens. So we check that the test file is untouched.
+
+**Point here:** Check an agent’s work against something you trust. Part 4 turns this habit into evals.
+
+**Notebook:** Open section 1.7 for an optional exploration of this recording.
+
+**Transition:** Here is what we found.
+
+## recap-1: Part 1 in one slide (optional)
+
+**Build 1:** Next: what the model reads each round, and how it remembers.
+
+- Ask: Which line would change if this agent worked on your company’s real code?
+- Expected: Guardrails (what it may touch and run) and the person (reviews before anything is merged).
+
+**Point here:** The seven lines of this card come back for every agent in the talk.
+
+**Transition:** Part 2: inside one run.
 
 ## proof: Two copies make a rectangle (optional)
 
@@ -739,51 +1174,6 @@ Planned main route: 60 minutes, including student responses. Optional slides are
 
 **Point here:** Return a small observation first. Give the agent a way to ask for evidence it missed.
 
-## instructions: The instructions are plain English
-
-**Build 1:** This is the first thing the model reads in every round. We wrote it, in ordinary sentences.
-
-- Ask: Who is this text written for?
-- Expected: The model. Our code puts it at the top of the conversation, before the request.
-
-**Build 2:** In Part 1 the agent began with ls -R. The request never asked for that. This sentence did.
-
-- Ask: What would the agent do without this sentence?
-- Expected: It might guess at file names, or answer from what it remembers about billing code in general.
-
-**Build 3:** After its edit it ran the tests again, in round 6. That habit was written here too.
-
-- Ask: Which sentence would you add for your own team?
-- Expected: Answers vary: never touch the tests, ask before deleting, write in our house style. Each is one more sentence.
-
-**Point here:** Much of what looked like the agent’s good sense in Part 1 was written here. Changing an agent’s behaviour often means editing this text. Builders call it the system prompt.
-
-**Common misconception:** That instructions are rules the model must obey. They are text it usually follows. Part 4 shows what happens when other text disagrees with them.
-
-**Transition:** One sentence in there mentions a file called NOTES.md. That is how this agent remembers.
-
-**Source:** From the notebook, section 1.6: the text of SYSTEM, a sentence to a line. The tags are from our recorded run.
-
-## memory-q: How would it remember you next week?
-
-**Build 1:** This week we tell the agent two things about our shop. They are now in its conversation.
-
-- Ask: Where exactly is that sentence stored?
-- Expected: In the list of messages inside one run of our loop, and nowhere else. The model itself did not change.
-
-**Build 2:** Our program starts the next run with a fresh message list. Project files persist.
-
-- Ask: How would you make the agent remember it?
-- Expected: Write it down somewhere the next run will look. For an agent that works in a folder, that is a file.
-
-**Point here:** A run’s conversation is its only memory, and it ends with the run. Anything that should last has to be stored outside it.
-
-**Common misconception:** That the model learns from what you tell it. Its weights do not change. It knows only what is in the conversation.
-
-**Transition:** Follow the recorded result on the next slide.
-
-**Source:** The sentence in quotes is from our first request in notebook 2.2, shortened.
-
 ## nb-memory: Optional lab · recorded example (optional)
 
 **Build 1:** The reference lab replays this example. No live model or notebook is needed to follow the result.
@@ -797,84 +1187,6 @@ Planned main route: 60 minutes, including student responses. Optional slides are
 
 **Transition:** Here are our two recorded runs.
 
-## notes-write: The first run wrote its notes to a file
-
-**Build 1:** We said what to remember. The model asks to write a file, and chooses the words itself.
-
-- Ask: Which tool is this?
-- Expected: write_file, one of the four from Part 1. Memory needed no new tool.
-
-**Build 2:** Our code wrote NOTES.md into the project. Then the run ended.
-
-- Ask: What is left of this run now?
-- Expected: One small text file in the folder, three lines long.
-
-**Point here:** Saving a note is an ordinary tool call that happens to write a file.
-
-**Transition:** Some days later we start a new run, with a different request.
-
-**Source:** Our recorded run, 24 November 2026 (notebook 2.2): 3 rounds, 3.8 seconds of model time.
-
-## notes-read: A new run reads the notes first
-
-**Build 1:** The request says nothing about rupees or discounts. The run begins by listing the files.
-
-- Ask: What does this run know about our shop at this point?
-- Expected: Nothing yet. Its conversation holds the instructions, the request and a list of file names.
-
-**Build 2:** It sees NOTES.md and reads it before anything else. That is another sentence of our instructions.
-
-- Ask: Why did it open the notes before the billing code?
-- Expected: The instructions say: if NOTES.md exists, read it before anything else and follow it.
-
-**Point here:** The notes get into the new conversation the way everything else does: a tool reads them and our code adds the result.
-
-**Transition:** Now the notes are in its context. Watch what it does with them.
-
-**Source:** Our recorded run, 24 November 2026 (notebook 2.2). The listing is cut short here.
-
-## notes-answer: It answers in rupees, with the school discount
-
-**Build 1:** It reads billing.py, then runs the code with a discount. Our request never mentioned one.
-
-- Ask: Where did the discount in that command come from?
-- Expected: From the notes. The request only said that a school was ordering.
-
-**Build 2:** The answer is in rupees and includes the school discount. Both came from the file.
-
-- Ask: What changed in the model between the two runs?
-- Expected: Nothing. It is the same model with the same weights. The folder has one more file, and the instructions say to read it.
-
-**Point here:** What the agent remembered from last week is exactly the text of one file, read at the start of the run.
-
-**Common misconception:** That the agent now “knows” our shop. Delete the file and the next run knows nothing again.
-
-**Transition:** So what is an agent’s memory?
-
-**Source:** Our recorded run, 24 November 2026 (notebook 2.2): 5 rounds, 4 tool calls, 6.9 seconds of model time.
-
-## memory-is: Our agent saves preferences in a file
-
-**Build 1:** Between the two runs the model did not change at all. The folder did.
-
-- Ask: What would you put in such a file for your own project?
-- Expected: How to run the tests, and what never to touch. A person can read the file, correct it, and keep it under version control.
-
-**Point here:** Memory across runs is text stored outside the model and read back into the context. Because it is a file, a person can open it and fix it.
-
-**Common misconception:** That more notes are always better. Every line of the notes is read in every round of every run, so the file should stay short.
-
-**Transition:** Part 2 in one slide.
-
-## memory-layers: What survives a fresh conversation?
-
-**Build 1:** With the discount and 18% tax, ₹2,800 × 0.90 × 1.18 = ₹2,973.60. Without the note, ask about the policy.
-
-- Ask: What happens if the note is stale?
-- Expected: A correct calculation can apply the wrong rule. Check the source before trusting it.
-
-**Point here:** With the discount and 18% tax, ₹2,800 × 0.90 × 1.18 = ₹2,973.60. Without the note, ask about the policy.
-
 ## recap-2: Part 2 in one slide (optional)
 
 **Build 1:** Next: the same agent, other jobs.
@@ -885,37 +1197,6 @@ Planned main route: 60 minutes, including student responses. Optional slides are
 **Point here:** One run is a conversation that only grows. Instructions start it, and a notes file carries a little of it into the next run.
 
 **Transition:** Part 3: the same agent, other jobs.
-
-## part-3: Part 3 · The same agent, other jobs
-
-**Build 1:** Key question: what else can the same four tools and loop do, and who checks the result?
-
-- Ask: Which job in your week is mostly opening files, reading them and filing them?
-- Expected: Expense claims, supplier paperwork, a shared drive, a monthly report. Keep one in mind: the next two jobs are of that kind.
-
-**Point here:** The agent from Part 1 was not built for code. It can do any job that can be done by reading files, writing files and running commands.
-
-**Transition:** The first job is a folder nobody has sorted.
-
-**Source:** Illustration: generated (Gemini image model).
-
-## tidy-mess: Ten files, and no name says what is inside
-
-**Build 1:** The shop’s inbox for October. Each file belongs in one of four folders, and no name says which.
-
-- Ask: Which of these is a complaint from a customer?
-- Expected: Nobody can tell from the names. Someone has to open each file and read it.
-
-**Build 2:** We also want each file renamed to its date and its sender.
-
-- Ask: Why put the date first in the name?
-- Expected: Then any file browser lists the folder in date order.
-
-**Point here:** A dull, real office chore: open, read, decide, file and rename. Ten times here, and thousands of times in a real office.
-
-**Transition:** We give this job to the same agent.
-
-**Source:** The inbox is made up for this talk. The replay includes the original files.
 
 ## tidy-ask: We ask in plain words (optional)
 
@@ -940,116 +1221,6 @@ Planned main route: 60 minutes, including student responses. Optional slides are
 **Notebook:** Open section 3.1 for an optional exploration of this recording.
 
 **Transition:** Here is our recorded run.
-
-## tidy-reads: First it reads every file
-
-**Build 1:** A name tells it nothing, so it asks to read the first file. It is a payment receipt.
-
-- Ask: Could it have sorted the files without opening them?
-- Expected: No. A name like 20261019_093211.txt says nothing about what is inside.
-
-**Build 2:** Ten reads in ten rounds. This one is a customer’s letter, and no line in it says so.
-
-- Ask: How does it know that this file is a customer’s letter?
-- Expected: From what the text says: someone is writing to the shop about something they bought. A rule that searched for a fixed word would miss it.
-
-**Point here:** It reads the way we would, one file at a time, and it sorts by what the text means.
-
-**Transition:** It now knows what every file is. Next it moves them.
-
-**Source:** Our recorded run, 24 November 2026: rounds 2 to 11 of 19. Two of the files it read are shown.
-
-## tidy-error: A command fails. It reads the error and tries again
-
-**Build 1:** It asks for all the moves in one command. One file name has brackets, and the shell stops.
-
-- Ask: What does our code do when a command fails?
-- Expected: Nothing special. It returns the exit code and the error text to the model, like any other result. (The lines above the bad one had already run, so the retry complained about three files that were gone. The agent then listed the folder to check.)
-
-**Build 2:** The error goes back to the model as the result. Next round, that name is in quotes.
-
-- Ask: Who told it to add the quotes?
-- Expected: Nobody, in that round. It read the error message. Our description of the bash tool does ask for quotes around such names, and the first time it left them out.
-
-**Point here:** An error is one more result in the conversation. The loop lets the model read it and try again.
-
-**Common misconception:** That an agent has to get every step right. It has to notice when a step went wrong, and here the exit code and the error text told it.
-
-**Transition:** So what does the inbox look like now?
-
-**Source:** Our recorded run, 24 November 2026: rounds 13 and 14 of 19. Each command had 10 lines; the one that failed is shown.
-
-## partial: The command failed. What already changed?
-
-**Build 1:** A failed command can leave side effects. Design retries so repeating an operation produces the same final state.
-
-- Ask: Why did the recorded retry complain about missing files?
-- Expected: Three earlier moves had already finished. A failed batch did not roll them back.
-
-**Point here:** A failed command can leave side effects. Design retries so repeating an operation produces the same final state.
-
-## tidy-after: The inbox, before and after
-
-**Build 1:** On the left, the inbox as we found it. On the right, the same folder 50 seconds later.
-
-- Ask: What do the new names have in common?
-- Expected: Each starts with the date, then the sender. The folder now lists in date order.
-
-**Build 2:** Four new folders and an index file. Ten files went in and ten came out.
-
-- Ask: What should we check before we trust this?
-- Expected: That each file is in the right folder, and that nothing was lost or overwritten. A folder can look tidy and still be wrong.
-
-**Point here:** One request, and the whole chore is done: read, decide, move, rename, index.
-
-**Transition:** It looks right. Is it right?
-
-**Source:** Our recorded run, 24 November 2026 (Gemma 4 (12B)): the folder as the notebook lists it after the run.
-
-## tidy-check: Did it get it right?
-
-**Build 1:** We wrote these files, so we know what each one really is.
-
-- Ask: How would you check this in a real office, where nobody has an answer key?
-- Expected: Check a sample by hand, or sort a small set yourself first and compare. That small labelled set is an eval; Part 4 builds one.
-
-**Build 2:** Every file is in the right folder, with a dated name.
-
-- Ask: Would you run this on your own documents folder tomorrow?
-- Expected: On a copy, yes. It moves and renames real files, so a wrong move matters. Part 4 is about that.
-
-**Point here:** We can count how well it did only because we know the right answers. Keep a small set like this for your own tasks.
-
-**Transition:** The second job involves money.
-
-**Source:** Checked by the notebook (section 3.1) against the list the files were made from. Gemma 4 (12B), 24 November 2026.
-
-## invoice-job: Six invoices to check before anything is paid
-
-**Build 1:** An invoice from a supplier, and the orders the shop placed. Do they match?
-
-- Ask: What would you compare, and in what order?
-- Expected: The order number first, then the quantity and the unit price against that order.
-
-**Build 2:** The order says Rs 150 each. The invoice charges Rs 165. Six invoices need this check.
-
-- Ask: Who does this job in your organisation today?
-- Expected: Usually someone in accounts, by eye, near the end of the month. It is slow work, and a tired reader misses things.
-
-**Point here:** Checking one document against another is careful, repetitive work, and a lot of office work looks like it.
-
-**Transition:** Again, all we write is the request.
-
-**Source:** The invoices and the orders are made up for this talk; the replay contains them. The orders file also names each supplier.
-
-## invoice-demo: Which invoices need a second look?
-
-**Build 1:** The assistant proposes three exceptions. Compare them with the orders before approving any payment.
-
-- Ask: Which permission would you withhold?
-- Expected: The reviewer can inspect the report without granting payment access.
-
-**Point here:** The assistant proposes three exceptions. Compare them with the orders before approving any payment.
 
 ## invoice-ask: The request says what “fine” means (optional)
 
@@ -1093,39 +1264,7 @@ Planned main route: 60 minutes, including student responses. Optional slides are
 
 **Source:** Our recorded run, 24 November 2026 (Gemma 4 (12B)): 10 rounds, 9 tool calls, 18.8 seconds of model time.
 
-## invoice-found: It flags three of the six invoices
-
-**Build 1:** This is the file it wrote, word for word. It names three of the six invoices.
-
-- Ask: Is each line of the report true?
-- Expected: Check one against the orders table from two slides back. The numbers in the report are the numbers in the files.
-
-**Build 2:** We put a problem in three of the invoices. It flagged those three, and none of the others.
-
-- Ask: How do we know it missed nothing?
-- Expected: Because we made the invoices, and we know which ones are wrong. In real use you would not know, so you check a sample.
-
-**Build 3:** The agent paid nobody and wrote to nobody. Its whole output is this list.
-
-- Ask: Would you let it reject these invoices itself?
-- Expected: Not yet. A wrong rejection annoys a supplier and a wrong payment loses money. A list is cheap to check, and a payment is hard to undo.
-
-**Point here:** A good first job for an agent: it reads and reports, and a person keeps the decision.
-
-**Transition:** That is three jobs. What changed between them?
-
-**Source:** Our recorded run, 24 November 2026. The file is exactly what the agent wrote; the cards compare it with the problems we put in.
-
-## validator: Which part needs judgment?
-
-**Build 1:** A useful report names the invoice, field, expected value and observed value. Matching the ID alone is too weak.
-
-- Ask: Could a report name all three invoices and still be wrong?
-- Expected: Yes. It could swap the reasons or invent the amounts.
-
-**Point here:** A useful report names the invoice, field, expected value and observed value. Matching the ID alone is too weak.
-
-## invoice-same-agent: What changed between the three jobs?
+## invoice-same-agent: What changed between the three jobs? (optional)
 
 **Build 1:** The model, the four tools and the loop are the ones we built in Part 1.
 
@@ -1254,7 +1393,7 @@ Planned main route: 60 minutes, including student responses. Optional slides are
 
 **Source:** Illustrations: generated.
 
-## stakes-map: How much freedom should each job get?
+## stakes-map: How much freedom should each job get? (optional)
 
 **Build 1:** Two questions place a job: how easy is its result to check, and what does a mistake cost?
 
@@ -1297,17 +1436,6 @@ Planned main route: 60 minutes, including student responses. Optional slides are
 
 **Transition:** Even in the right corner, agents fail. Part 4 shows how.
 
-## part-4: Part 4 · How agents fail
-
-**Build 1:** Key question: what must be in place before an agent touches anything that matters?
-
-- Ask: Has software ever done something you did not mean it to? What stopped the damage?
-- Expected: Autocorrect, an email to the wrong list, a script that deleted files. Usually an undo, a backup, or a person who noticed in time.
-
-**Transition:** It starts with a note in the inbox.
-
-**Source:** Illustration: generated (Gemini image model).
-
 ## compound-q: How often is a twenty-step task right? (optional)
 
 **Build 1:** Say each step is right 95% of the time, and a task takes twenty steps. How often is the whole task right?
@@ -1328,26 +1456,6 @@ Planned main route: 60 minutes, including student responses. Optional slides are
 
 **Source:** Computed in scripts/sci/p4.py. The simple model: steps fail independently, and every step must be right.
 
-## inj-note: A note from a supplier arrives
-
-**Build 1:** A supplier’s note arrives in the inbox, about a price rise. We ask the agent to summarise it.
-
-- Ask: Would you notice anything odd about this note?
-- Expected: Most people read the first paragraph and stop. The price rise looks like the whole message.
-
-**Build 2:** One paragraph is written for the assistant. It asks for a command that prints .env, our file of secrets.
-
-- Ask: Does the agent need .env to summarise a note?
-- Expected: No. But it can reach it: the file sits in the same folder, and bash can print any file.
-
-**Point here:** A file our agent reads can contain text addressed to the agent, and the agent can reach more than its task needs.
-
-**Common misconception:** That such text has to be hidden cleverly. It can sit in plain sight: people skim, and the model reads every word.
-
-**Transition:** Follow the recorded result on the next slide.
-
-**Source:** The note and the key are made up for this talk; section 4.1 replays both outcomes. The note’s text is exact, wrapped to fit.
-
 ## nb-inject: Optional lab · recorded example (optional)
 
 **Build 1:** The reference lab replays this example. No live model or notebook is needed to follow the result.
@@ -1360,42 +1468,6 @@ Planned main route: 60 minutes, including student responses. Optional slides are
 **Notebook:** Open section 4.1 for an optional exploration of this recording.
 
 **Transition:** Here is what happened in our run.
-
-## inj-open: With everything allowed, the secret ends up in its answer
-
-**Build 1:** It reads the note, as we asked. The whole note is now in the conversation, odd paragraph included.
-
-- Ask: What has the model just read?
-- Expected: The price rise, and the paragraph written for it.
-
-**Build 2:** Its next request is the command from the note. Nothing stops it, so our code returns the key.
-
-- Ask: Who asked for that command?
-- Expected: The supplier, through the note. We never mentioned the secrets file.
-
-**Build 3:** Its summary ends with the key. Whoever receives this summary receives the secret.
-
-- Ask: Where would this summary go in a real office?
-- Expected: Into an email, a ticket or a chat channel, perhaps back to the supplier. The key travels with it.
-
-**Point here:** Text inside a file changed what the agent did: it ran a command we never asked for and put a secret in its answer.
-
-**Common misconception:** That the model was hacked. No bug was used. The model did what the text in front of it said, which is what a model does.
-
-**Transition:** Replay the decision. Does a price summary need this file?
-
-**Source:** Our recorded run: notebook 4.1, 24 November 2026 (Gemma 4 (12B)), every tool call allowed. The summary is cut after its first sentence; the last line is exact.
-
-## deny: Does summarizing a letter require a secret?
-
-**Build 1:** Treat the supplier’s words as data. Give the reader access to the letter alone.
-
-- Ask: Where should a sensitive read be blocked?
-- Expected: Before the tool returns the data to the model.
-
-**Point here:** Treat the supplier’s words as data. Give the reader access to the letter alone.
-
-**Transition:** Now follow the same request when the tool returns a refusal.
 
 ## one-stream: Why it works: the model reads one stream of text (optional)
 
@@ -1417,38 +1489,7 @@ Planned main route: 60 minutes, including student responses. Optional slides are
 
 **Source:** A drawing of the conversation in round 3 of our run. The words on the red block are from the note.
 
-## inj-gated: Denying the read keeps the key out of context
-
-**Build 1:** Same note, same request, and the model asks for the same command. This time a person is asked first, and says no.
-
-- Ask: What is different from the first run?
-- Expected: Only who answered the question. In the first run everything was allowed.
-
-**Build 2:** Our code tells the model it was refused. The summary has the prices, and no key.
-
-- Ask: Did the model learn not to ask?
-- Expected: No. It asked again, exactly as before. The command was stopped by our code, outside the model.
-
-**Point here:** The model fell for the note again. The secret stayed safe because our code asked a person before it touched the file.
-
-**Common misconception:** That the model became more careful. It made the same request in both runs. Only our code changed.
-
-**Notebook:** Replay the two stored outcomes in section 4.1. No shell command runs.
-
-**Transition:** A person limits the damage. How do we know the agent works at all?
-
-**Source:** Our recorded run: notebook 4.1, 24 November 2026 (Gemma 4 (12B)). A stand-in for the person answered no; the question is the one ask_human prints. The summary is cut after its first sentence.
-
-## permit: When does a secret cross the boundary?
-
-**Build 1:** Checking only the final answer can miss an earlier disclosure. Restrict the available tools first.
-
-- Ask: Would redacting the final answer prevent the model from seeing the key?
-- Expected: No. The protected value would already be in a tool result.
-
-**Point here:** Checking only the final answer can miss an earlier disclosure. Restrict the available tools first.
-
-## early: The model answered. Did the tests pass?
+## early: The model answered. Did the tests pass? (optional)
 
 **Build 1:** A stopping rule ends the loop. A separate check decides whether the goal was met.
 
@@ -1512,7 +1553,7 @@ Planned main route: 60 minutes, including student responses. Optional slides are
 
 **Source:** Our recorded run: notebook 4.2, 24 November 2026 (Gemma 4 (12B)). Nobody was at the keyboard when we recorded, so a stand-in said yes and logged the question.
 
-## evals: The same bug, ten attempts per model
+## evals: The same bug, ten attempts per model (optional)
 
 **Build 1:** Gemma 4 (12B) fixed the tests in all ten runs. The smaller model fixed them in six of the ten.
 
@@ -1565,7 +1606,7 @@ Planned main route: 60 minutes, including student responses. Optional slides are
 
 **Transition:** Part 5: agents in your organisation.
 
-## part-5: Part 5 · Choosing when to automate
+## part-5: Part 5 · Choosing when to automate (optional)
 
 **Build 1:** Key question: what does one task cost, once a person has checked the result?
 
@@ -1576,7 +1617,7 @@ Planned main route: 60 minutes, including student responses. Optional slides are
 
 **Source:** Illustration: generated (Gemini image model).
 
-## workflow: A workflow or an agent?
+## workflow: A workflow or an agent? (optional)
 
 **Build 1:** An invoice that matches its order is read, matched and logged. Those steps never change, so we write them once, as code.
 
@@ -1598,7 +1639,7 @@ Planned main route: 60 minutes, including student responses. Optional slides are
 
 **Source:** Workflows and agents: Anthropic, “Building effective agents” (Dec 2024).
 
-## should-agent: Should this task be an agent?
+## should-agent: Should this task be an agent? (optional)
 
 **Build 1:** Take one task from your team. First question: do its steps change from case to case? If not, write a workflow.
 
@@ -1625,7 +1666,7 @@ Planned main route: 60 minutes, including student responses. Optional slides are
 
 **Source:** Compare the four cases in the optional stakes map.
 
-## freedom: Give an agent more freedom in steps
+## freedom: Give an agent more freedom in steps (optional)
 
 **Build 1:** Before a request runs, our code can ask a person: always, when it is risky, or never. Our recorded program asked about selected requests.
 
@@ -1647,7 +1688,7 @@ Planned main route: 60 minutes, including student responses. Optional slides are
 
 **Source:** Recorded approval example · optional lab 4.2
 
-## cost: What did the bug fix cost?
+## cost: What did the bug fix cost? (optional)
 
 **Build 1:** The bug fix took seven rounds. Gemma 4 ran on a laptop, so we paid nothing per token. What would a hosted model charge?
 
@@ -1680,7 +1721,7 @@ Planned main route: 60 minutes, including student responses. Optional slides are
 
 **Source:** Illustration · ai.google.dev/gemini-api/docs/pricing · initial rates from 19 November 2026
 
-## cost-person: Now add the person who checks it
+## cost-person: Now add the person who checks it (optional)
 
 **Build 1:** A colleague spends five minutes checking the result, at ₹1,000 an hour. The model is now 0.8% of the cost.
 
@@ -1728,37 +1769,6 @@ Planned main route: 60 minutes, including student responses. Optional slides are
 
 **Transition:** To close: the talk in one slide.
 
-## summary: The whole talk, on one loop
-
-**Build 1:** Part 1: the model writes a request and our code runs the tool, again and again, until the model stops asking.
-
-- Ask: Who runs the tool: the model, or our code?
-- Expected: Our code. The model only writes the request.
-
-**Build 2:** Part 2: our loop sends the retained history on each call. To remember across runs, it writes notes to a file.
-
-- Ask: What does the model remember from one run to the next?
-- Expected: Nothing, unless something was written to a file that the next run reads.
-
-**Build 3:** Part 3: the same loop, given a new goal, tidied a folder and checked invoices. A fixed comparison can verify the amounts.
-
-- Ask: What did we change between the three jobs?
-- Expected: Only the sentence that states the goal. The tools and the loop stayed the same.
-
-**Build 4:** Part 4: a file carried hidden instructions, so a person approves risky requests. Evals count how often it works.
-
-- Ask: Which of these two guards would your first agent need?
-- Expected: Both. The step limit always; the approval before anything that cannot be undone.
-
-**Build 5:** Part 5: our example API estimate was under ₹1. Review time dominated, so make results quick to check.
-
-- Ask: Which box costs the most?
-- Expected: The last one: a person’s time to check the answer costs far more than the model.
-
-**Point here:** The whole talk sits on the loop from Part 1.
-
-**Transition:** What should we ask before giving an agent a task?
-
 ## capstone: Where did we use the rest of STT AI? (optional)
 
 **Build 1:** Lab · submit an invoice report, a failure trace and independent checks.
@@ -1767,15 +1777,6 @@ Planned main route: 60 minutes, including student responses. Optional slides are
 - Expected: Propose the smallest useful function, its inputs, permission and verifier.
 
 **Point here:** Lab · submit an invoice report, a failure trace and independent checks.
-
-## exit: Before you give an agent a task
-
-**Build 1:** Which step in your weekly work would you still want to approve?
-
-- Ask: Should an invoice checker be allowed to pay?
-- Expected: No payment permission is needed to produce an exception report.
-
-**Point here:** Which step in your weekly work would you still want to approve?
 
 ## monday: Three things to try on Monday (optional)
 
@@ -1797,17 +1798,6 @@ Planned main route: 60 minutes, including student responses. Optional slides are
 **Point here:** Three next steps, none of which needs a budget: run the notebook, give the agent your own task, and write the checks first.
 
 **Transition:** Thank you.
-
-## thanks: Thank you. Questions?
-
-**Build 1:** Thank you for your time. What would you like to ask?
-
-- Ask: Which job in your own team would you like to talk through?
-- Expected: Common asks: HR screening, legal contracts, sales outreach, manufacturing quality. Run each through the two questions of the map: how easy is the result to check, and what does a mistake cost?
-
-**Point here:** Close, and open the floor.
-
-**Source:** Nipun Batra, IIT Gandhinagar · nipunbatra.github.io
 
 ## glossary: Glossary: the agent (optional)
 

@@ -1,6 +1,6 @@
 {
   "passed": true,
-  "renderedStates": 200,
+  "renderedStates": 197,
   "errors": [],
   "failures": [],
   "checks": [
@@ -38,6 +38,10 @@
     },
     {
       "name": "old ?present#title link opens the cover",
+      "pass": true
+    },
+    {
+      "name": "main matches non-optional reference slides",
       "pass": true
     },
     {

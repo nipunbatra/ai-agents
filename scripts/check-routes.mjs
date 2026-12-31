@@ -12,13 +12,15 @@ try{
   await p.goto(base+'/'+query);
   await p.waitForFunction(()=>window.deckReady);
   const info=await p.evaluate(()=>{
+   const q=s=>document.querySelector(s);
    const ids=lecture.slides.map(x=>x.id),check=(test,name)=>{if(!test)throw Error(name)};
-   check(ids.length===(location.search.includes('stt')?87:location.search.includes('short')?23:68),'route count '+ids.length);
+   check(ids.length===(location.search.includes('stt')?87:location.search.includes('short')?21:58),'route count '+ids.length);
    if(ids.includes('deny'))check(ids.indexOf('inj-open')<ids.indexOf('deny')&&ids.indexOf('deny')<ids.indexOf('inj-gated'),'security example order');
    check(ids.includes('capstone')===location.search.includes('stt'),'STT scope');
    check(ids.every(id=>!id.startsWith('nb-')),'no mandatory lab');
+   check(lecture.meta.sections.reduce((total,s)=>total+s.minutes,0)===lecture.meta.minutes,'planned timing');
+   check(q('#summary svg')&&q('#exit svg'),'closing diagrams');
    check(lecture.mathsErrors.length===0,'widget errors');
-   const q=s=>document.querySelector(s);
    const input=(s,v)=>{q(s).value=v;q(s).dispatchEvent(new Event('input',{bubbles:true}))};
    check(q('#triangle .input-growth').textContent.includes('10 calls · 55 blocks'),'quadratic example');
    check(q('#triangle').dataset.builds==='1','one-step example');
@@ -26,6 +28,10 @@ try{
     input('#growth [name=n]',20);
     check(q('#growth-result').textContent.includes('21,000'),'twenty rounds');
    }else{
+    check(!ids.some(id=>['stakes-map','early','evals','invoice-same-agent'].includes(id)),'removed comparisons');
+    check(!lecture.slides.some(s=>s.section==='adopt'),'no separate Part 5');
+    check(ids.slice(-4).join(' ')==='permit summary exit thanks','permission decision leads into wrap-up');
+    if(ids.includes('route'))check(q('#route .p0-route').children.length===4&&q('#part-4 .act-strip').children.length===4,'four-part outline');
     check(!['proof','growth','read-total','ledger','context-short'].some(id=>ids.includes(id)),'condensed section');
     if(ids.includes('reread'))check(ids[30]==='triangle'&&ids[31]==='instructions'&&q('#reread').textContent.includes('8,400'),'main sequence');
    }

@@ -60,13 +60,19 @@ try{
   await p.keyboard.press('f');check('F starts presenting',await p.evaluate(()=>document.body.classList.contains('presenting')));await p.keyboard.press('f');check('F stops presenting',await p.evaluate(()=>!document.body.classList.contains('presenting')));
   await p.goto(`${base}/?all#${multi.id}/2`,{waitUntil:'networkidle0'});await p.waitForFunction(()=>window.deckReady);check('fresh deep link',await p.evaluate(id=>lecture.current.id===id&&lecture.current.build===2,multi.id));
   await p.goto(`${base}/?present#title`,{waitUntil:'networkidle0'});await p.waitForFunction(()=>window.deckReady);check('old ?present#title link opens the cover',await p.evaluate(()=>lecture.current.id==='title'));
+  // The main route has its own agenda, timing and transitions.
+  const main=await p.evaluate(()=>({meta:lecture.meta,slides:lecture.slides}));
+  const core=new Map(main.slides.map(s=>[s.id,s]));
+  state.meta=main.meta;
+  check('main matches non-optional reference slides',names.filter(s=>!s.optional).map(s=>s.id).join(' ')===[...core.keys()].join(' '));
+  for(let j=0;j<names.length;j++)if(core.has(names[j].id))names[j]=core.get(names[j].id);
   await p.setViewport({width:390,height:844});await p.goto(`${base}/?all&reading`,{waitUntil:'networkidle0'});await p.waitForFunction(()=>window.deckReady);
   check('mobile reading has no page overflow',await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));check('reading has all scenes',await p.$$eval('.scene',(e,count)=>e.length===count,names.length));
   const manifest={...state.meta,coreSlides:names.filter(s=>!s.optional).length,optionalSlides:names.filter(s=>s.optional).length,totalStates:names.reduce((a,s)=>a+s.builds,0),slides:names.map(s=>({id:s.id,title:s.title,section:s.section,chapter:s.chapter,builds:s.builds,optional:!!s.optional}))};
   fs.writeFileSync(path.join(root,'manifest.json'),JSON.stringify(manifest,null,2)+'\n');
   const strip=h=>String(h??'').replace(/<[^>]+>/g,'');
   const notes=[`# ${state.meta.title}: speaker notes`,`\nPlanned main route: ${state.meta.minutes} minutes, including student responses. Optional slides are outside this budget.\n`,'## Pacing\n\n| Part | Minutes |\n|---|---:|\n'+state.meta.sections.filter(s=>s.minutes>0).map(s=>`| ${s.title} | ${s.minutes} |`).join('\n')+'\n'];
-  for(const s of names){notes.push(`## ${s.id}: ${strip(s.title)}${s.optional?' (optional)':''}\n`);const no=s.notes||{};const asks=Array.isArray(no.ask)?no.ask:[no.ask];const exp=Array.isArray(no.expected)?no.expected:[no.expected];
+  for(const s of [...main.slides,...names.filter(s=>s.optional)]){notes.push(`## ${s.id}: ${strip(s.title)}${s.optional?' (optional)':''}\n`);const no=s.notes||{};const asks=Array.isArray(no.ask)?no.ask:[no.ask];const exp=Array.isArray(no.expected)?no.expected:[no.expected];
    (s.prompts||[]).forEach((line,i)=>notes.push(`**Build ${i+1}:** ${strip(line)}\n\n- Ask: ${strip(asks[i]||'')}\n- Expected: ${strip(exp[i]||exp.at(-1)||'')}\n`));
    for(const [k,l] of [['point','Point here'],['misconception','Common misconception'],['demo','Notebook'],['transition','Transition']])if(no[k])notes.push(`**${l}:** ${strip(no[k])}\n`);if(s.source)notes.push(`**Source:** ${strip(s.source)}\n`);}
   fs.writeFileSync(path.join(root,'speaker-notes.md'),notes.join('\n'));
