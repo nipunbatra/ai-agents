@@ -8,6 +8,7 @@
 .studio pre{background:#101828;color:#f5f8ff;border-radius:14px;padding:22px;font:21px/1.5 var(--mono,monospace);white-space:pre-wrap;overflow-wrap:anywhere;margin:14px 0}
 .studio .key{font-size:32px;letter-spacing:-.6px;font-weight:650;color:#1d4cb1;background:#e9f0ff;padding:17px 22px;margin:15px 0;border-left:5px solid #245edb}
 .studio svg{display:block;width:100%;max-height:345px}
+.studio .input-growth{max-height:390px}
 .studio label{display:block;margin:16px 0;font-size:21px;font-weight:600}
 .studio output{float:right;color:#245edb}
 .studio input{display:block;width:100%;accent-color:#245edb;margin:12px 0}

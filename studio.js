@@ -77,19 +77,34 @@ after('check','bad-fix','Can four green tests hide a bad fix?',
  tag('Independent check')+list(['₹500 × 0.9','₹450 after discount'],['₹450 × 1.18','₹531 including tax'],['Review','Check the diff and run a new case with a different subtotal.'])),
  'Keep the reference tests outside the writable project. Inspect every changed file.',
  'Why is ₹578.20 suspicious?','It is ₹490 with tax. The program treated ten percent as ten rupees.');
-const grid=(mirror=false)=>`<svg viewBox="0 0 460 310" role="img" aria-label="Five rows of one through five blocks${mirror?', completed with a mirrored triangle':''}">${[1,2,3,4,5].map(n=>`<g data-at="${mirror?1:Math.min(4,n)}"><text x="4" y="${n*60-19}" fill="#475569" font-size="19">R${n}</text>${Array.from({length:mirror?6:n},(_,j)=>`<rect x="${48+j*66}" y="${n*60-54}" width="61" height="52" rx="7" fill="${j>=n?'#0f766e':j===n-1?'#245edb':'#dae6ff'}"/><text x="${78+j*66}" y="${n*60-20}" text-anchor="middle" font-size="23" font-weight="650" fill="${j<n-1?'#183874':'white'}">${j<n?String.fromCharCode(65+j):''}</text>`).join('')}</g>`).join('')}</svg>`;
-after('reread','triangle','How often do we send the first block?',
- split(grid(),tag('One equal block added per request')+list(['1 call','1 block'],['2 calls','1 + 2 = 3 blocks'],['3 calls','1 + 2 + 3 = 6 blocks'],['5 calls','1 + 2 + 3 + 4 + 5 = 15 blocks'])),
- 'Read across for one input. Read down column A to see the same information sent five times.',
- 'How many times does block C appear?','Three times, in calls 3, 4 and 5.');
+// A block has the same area in both groups. A column is one model input.
+const stacks=(n,x)=>{
+ const size=30, total=n*(n+1)/2;
+ return Array.from({length:n},(_,i)=>Array.from({length:i+1},(_,j)=>{
+  const fresh=i===j;
+  return `<g transform="translate(${x+i*size},${(n-j-1)*size})">
+   <rect width="27" height="27" rx="4" fill="${fresh?'#245edb':'#c8dcff'}"/>
+   <text x="13.5" y="20" text-anchor="middle" font-size="17" font-weight="650" fill="${fresh?'white':'#183874'}">${String.fromCharCode(65+j)}</text></g>`;
+ }).join('')).join('')+
+ `<text x="${x+size*n/2}" y="${n*size+43}" text-anchor="middle" font-size="28" font-weight="650" fill="#18233a">${n} calls · ${total} blocks</text>`;
+};
+after('reread','triangle','With n calls, total input grows as n²',
+ `<svg class="input-growth" viewBox="0 0 1100 370" role="img" aria-label="Each column resends the previous blocks and adds one. Five calls send 15 blocks. Ten calls send 55.">
+  <g transform="translate(0,75)">${stacks(5,125)}</g>
+  <path d="M384 174H615M597 157L615 174L597 191" stroke="#526179" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="500" y="143" text-anchor="middle" font-size="28" font-weight="600" fill="#475569">2× the calls</text>
+  <text x="500" y="227" text-anchor="middle" font-size="34" font-weight="700" fill="#1d4cb1">≈ 4× the input</text>
+  ${stacks(10,716)}
+ </svg>`,
+ 'Each call resends the light blue blocks and adds one dark blue block of the same size.',
+ 'Why does block A appear in every column?',
+ 'The program resends it on every call. Five calls send 1 + 2 + 3 + 4 + 5 = 15 blocks in total.');
 const triangle=find('triangle');
-triangle.builds=4;
-triangle.body=triangle.body.replace(/<div class="pair">/g,(()=>{let row=0;return ()=>`<div class="pair" data-at="${++row}">`})());
-triangle.prompts=['A is the first request. How much will the next call include?', 'Send A again with new block B. Two requests have now carried three blocks.', 'Add C. Three calls have carried six blocks. Predict the next two calls.',triangle.prompts[0]];
-triangle.notes.ask=['What is new?','How many copies of A have we sent?','What is the total after four calls?',triangle.notes.ask[0]];
-triangle.notes.expected=['One block.','Two.','Ten blocks.',triangle.notes.expected[0]];
+triangle.notes.point='With equal additions, n calls send n(n+1)/2 blocks. This counts input tokens. Actual attention work and billing depend on caching and rates.';
+triangle.notes.transition=course||new URLSearchParams(location.search).has('all')?'We can count the blocks by doubling the triangle.':'Which instructions do we send every time?';
+const grid=()=>`<svg viewBox="0 0 460 310" role="img" aria-label="The original five rows and a mirrored triangle form a rectangle.">${[1,2,3,4,5].map(n=>`<text x="4" y="${n*60-19}" fill="#475569" font-size="19">R${n}</text>${Array.from({length:6},(_,j)=>`<rect x="${48+j*66}" y="${n*60-54}" width="61" height="52" rx="7" fill="${j>=n?'#0f766e':j===n-1?'#245edb':'#dae6ff'}"/><text x="${78+j*66}" y="${n*60-20}" text-anchor="middle" font-size="23" font-weight="650" fill="${j<n-1?'#183874':'white'}">${j<n?String.fromCharCode(65+j):''}</text>`).join('')}`).join('')}</svg>`;
 after('triangle','proof','Two copies make a rectangle',
- split(grid(true),tag('The teal triangle is a rotated copy')+note('5 × 6 = 30 blocks<br>One triangle holds 15.')+math(String.raw`1+2+\cdots+n=\frac{n(n+1)}{2}`)),
+ split(grid(),tag('The teal triangle is a rotated copy')+note('5 × 6 = 30 blocks<br>One triangle holds 15.')+math(String.raw`1+2+\cdots+n=\frac{n(n+1)}{2}`)),
  'With n rows, the rectangle is n + 1 blocks wide. Half its area counts our inputs.',
  'What does the tenth request contain? How many blocks have we sent altogether?','10 in the last request. 55 across all ten.');
 const slider=(name,label,min,max,value,step=1)=>`<label>${label} <output>${value}</output><input type="range" name="${name}" min="${min}" max="${max}" value="${value}" step="${step}"></label>`;
@@ -166,8 +181,11 @@ after('capstone','exit','Before you give an agent a task',
  list(['What can it see?','Messages and permitted resources.'],['What can it change?','Limit permissions to the task.'],['Who chooses?','Automate fixed rules. Let observations guide uncertain steps.'],['When does it stop?','Set a budget and explicit approval boundaries.'],['How will you know?','Define an independent check before the first call.']),
  'Which step in your weekly work would you still want to approve?',
  'Should an invoice checker be allowed to pay?','No payment permission is needed to produce an exception report.');
+// Reserve the longer derivation and calculator for the course and full reference.
+if(!course)for(const id of ['proof','growth','read-total','ledger','context-short'])find(id).optional=true;
 if(brief){
- const keep=new Set('title broken the-ask access compare watch calc tool-call actors loop-map run-edit check triangle proof growth read-total ledger invoice-job invoice-found validator inj-note permit early evals workflow exit thanks'.split(' '));
+ triangle.notes.transition='Now change the goal and check the shop’s invoices.';
+ const keep=new Set('title broken the-ask access compare watch calc tool-call actors loop-map run-edit check triangle invoice-job invoice-found validator inj-note permit early evals workflow exit thanks'.split(' '));
  slides.forEach(s=>s.optional=!keep.has(s.id));
 }
 find('inj-open').notes.transition='Replay the decision. Does a price summary need this file?';

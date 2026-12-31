@@ -11,9 +11,9 @@ One self-contained HTML lecture, with a general route and a CS 203 route. A synt
 
 | Route | Planned time | PDF |
 |---|---:|---|
-| [General](https://nipunbatra.github.io/ai-agents/) | 60 min | [73 pages](exports/ai-agents.pdf) |
+| [General](https://nipunbatra.github.io/ai-agents/) | 60 min | [68 pages](exports/ai-agents.pdf) |
 | [STT AI](https://nipunbatra.github.io/ai-agents/?course=stt) | 80 min | [87 pages](exports/ai-agents-stt.pdf) |
-| [Short](https://nipunbatra.github.io/ai-agents/?short) | 25 min | [27 pages](exports/ai-agents-short.pdf) |
+| [Short](https://nipunbatra.github.io/ai-agents/?short) | 25 min | [23 pages](exports/ai-agents-short.pdf) |
 | [Full reference](https://nipunbatra.github.io/ai-agents/?all) | Select individual examples | [All slides](exports/ai-agents-all.pdf) · [Every reveal](exports/ai-agents-builds.pdf) |
 
 Arrows step through builds. F presents, O opens the outline, N opens notes and R resets the current slide. Use Read for the completed slides. Read follows the selected route. Use `?all&reading` for the full reference.
@@ -22,7 +22,7 @@ Arrows step through builds. F presents, O opens the outline, N opens notes and R
 
 1. Compare pasting an error, uploading a copy and connecting a workspace. Select a mode and play the [illustrated sequences](exports/clips/). These are synthetic illustrations. The actual billing actions and token counts come from recorded model traces.
 2. Reproduce a multiplication, inspect the tool request and follow the agent through the billing fix. Ask what stops the loop and what proves success.
-3. Step through five rows of context. Double the triangle, vary the prompt size and compare with all seven recorded calls. Separate logical input, attention work, prefix reuse and billing.
+3. Compare the last input with the total across seven calls. One diagram shows why resending the history with equal additions gives quadratic growth. The STT AI edition retains the derivation and interactive calculator.
 4. Read a saved school discount. Inspect a partially completed file move. Compare invoices deterministically and review exceptions.
 5. Refuse an untrusted request. Inspect repeated trials, then decide whether to run a workflow, seek review or delegate.
 6. For CS 203, pause at the pair exercise. Compare twenty trial records, vary pricing and finish with the invoice lab. The trial data cover one bug. The six-case lab harness demonstrates how to broaden the benchmark.
@@ -51,7 +51,7 @@ node scripts/check-routes.mjs
 node scripts/check-offline.mjs
 ```
 
-FFmpeg is needed for the standalone GIF and MP4 files. The slides play GIFs on entry and use static results for reduced motion and PDF. Use Play and Result for playback. The first three clips also have four static checkpoints for discussing the editor and chat side by side. The notebook builder embeds data/traces and executes the CPU lab. It does not start a model. The legacy tool schema and request settings live in data/recorded-menu.json. Historical model rates are illustrative. See [sources](SOURCES.md) and [speaker notes](speaker-notes.md).
+The renderer captures the original layouts at 3× density (3456 × 1062). FFmpeg builds the GIF and MP4 independently from the lossless frames. The slides play GIFs on entry and use static results for reduced motion and PDF. Use Play and Result for playback. The first three clips also have four static checkpoints for discussing the editor and chat side by side. The notebook builder embeds data/traces and executes the CPU lab. It does not start a model. The legacy tool schema and request settings live in data/recorded-menu.json. Historical model rates are illustrative. See [sources](SOURCES.md) and [speaker notes](speaker-notes.md).
 
 Author shared slides in parts/ and teaching extensions in studio.js and studio.css. The latter selects route membership. Pacing lives in kit.js. Rebuild exports after changing content. The QR codes and Colab links target the public repository, so use the local files when reviewing unpublished changes.
 

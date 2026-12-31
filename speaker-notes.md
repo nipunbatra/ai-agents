@@ -613,7 +613,7 @@ Planned main route: 60 minutes, including student responses. Optional slides are
 - Ask: Does anything ever leave the conversation?
 - Expected: No. In our loop the list only grows: every request and every result is added and stays.
 
-**Build 4:** It goes on like this. Round 7 reads 1,655 tokens, and only 80 of them are new.
+**Build 4:** The last call took 1,655 input tokens. Across all seven calls, we sent 8,400 input tokens.
 
 - Ask: Which round added the most? Why?
 - Expected: The tallest dark piece: a long tool result, such as the test output or a whole file. Short results, such as the note after an edit, add almost nothing.
@@ -624,35 +624,22 @@ Planned main route: 60 minutes, including student responses. Optional slides are
 
 **Notebook:** Point at a bar: a panel shows the request our code sent in that round, laid out as JSON, scrolled to the two new messages. Next and Prev step through the rounds: each round keeps everything above and adds two messages at the end. The wheel scrolls it. “One line each” shows the whole list at a glance, “Full page” opens the request in a new tab (round.html), and a click on the first lines opens the tool menu. A click keeps the panel open; Escape or the cross closes it.
 
-**Transition:** Follow the recorded result on the next slide.
+**Transition:** Imagine adding one equal-sized block each round. How fast does the total grow?
 
 **Source:** Our recorded run of Part 1, 24 November 2026 (Gemma 4 (12B)). The dark piece of each bar also holds the model’s own request from the round before.
 
-## triangle: How often do we send the first block?
+## triangle: With n calls, total input grows as n²
 
-**Build 1:** A is the first request. How much will the next call include?
+**Build 1:** Each call resends the light blue blocks and adds one dark blue block of the same size.
 
-- Ask: What is new?
-- Expected: One block.
+- Ask: Why does block A appear in every column?
+- Expected: The program resends it on every call. Five calls send 1 + 2 + 3 + 4 + 5 = 15 blocks in total.
 
-**Build 2:** Send A again with new block B. Two requests have now carried three blocks.
+**Point here:** With equal additions, n calls send n(n+1)/2 blocks. This counts input tokens. Actual attention work and billing depend on caching and rates.
 
-- Ask: How many copies of A have we sent?
-- Expected: Two.
+**Transition:** We can count the blocks by doubling the triangle.
 
-**Build 3:** Add C. Three calls have carried six blocks. Predict the next two calls.
-
-- Ask: What is the total after four calls?
-- Expected: Ten blocks.
-
-**Build 4:** Read across for one input. Read down column A to see the same information sent five times.
-
-- Ask: How many times does block C appear?
-- Expected: Three times, in calls 3, 4 and 5.
-
-**Point here:** Read across for one input. Read down column A to see the same information sent five times.
-
-## proof: Two copies make a rectangle
+## proof: Two copies make a rectangle (optional)
 
 **Build 1:** With n rows, the rectangle is n + 1 blocks wide. Half its area counts our inputs.
 
@@ -661,7 +648,7 @@ Planned main route: 60 minutes, including student responses. Optional slides are
 
 **Point here:** With n rows, the rectangle is n + 1 blocks wide. Half its area counts our inputs.
 
-## growth: How quickly does the total grow?
+## growth: How quickly does the total grow? (optional)
 
 **Build 1:** Each call adds one block. At 100 tokens per block, 10 calls send 5,500 tokens and 20 send 21,000.
 
@@ -692,7 +679,7 @@ Planned main route: 60 minutes, including student responses. Optional slides are
 
 **Transition:** Here is the total from our run.
 
-## read-total: How much did it read in all?
+## read-total: How much did it read in all? (optional)
 
 **Build 1:** Before the final reply, the last input was 1,655 tokens long.
 
@@ -710,7 +697,7 @@ Planned main route: 60 minutes, including student responses. Optional slides are
 
 **Source:** Our recorded run of Part 1, 24 November 2026 (notebook 2.1). It wrote 221 tokens in the same seven rounds.
 
-## ledger: What does a token count tell us?
+## ledger: What does a token count tell us? (optional)
 
 **Build 1:** The context window limits one call. Total input adds up across calls, even when a prefix is cached.
 
@@ -730,7 +717,7 @@ Planned main route: 60 minutes, including student responses. Optional slides are
 
 **Point here:** The cubic example assumes fixed block size, dense attention and no prefix reuse. It is neither a runtime nor a pricing law.
 
-## context-short: Why keep the context short?
+## context-short: Why keep the context short? (optional)
 
 **Build 1:** What the model reads in a round is called its context. We try to keep it short.
 

@@ -1,8 +1,25 @@
 import {workflow} from './workflow.mjs';
 import puppeteer from 'puppeteer';
 import fs from 'node:fs';
-import {spawn,execFileSync} from 'node:child_process';
-import {once} from 'node:events';
+import {execFileSync} from 'node:child_process';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+
+// 1152 CSS pixels occupy 3456 device pixels on a full-screen 4K slide.
+// Rasterize the actual fonts and vectors at that density. Keep the GIF and
+// MP4 encoders independent so chroma subsampling never touches the GIF.
+const density=3, fps=10;
+function encode(dir,out){
+ const frames=['-framerate',String(fps),'-i',join(dir,'%03d.png')];
+ const palette=join(dir,'palette.png');
+ const run=(...args)=>execFileSync('ffmpeg',['-loglevel','error','-y',...frames,...args],{stdio:'inherit'});
+ // Two passes keep memory bounded even for 24-second full-density captures.
+ run('-filter_complex','[0:v]split[video][rgb];[rgb]palettegen=stats_mode=full[pal]',
+     '-map','[video]','-vcodec','libx264','-pix_fmt','yuv420p','-crf','12','-movflags','+faststart',out+'.mp4',
+     '-map','[pal]','-frames:v','1','-update','1',palette);
+ run('-i',palette,'-filter_complex','[0:v][1:v]paletteuse=dither=none:diff_mode=rectangle',
+     '-loop','0',out+'.gif');
+}
 const examples={
  manual:['Paste the evidence','What is wrong with this discount?', '₹500 less 10% gives ₹490.','Subtracting ₹10 gives ₹490. Multiply ₹500 by 0.90 to get ₹450.','Manual change','Apply the fix','4 tests passed'],
  upload:['Upload a copy','Can you fix the discount and run the tests?', 'shop.zip','I corrected the formula in the uploaded copy. All four tests pass.','Hosted copy','Download shop.zip','Local files unchanged'],
@@ -12,7 +29,7 @@ const examples={
 };
 const b=await puppeteer.launch({executablePath:process.env.PUPPETEER_EXECUTABLE_PATH,headless:true});
 try{
- const p=await b.newPage(); await p.setViewport({width:1152,height:354});
+ const p=await b.newPage(); await p.setViewport({width:1152,height:354,deviceScaleFactor:density});
  await p.setContent(`<meta charset="utf-8"><style>
  *{box-sizing:border-box}body{margin:0;background:#eef2fa;font:22px -apple-system,system-ui;color:#18233a;overflow:hidden}
  main{display:grid;grid-template-columns:740px 1fr;gap:14px;padding:2px;height:354px}
@@ -40,8 +57,8 @@ try{
  const html=await p.content();
  if(coding)await p.setContent('<main></main>');
  const out='exports/clips/'+key;
- const enc=spawn('ffmpeg',['-loglevel','error','-y','-f','image2pipe','-framerate','10','-i','-','-vcodec','libx264','-pix_fmt','yuv420p','-crf','15','-movflags','+faststart',out+'.mp4'],{stdio:['pipe','inherit','inherit']});
- const ended=once(enc,'exit');
+ const dir=fs.mkdtempSync(join(tmpdir(),'agents-frames-'));
+ try{
  let prior;
  for(let i=0;i<(coding?240:160);i++){
  if(coding)await p.evaluate(s=>{document.querySelector('main').innerHTML=s},workflow(key,i));else
@@ -66,13 +83,14 @@ try{
  <div class="bar" style="width:${100*i/159}%"></div></aside>
  <svg width="26" height="32" style="visibility:${done?"hidden":"visible"};left:${x+(u-x)*w}px;top:${y+(v-y)*w}px" viewBox="0 0 26 32"><path d="M2 2L3 26 10 20 15 30 20 27 15 18 24 17Z" stroke="white" stroke-width="2" fill="#162440"/></svg>`;
  },{i,key,info});
- const frame=i>(coding?221:139)?prior:await p.screenshot({type:'png'});prior=frame;
+ const frame=i>(coding?221:139)?prior:await p.screenshot({type:'png',optimizeForSpeed:true});prior=frame;
+ fs.writeFileSync(join(dir,String(i).padStart(3,'0')+'.png'),frame);
  if(coding&&[12,88,151,196].includes(i))fs.writeFileSync(out+'-'+[12,88,151,196].indexOf(i)+'.png',frame);
  if(i===(coding?228:148))fs.writeFileSync(out+'.png',frame);
- if(!enc.stdin.write(frame))await once(enc.stdin,'drain');
  }
- enc.stdin.end();if((await ended)[0])throw Error(key);
- execFileSync('ffmpeg',['-loglevel','error','-y','-i',out+'.mp4','-filter_complex','fps=10,scale=960:-2:flags=lanczos,split[a][b];[a]palettegen[c];[b][c]paletteuse=dither=bayer','-loop','0',out+'.gif']);
+ console.log(key,'captured');
+ encode(dir,out);
+ }finally{fs.rmSync(dir,{recursive:true,force:true})}
  if(coding)await p.setContent(html);console.log(key);
  }
 }finally{await b.close()}

@@ -47,9 +47,9 @@
       "minutes": 0
     }
   ],
-  "coreSlides": 73,
-  "optionalSlides": 52,
-  "totalStates": 203,
+  "coreSlides": 68,
+  "optionalSlides": 57,
+  "totalStates": 200,
   "slides": [
     {
       "id": "title",
@@ -373,10 +373,10 @@
     },
     {
       "id": "triangle",
-      "title": "How often do we send the first block?",
+      "title": "With n calls, total input grows as n²",
       "section": "engine",
       "chapter": "2.1 What the model reads",
-      "builds": 4,
+      "builds": 1,
       "optional": false
     },
     {
@@ -385,7 +385,7 @@
       "section": "engine",
       "chapter": "2.1 What the model reads",
       "builds": 1,
-      "optional": false
+      "optional": true
     },
     {
       "id": "growth",
@@ -393,7 +393,7 @@
       "section": "engine",
       "chapter": "2.1 What the model reads",
       "builds": 1,
-      "optional": false
+      "optional": true
     },
     {
       "id": "generalize",
@@ -417,7 +417,7 @@
       "section": "engine",
       "chapter": "2.1 What the model reads",
       "builds": 2,
-      "optional": false
+      "optional": true
     },
     {
       "id": "ledger",
@@ -425,7 +425,7 @@
       "section": "engine",
       "chapter": "2.1 What the model reads",
       "builds": 1,
-      "optional": false
+      "optional": true
     },
     {
       "id": "attention-math",
@@ -441,7 +441,7 @@
       "section": "engine",
       "chapter": "2.1 What the model reads",
       "builds": 1,
-      "optional": false
+      "optional": true
     },
     {
       "id": "logs",

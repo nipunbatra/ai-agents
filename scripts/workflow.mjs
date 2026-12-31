@@ -30,18 +30,18 @@ export function workflow(key,t){
  cursor=`<svg style="left:${Math.round(x+w*(u-x))}px;top:${Math.round(y+w*(v-y))}px" width="22" height="27" viewBox="0 0 26 32"><path d="M2 2L3 26 10 20 15 30 20 27 15 18 24 17Z" stroke="white" stroke-width="2" fill="#101826"/></svg>`}
  return `<style>
  *{box-sizing:border-box}body{margin:0;background:#edf1f7;font:19px -apple-system,system-ui;color:#15223a}main{display:block!important;padding:0!important;height:354px!important}
- .top{height:48px;display:flex;align-items:center;gap:14px;padding:0 15px;font-size:20px;font-weight:620}
+ .top{height:48px;display:flex;align-items:center;gap:14px;padding:0 15px;font-size:21px;font-weight:650}
  .top b{margin-left:auto;color:#17468d;background:#dae7ff;border-radius:7px;padding:4px 14px;font-size:17px}
  .wrap{display:grid;grid-template-columns:1fr 1fr;gap:12px;height:300px}
  .editor,.chat{border-radius:15px;position:relative;overflow:hidden}
  .editor{background:#111c31;color:#e6efff}
  .head{height:44px;display:flex;align-items:center;padding:0 18px;font-size:19px;font-weight:650;border-bottom:1px solid #8b99b655}
- .head span{margin-left:auto;font-size:15px;font-weight:550}
+ .head span{margin-left:auto;font-size:16px;font-weight:600}
  .editor .head{color:#9fd2ff;background:#1e2c45}
  .row,.term,.excerpt,.fix{font:18px/1.52 Menlo,monospace;white-space:nowrap}
- .row{line-height:30px;font-size:16.5px}.row i{display:inline-block;width:33px;text-align:right;margin-right:9px;font-style:normal;color:#97a8c4}
+ .row{line-height:30px;font-size:17.5px;letter-spacing:-.35px}.row i{display:inline-block;width:29px;text-align:right;margin-right:9px;font-style:normal;color:#97a8c4}
  .bad{background:#5d253b;color:#ffd1d6}.good{background:#124c49;color:#9ffce1}.selected{background:#245bb0;color:white}
- .term{position:absolute;bottom:0;width:100%;height:103px;padding:9px 18px;background:#0b1220;border-top:1px solid #40516b}
+ .term{font-size:19px;line-height:1.45;position:absolute;bottom:0;width:100%;height:103px;padding:9px 18px;background:#0b1220;border-top:1px solid #40516b}
  .ok{color:#7ceaca}.err{color:#ffa2a3}
  .chat{background:white;border:1px solid #d4ddea}
  .chat .head span{color:#546580}
@@ -49,11 +49,11 @@ export function workflow(key,t){
  .pick,.sent,.compose{margin:9px 13px 0;padding:9px 13px;border-radius:13px;font-size:18px;line-height:1.4;position:relative}
  .compose,.pick{border:2px solid #a0b6d3;box-shadow:0 4px 15px #122c5911}.compose{margin-top:96px;padding-bottom:30px}
  .pick{margin:48px auto;width:350px}.pick b{display:block;background:#e6f1ff;color:#20539d;padding:10px;margin-top:8px}
- .sent{background:#edf2f8}.excerpt{color:#194887;font-size:17px;margin-bottom:4px}
+ .sent{background:#edf2f8}.excerpt{color:#153d78;font-size:18px;margin-bottom:4px}
  .up{position:absolute;right:9px;bottom:5px;border-radius:50%;background:#172942;color:white;padding:0 7px}
  .response{margin:12px 17px;font-size:19px;line-height:1.3}
  .fix{background:#e4f6ef;color:#075747;font-size:18px;padding:6px 10px;margin-top:8px;border-radius:6px}
- .copy{text-align:right;color:#2057ae;font-size:16px;font-weight:600;margin:6px 10px}
+ .copy{text-align:right;color:#164c9d;font-size:17px;font-weight:600;margin:6px 10px}
  svg{position:absolute;filter:drop-shadow(0 1px 2px #15214366)}
  </style><div class="top">${instruction}<b>${cmd}</b></div>
  <div class="wrap"><div class="editor"><div class="head">▤ &nbsp; shop / billing.py ${changed&&t<saved?'●':''}<span>${changed?t<saved?'Unsaved':'Saved locally':'Original file'}</span></div>

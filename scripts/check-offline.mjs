@@ -8,7 +8,7 @@ p.on('pageerror',e=>{errors.push(e.message);console.log(e.message.slice(0,250))}
 p.on('requestfailed',r=>{if(!r.url().startsWith('blob:'))errors.push(r.url().slice(0,100))});
 await p.setViewport({width:1280,height:720});await p.setOfflineMode(true);
 const url=pathToFileURL('exports/ai-agents.html').href;
-for(const [route,n] of [['',73],['?course=stt',87],['?reading',73]]){
+for(const [route,n] of [['',68],['?course=stt',87],['?reading',68]]){
  await p.goto(url+route);await p.waitForFunction(()=>window.deckReady,{timeout:4500});
  const output=await p.evaluate(()=>[lecture.meta.kicker,lecture.slides.length,lecture.mathsErrors,[...document.images].filter(i=>!i.naturalWidth).length]);
  console.log(route,output);assert.equal(output[1],n);assert.equal(output[2].length+output[3],0);
@@ -16,10 +16,11 @@ for(const [route,n] of [['',73],['?course=stt',87],['?reading',73]]){
  for(const [id,k] of [['compare','manual'],['compare','upload'],['compare','connected'],['invoice-demo','invoice'],['deny','permission']]){
  await p.evaluate((id,k)=>{lecture.goTo(id);const box=document.querySelector('.current');(box.querySelector('[data-mode='+k+']')||box.querySelector('[data-step=play]')).click()},id,k);
  await p.waitForFunction(()=>{const x=document.querySelector('.current .playback');return x.src.startsWith('blob:')&&x.complete&&x.naturalWidth>0},{timeout:3000});
- const el=await p.$('.current .playback');const a=await el.screenshot();await new Promise(r=>setTimeout(r,600));const c=await el.screenshot();assert(!Buffer.from(a).equals(Buffer.from(c)));console.log(k,'animated');
+ const el=await p.$('.current .playback');assert.deepEqual(await el.evaluate(x=>[x.naturalWidth,x.naturalHeight]),[3456,1062]);
+ const a=await el.screenshot();await new Promise(r=>setTimeout(r,600));const c=await el.screenshot();assert(!Buffer.from(a).equals(Buffer.from(c)));console.log(k,'animated');
  if(id==='compare')for(let i=0;i<4;i++){
   await p.click('.current [data-still="'+i+'"]');
-  await p.waitForFunction(()=>{const im=document.querySelector('.current .playback');return im.src.startsWith('data:image/png')&&im.complete&&im.naturalWidth>0});
+  await p.waitForFunction(()=>{const im=document.querySelector('.current .playback');return im.src.startsWith('data:image/png')&&im.complete&&im.naturalWidth===3456&&im.naturalHeight===1062});
  }
  }
 }

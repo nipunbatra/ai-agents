@@ -81,7 +81,7 @@ css(`.p2-walk{display:grid;grid-template-columns:1fr 1.4fr;gap:30px;align-items:
  .reading .p2-why p,.reading .p2-run .it,.reading .p2-ask .req{font-size:18px}.reading .p2-why>div{min-height:0}}`);
 
 partBreak(2,'Inside one run',`The agent fixed the bug in ${word(A.rounds)} rounds. Now we open that run and look at what the model was given each time.`,
- ['What the model reads each round','Why we keep that short','The instructions we wrote','Notes that outlast a run'],
+ ['What the model reads each round','How total input grows','The instructions we wrote','Notes that outlast a run'],
  {img:'part-engine.jpg',alt:'Illustration: a small helper reading a paper scroll that grows longer at each step',nb:nb('part-2'),
   line:'Key question: what does the model read each round, and how does it remember anything?',
   ask:'Between two rounds, where does the model keep what it has found out so far?',
@@ -91,7 +91,7 @@ partBreak(2,'Inside one run',`The agent fixed the bug in ${word(A.rounds)} round
 
 // ---------------------------------------------------------------------------------------- 2.1 what the model reads
 chap('2.1','What the model reads');
-const added=RD.map((v,i)=>v-(RD[i-1]||0)),NEW=added.at(-1);
+const added=RD.map((v,i)=>v-(RD[i-1]||0));
 /** In words, what a tool call added to the conversation. */
 const result=s=>!s?'the result of its last request':isTest(s)?'the test output':s.name==='bash'?`what <span class="mono">${esc(s.args.command)}</span> printed`:
  s.name==='read_file'?`the text of <span class="mono">${esc(s.args.path)}</span>`:'a short note that the file was changed';
@@ -215,7 +215,7 @@ const result=s=>!s?'the result of its last request':isTest(s)?'the test output':
   lines:[`Round 1. The model reads our instructions, the tool menu and the request: ${big(RD[0])} tokens.`,
    `Round 2 reads all of that again, plus its own first request and ${result(S.find(s=>s.round===1))}.`,
    `Round 3 starts from the top once more. The new part is ${result(S.find(s=>s.round===2))}.`,
-   `It goes on like this. Round ${N} reads ${big(LAST)} tokens, and only ${big(NEW)} of them are new.`],
+   `The last call took ${big(LAST)} input tokens. Across all ${word(N)} calls, we sent ${big(TOTAL)} input tokens.`],
   ask:['What does the model have to work with in round 1?','Why does round 2 read the instructions again?','Does anything ever leave the conversation?',`Which round added the most? Why?`],
   expected:['Only text: our instructions, a description of each tool, and one sentence from us.',
    'The model keeps nothing between rounds. Each round is a new call, and our code sends the whole list of messages again.',
@@ -224,7 +224,7 @@ const result=s=>!s?'the result of its last request':isTest(s)?'the test output':
   point:'The conversation is the model’s only memory during a run, and it reads all of it again in every round.',
   misconception:'That the model remembers the earlier rounds. It does not: line 4 of the loop sends everything again, every time.',
   demo:'Point at a bar: a panel shows the request our code sent in that round, laid out as JSON, scrolled to the two new messages. Next and Prev step through the rounds: each round keeps everything above and adds two messages at the end. The wheel scrolls it. “One line each” shows the whole list at a glance, “Full page” opens the request in a new tab (round.html), and a click on the first lines opens the tool menu. A click keeps the panel open; Escape or the cross closes it.',
-  transition:'We can print these numbers ourselves. Over to the notebook.',
+  transition:'Imagine adding one equal-sized block each round. How fast does the total grow?',
   source:`Our recorded run of Part 1, ${T.date_text} (${esc(T.model)}). The dark piece of each bar also holds the model’s own request from the round before.`});
 }
 
