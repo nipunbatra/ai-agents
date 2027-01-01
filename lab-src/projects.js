@@ -110,7 +110,20 @@ export const starters = {
     name: 'Orbit counter',
     file: 'counter.js',
     summary: 'Debug a counter with three tests.',
-    prompts: ['Fix the failing test', 'Add a +10 button'],
+    labels: [
+      'Fix the failing test',
+      'Build a +10 button',
+      'Make the planet orbit',
+      'Make the stars twinkle',
+      'Give the planet a new gradient',
+    ],
+    prompts: [
+      'Fix the failing test',
+      'Build a button labelled "+10" that increases count by ten and calls update()',
+      'Make the planet spin around its orbit with transform-origin 40% 50%. Only add animation and transform-origin.',
+      'Make the stars on body::before fade in and out using opacity',
+      'Set the planet background to a linear gradient from orange to purple',
+    ],
     files: {
       'index.html': html('Orbit counter', counterBody, 'counter.js'),
       'style.css': orbit,
@@ -124,17 +137,18 @@ export const starters = {
         )
         .join('\n\n'),
     },
-    guide: {
-      old: 'count -= 2;',
-      next: 'count -= 1;',
-      task: 'Make the minus button subtract one and verify the tests.',
-    },
   },
   billing: {
     name: 'Stationery shop',
     file: 'billing.js',
     summary: 'Repair the percentage bug from the talk.',
-    prompts: ['Fix the discount calculation', 'Give the receipt a dark theme'],
+    prompts: [
+      'Fix the discount calculation',
+      'Make the total in output bigger and green',
+      'Show the savings next to the total',
+      'Add a 20% discount preset button',
+      'Give the receipt a dark theme',
+    ],
     files: {
       'index.html': html(
         'Stationery shop',
@@ -166,17 +180,180 @@ export const starters = {
         test('Half price', 'equal(discounted(80, 50), 40);'),
       ].join('\n\n'),
     },
-    guide: {
-      old: 'return subtotal - percent;',
-      next: 'return subtotal - subtotal * percent / 100;',
-      task: 'Fix the percentage discount and run the receipt tests.',
+  },
+  energy: {
+    name: 'Solar dashboard',
+    file: 'energy.js',
+    summary: 'Plot a week of solar data and check the average.',
+    prompts: [
+      'Fix the daily average',
+      'Set the .bar background to a purple gradient',
+      'Sort the bars by kWh, highest first, in energy.js',
+      'Highlight days above 6 kWh in orange in energy.js',
+      'Show the weekly total next to the average',
+    ],
+    files: {
+      'index.html': html(
+        'Solar dashboard',
+        `  <main>
+    <header>
+      <div><h1>Solar generation</h1><small>This week · sample data</small></div>
+      <output id="mean"></output>
+    </header>
+    <section id="chart" aria-label="Daily energy in kWh"></section>
+  </main>`,
+        'energy.js',
+      ),
+      'style.css': `body { margin: 0; font: 14px system-ui; color: #142c35; background: #effaf4; }
+main { width: min(86vw, 800px); margin: auto; }
+header { display: flex; justify-content: space-between; align-items: center; gap: 8px; height: 30vh; }
+h1 { font-size: clamp(16px, 4vw, 25px); margin: 0; letter-spacing: -.04em; }
+small { color: #4e7066; }
+output { color: #046553; font-size: clamp(13px, 2.8vw, 20px); font-weight: 700; }
+#chart {
+  height: 58vh; display: flex; gap: 3vw;
+  background: repeating-linear-gradient(to top,#cde3da 0 1px,transparent 1px 25%);
+}
+.day { display: flex; flex: 1; flex-direction: column; justify-content: end; align-items: center; }
+.bar { width: 90%; background: linear-gradient(#21baa2, #087968); border-radius: 5px 5px 0 0; }
+strong { margin-bottom: 2px; font-size: 12px; }
+span { position: absolute; top: 90vh; font-size: 12px; }`,
+      'energy.js': `const week = [4, 7, 5, 8, 3, 6, 9].map((kwh, i) => ({
+  label: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"][i],
+  kwh
+}));
+
+function average(values) {
+  if (!values.length) return 0;
+  const total = values.reduce((sum, n) => sum + n, 0);
+  return total; // TODO: Return total divided by values.length.
+}
+
+function draw() {
+  const days = week.slice();
+  const chart = document.querySelector("#chart");
+  chart.replaceChildren();
+  for (const day of days) {
+    const column = document.createElement("div");
+    column.className = "day";
+    const bar = document.createElement("div");
+    bar.className = "bar";
+    bar.style.height = day.kwh * 9 + "%";
+    const label = document.createElement("span");
+    label.textContent = day.label;
+    const value = document.createElement("strong");
+    value.textContent = day.kwh;
+    column.append(value, bar, label);
+    chart.append(column);
+  }
+  const mean = average(week.map(day => day.kwh));
+  document.querySelector("#mean").textContent = mean.toFixed(1) + " kWh/day";
+}
+draw();
+`,
+      'tests.js': [
+        test('Seven daily bars', 'equal(document.querySelectorAll(".bar").length, 7);'),
+        test('Average of 4, 5 and 9', 'equal(average([4, 5, 9]), 6);'),
+        test('No readings', 'equal(average([]), 0);'),
+      ].join('\n\n'),
+    },
+  },
+  quiz: {
+    name: 'Quick quiz',
+    file: 'quiz.js',
+    summary: 'Play a science quiz and debug the scoring.',
+    prompts: [
+      'Fix the quiz scoring',
+      'Make the question in h1 blue',
+      'Show a hint for each question in quiz.js',
+      'Give two points per right answer',
+      'Make the answer buttons pill shaped',
+    ],
+    files: {
+      'index.html': html(
+        'Quick quiz',
+        `  <main>
+    <header><span>SCIENCE QUIZ</span><output id="score"></output></header>
+    <h1 id="question"></h1>
+    <section id="answers"></section>
+    <p id="feedback" role="status"></p>
+  </main>`,
+        'quiz.js',
+      ),
+      'style.css': `body {
+  margin: 0; display: grid; place-items: center; min-height: 100vh;
+  background: #fff1d8; color: #341e40; font: 15px system-ui;
+}
+main { width: min(86vw, 620px); text-align: center; }
+header { display: flex; align-items: center; justify-content: space-between; font-weight: 750; }
+span { font-size: 12px; letter-spacing: .15em; color: #943d26; }
+output { background: #ffcf82; padding: .4em .9em; border-radius: 22px; }
+h1 { font-size: clamp(19px, 4.5vw, 34px); margin: 6vh 0; letter-spacing: -.035em; }
+section { display: flex; justify-content: center; gap: 1.5vw; flex-wrap: wrap; }
+button { border: none; border-radius: 8px; background: #4d3265; color: white; font: inherit; font-weight: 600; padding: .7em 1.1em; cursor: pointer; }
+button:hover { background: #834576; }
+p { margin: 4vh 0 0; min-height: 1.5em; font-size: 14px; }`,
+      'quiz.js': `const cards = [
+  { question: "Which planet is closest to the Sun?", options: ["Mars", "Venus", "Mercury"], correct: "Mercury", hint: "Also a metal" },
+  { question: "Which gas do plants absorb for photosynthesis?", options: ["Oxygen", "CO₂", "Helium"], correct: "CO₂", hint: "It contains carbon" },
+  { question: "How many hearts does an octopus have?", options: ["Three", "Four", "Eight"], correct: "Three", hint: "Fewer than four" }
+];
+const points = 1;
+function grade(choice, correct) {
+  return choice !== correct ? points : 0; // TODO: Return points if choice equals correct, otherwise 0.
+}
+let index = 0, score = 0;
+const promptEl = document.querySelector("#question");
+const answers = document.querySelector("#answers");
+const feedback = document.querySelector("#feedback");
+function render() {
+  document.querySelector("#score").textContent = score + " / " + cards.length * points;
+  const card = cards[index];
+  answers.replaceChildren();
+  if (!card) {
+    promptEl.textContent = "Round complete!";
+    const again = document.createElement("button");
+    again.textContent = "Play again";
+    again.onclick = () => { index = score = 0; feedback.textContent = ""; render(); };
+    answers.append(again);
+    return;
+  }
+  promptEl.textContent = card.question;
+  for (const choice of card.options) {
+    const button = document.createElement("button");
+    button.textContent = choice;
+    button.onclick = () => {
+      score += grade(choice, card.correct);
+      feedback.textContent = choice === card.correct ? "Correct!" : "Answer: " + card.correct;
+      index++;
+      render();
+    };
+    answers.append(button);
+  }
+}
+render();
+`,
+      'tests.js': [
+        test('A right answer earns points', 'equal(grade("Mars", "Mars"), points);'),
+        test('A wrong answer earns zero', 'equal(grade("Venus", "Mars"), 0);'),
+        test(
+          'Every question has a correct option',
+          'equal(cards.every(c => c.options.includes(c.correct)), true);',
+        ),
+      ].join('\n\n'),
     },
   },
   blank: {
     name: 'Blank project',
     file: 'index.html',
     summary: 'Start fresh with HTML, CSS and JavaScript.',
-    prompts: ['Build a digital clock', 'Create a tip calculator'],
+    prompts: [
+      'Build a digital clock',
+      'Create a tip calculator',
+      'Build a two-player scorekeeper',
+      'Make a colour mixer with RGB sliders',
+      'Create a flashcard game',
+    ],
     files: {
       'index.html': html('My project', '  <main>\n    <h1>Hello, world!</h1>\n  </main>', 'app.js'),
       'style.css': plain,

@@ -109,7 +109,9 @@ export function runTests(files) {
   return new Promise((resolve) => {
     const frame = document.createElement('iframe');
     frame.setAttribute('sandbox', 'allow-scripts');
-    frame.hidden = true;
+    frame.style.cssText =
+      'position:fixed;left:-200vw;top:0;width:640px;height:360px;visibility:hidden;pointer-events:none;border:0';
+    frame.inert = true;
     frame.title = 'Isolated test run';
     const end = (rows) => {
       clearTimeout(timer);
@@ -120,13 +122,11 @@ export function runTests(files) {
     function receive(e) {
       if (e.source !== frame.contentWindow || e.data?.kind !== 'tests' || !Array.isArray(e.data.rows)) return;
       end(
-        e.data.rows
-          .slice(0, 100)
-          .map((r) => ({
-            name: String(r?.name).slice(0, 180),
-            pass: r?.pass === true,
-            error: String(r?.error || '').slice(0, 500),
-          })),
+        e.data.rows.slice(0, 100).map((r) => ({
+          name: String(r?.name).slice(0, 180),
+          pass: r?.pass === true,
+          error: String(r?.error || '').slice(0, 500),
+        })),
       );
     }
     const timer = setTimeout(
@@ -142,3 +142,38 @@ export const describe = (rows) =>
   rows.length
     ? rows.map((r) => (r.pass ? 'PASS ' : 'FAIL ') + r.name + (r.error ? ' · ' + r.error : '')).join('\n')
     : 'No tests defined.';
+
+// Get concrete observations in a fresh sandbox without running the project's tests
+// or adding any code to the user's workspace.
+export async function inspectPreview(files) {
+  const inspect = `const elements = [...document.querySelectorAll("body, body *:not(script, style)")].slice(0, 25);
+    for (const el of elements) {
+      const style = getComputedStyle(el);
+      const selector = el.localName + (el.id ? "#" + el.id : "") + [...el.classList].map(c => "." + c).join("");
+      const text = el.childElementCount ? "" : el.textContent.trim().slice(0, 30);
+      let motion = "";
+      if (style.animationName !== "none") {
+        motion = " animation=" + style.animationName + " " + style.animationDuration;
+        const animation = el.getAnimations().find(a=>a.animationName===style.animationName);
+        const timing=animation?.effect?.getTiming();
+        if (timing && timing.duration > 0 && Number.isFinite(timing.duration)) {
+          animation.pause();
+          const centers = [0,.25,.5,.75].map(t=>{
+            animation.currentTime = timing.delay + timing.duration*t;
+            const r = el.getBoundingClientRect();
+            return [r.x + r.width/2, r.y + r.height/2];
+          });
+          const moved = centers.some(([x,y])=>Math.hypot(x-centers[0][0],y-centers[0][1])>1);
+          motion += moved ? " (center moves)" : " (center stays put)";
+        }
+      }
+      test(selector + motion + " " + text + " · " + style.color + " · " + style.display, () => true);
+      for (const pseudo of ["::before","::after"]) {
+        const part=getComputedStyle(el,pseudo);
+        if(part.animationName!=="none" && part.content!=="none")
+          test(selector+pseudo+" animation="+part.animationName+" "+part.animationDuration,()=>true);
+      }
+    }`;
+  const rows = await runTests({ ...files, 'tests.js': inspect });
+  return rows.map((r) => (r.pass ? r.name : r.name + ' · ' + r.error)).join('\n');
+}

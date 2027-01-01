@@ -1061,3 +1061,77 @@ dialog input[type='range'] {
     gap: 8px;
   }
 }
+
+.runtime {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 12px;
+}
+.runtime label {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  font-weight: 600;
+  font-size: 13px;
+}
+.runtime select {
+  width: 100%;
+  max-width: 100%;
+  background: #f7f7ff;
+  appearance: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 9px 5px;
+}
+.computeInfo {
+  margin-top: 9px;
+  min-height: 2.8em;
+}
+button.taskMenu {
+  color: var(--deep);
+  font-size: 0.86em;
+  border-radius: 7px;
+  padding: 0.5em 0.65em;
+  background: #f0efff;
+}
+button.suggest {
+  white-space: normal;
+  text-align: left;
+  justify-content: start;
+}
+.suggest svg {
+  flex-shrink: 0;
+}
+.welcome {
+  padding-top: clamp(1em, 5vh, 5em);
+}
+.live progress {
+  display: block;
+  width: 100%;
+  margin-top: 0.45em;
+  accent-color: var(--accent);
+  height: 5px;
+}
+.chat .paneHead > div {
+  gap: 0.1em;
+}
+.chat .paneHead {
+  padding: 0 0.9em;
+}
+@media (max-width: 1200px) {
+  .chat .paneHead .icon {
+    width: 2em;
+    height: 2em;
+  }
+  .chat .paneHead h2 {
+    gap: 0.25em;
+  }
+}
+@media (max-width: 420px) {
+  .runtime {
+    grid-template-columns: 1fr;
+  }
+  .runtime select {
+    font-size: 14px;
+  }
+}

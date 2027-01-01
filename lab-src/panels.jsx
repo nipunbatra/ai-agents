@@ -49,7 +49,7 @@ import {
   Menu,
 } from 'lucide';
 import { starters } from './projects.js';
-import { models, sizeText } from './model.js';
+import { models, sizeText, autoThreads, threadLimit, backendText } from './model.js';
 import { defaultSystem } from './agent.js';
 const icons = {
   ArrowRight,
@@ -193,7 +193,7 @@ export function ProjectPicker({ current, items, pick, create, remove, rename, cl
         ))}
       </div>
       <h3>New project</h3>
-      {['blank', 'orbit', 'billing'].map((k) => (
+      {['blank', 'orbit', 'billing', 'energy', 'quiz'].map((k) => (
         <button
           className={'starter ' + (template === k ? 'selected' : '')}
           key={k}
@@ -229,12 +229,51 @@ export function ProjectPicker({ current, items, pick, create, remove, rename, cl
   );
 }
 export function Models({ model, saved, load, remove, process, stop, error, close, release }) {
+  const [device, setDevice] = useState(model?.device || 'auto');
+  const [threads, setThreads] = useState(model?.requestedThreads || autoThreads());
+  const changed = model && (device !== model.device || threads !== model.requestedThreads);
   return (
     <Modal title="Local models" close={close}>
       <p className="sub">
-        Download once from Hugging Face. Inference uses your browser’s CPU. Your prompts and files stay on
-        this device.
+        Download once from Hugging Face. The model, prompts and project stay on this device.
       </p>
+      <div className="runtime">
+        <label>
+          Compute
+          <select value={device} onChange={(e) => setDevice(e.target.value)} disabled={!!process}>
+            <option value="auto">Auto · prefer WebGPU</option>
+            <option value="cpu">CPU only</option>
+          </select>
+        </label>
+        <label>
+          CPU threads
+          <select
+            value={threads}
+            onChange={(e) => setThreads(Number(e.target.value))}
+            disabled={!!process || threadLimit() === 1}
+          >
+            {Array.from({ length: threadLimit() }, (_, i) => (
+              <option key={i} value={i + 1}>
+                {i + 1}
+                {i + 1 === autoThreads() ? ' (auto)' : ''}
+              </option>
+            ))}
+          </select>
+        </label>
+      </div>
+      <small className="computeInfo">
+        {model
+          ? 'Active · ' +
+            backendText(model) +
+            (model.layers ? ' · ' + model.layers + ' GPU layers' : '') +
+            (changed ? ' · Reload the model to apply settings.' : '')
+          : device === 'auto'
+            ? 'Uses one hardware GPU when available. CPU threads apply to fallback.'
+            : 'Run on the CPU with the selected number of threads.'}
+        {threadLimit() === 1
+          ? ' This tab supports one CPU thread. Try reopening the lab in a standalone browser tab.'
+          : ''}
+      </small>
       {models.map((m) => {
         const cached = saved.includes(m.id),
           selected = model?.id === m.id,
@@ -261,7 +300,7 @@ export function Models({ model, saved, load, remove, process, stop, error, close
                 <button className="outline" onClick={stop}>
                   Cancel
                 </button>
-              ) : selected ? (
+              ) : selected && !changed ? (
                 <button className="outline" disabled={!!process} onClick={release}>
                   Unload
                 </button>
@@ -269,10 +308,10 @@ export function Models({ model, saved, load, remove, process, stop, error, close
                 <button
                   className={m.id === '0.5' ? 'primary' : 'outline'}
                   disabled={!!process}
-                  onClick={() => load(m)}
+                  onClick={() => load(m, device, threads)}
                 >
                   <I name={cached ? 'Play' : 'Download'} n={15} />
-                  {cached ? 'Load' : 'Download'}
+                  {selected ? 'Reload' : cached ? 'Load' : 'Download'}
                 </button>
               )}
               {cached && !selected && !working && (
@@ -320,6 +359,10 @@ export function SettingsPanel({ system, save, close }) {
         {[
           ['list_files', 'List files in this project'],
           ['read_file', 'Inspect a file'],
+          ['find_in_files', 'Find matching lines in this project'],
+          ['read_lines', 'Read a short section of a file'],
+          ['inspect_preview', 'Inspect the rendered page and CSS animations'],
+          ['patch_css', 'Append a small model-generated CSS change'],
           ['edit_file', 'Propose a replacement'],
           ['write_file', 'Create a project file'],
           ['run_tests', 'Run tests.js in a separate preview'],
@@ -405,6 +448,7 @@ export function Chat({
   undo,
   loading,
 }) {
+  const [showTasks, setShowTasks] = useState(false);
   const s = starters[project.key],
     scroll = useRef(),
     bottom = useRef();
@@ -413,14 +457,26 @@ export function Chat({
       if (!model) {
         setDraft(text);
         open('models');
-      } else onTask(text.trim(), false);
+      } else onTask(text.trim());
     }
   };
   useEffect(() => {
     let el = scroll.current;
     if (el) el.scrollTop = el.scrollHeight;
-  }, [entries.length, patch, progress?.label, logView]);
+  }, [entries.length, patch, progress?.label, !!progress?.raw, logView]);
   const detail = progress?.raw;
+  const pickTask = (text) => {
+    setDraft(text);
+    setShowTasks(false);
+    requestAnimationFrame(() => bottom.current?.focus());
+  };
+  const taskRows = s.prompts.map((text, i) => (
+    <button type="button" key={text} className="suggest" onClick={() => pickTask(text)}>
+      <I name={['Wrench', 'SquarePlus', 'Sparkles', 'Eye', 'CodeXml'][i]} />
+      {s.labels?.[i] || text}
+      <I name="ArrowRight" />
+    </button>
+  ));
   return (
     <section className="chat">
       <div className="paneHead">
@@ -429,11 +485,23 @@ export function Chat({
           Agent
         </h2>
         <div>
+          <button className="taskMenu" disabled={working} onClick={() => setShowTasks(true)}>
+            <I name="ListTree" n={16} />
+            Tasks
+          </button>
           {canUndo && <Icon name="Undo2" disabled={working} onClick={undo} label="Undo last agent run" />}
           <Icon name="Trash2" disabled={working} onClick={clear} label="Clear conversation" />
           <Icon name="Settings" disabled={working} label="Agent settings" onClick={() => open('settings')} />
         </div>
       </div>
+      {showTasks && (
+        <Modal title={s.name + ' · Tasks'} close={() => setShowTasks(false)}>
+          <p className="sub">
+            Choose a prompt, edit it and send it to your local model. Each run starts with your current files.
+          </p>
+          {taskRows}
+        </Modal>
+      )}
       <div className="chatbody" ref={scroll}>
         {!entries.length && !working ? (
           <section className="welcome">
@@ -443,38 +511,18 @@ export function Chat({
             </div>
             <h1>What should we build?</h1>
             <p>
-              {model
-                ? model.name + ' is ready on this device.'
-                : s.guide
-                  ? 'Choose a local model or try the guided demo.'
-                  : 'Choose a local model to start coding.'}
+              {model ? model.name + ' is ready on this device.' : 'Choose a local model, then try a task.'}
             </p>
             <div className="choices">
               <button className="outline" onClick={() => open('models')}>
                 <I name="Cpu" />
                 {model ? 'Switch model' : 'Choose model'}
               </button>
-              {s.guide && (
-                <button className="purple" disabled={loading} onClick={() => onTask(s.guide.task, true)}>
-                  <I name="Play" />
-                  Guided demo
-                </button>
-              )}
-            </div>
-            {s.prompts.map((text, i) => (
-              <button
-                key={text}
-                className="suggest"
-                onClick={() => {
-                  setDraft(text);
-                  bottom.current.focus();
-                }}
-              >
-                <I name={i ? 'SquarePlus' : 'Wrench'} />
-                {text}
-                <I name="ArrowRight" />
+              <button className="purple" onClick={() => setShowTasks(true)}>
+                <I name="ListTree" /> All 5 tasks
               </button>
-            ))}
+            </div>
+            {taskRows.slice(0, 3)}
           </section>
         ) : (
           <section className="messages" aria-live="polite">
@@ -502,7 +550,11 @@ export function Chat({
                 </b>
                 {progress.tokens > 0 && (
                   <small>
-                    {progress.tokens} in · {progress.count} generated
+                    {progress.count
+                      ? progress.tokens + ' in · ' + progress.count + ' generated'
+                      : 'Reading ' + progress.processed + ' / ' + progress.tokens + ' input tokens'}{' '}
+                    · {(progress.elapsed / 1000).toFixed(1)}s
+                    <progress aria-label="Input progress" value={progress.processed} max={progress.tokens} />
                   </small>
                 )}
                 {detail && <pre>{detail.slice(-420)}</pre>}
@@ -580,7 +632,7 @@ export function Chat({
         </form>
         <button className="device" onClick={() => open('models')}>
           <I name="Monitor" n={16} />
-          {model ? model.name + ' · Local' : 'Runs in this browser'}
+          {model ? model.name + ' · ' + backendText(model) : 'Runs in this browser'}
           {model && <I name="ChevronDown" n={14} />}
         </button>
       </div>

@@ -9,7 +9,7 @@ import { Chat, I, Icon, FileIcon, Models, ProjectPicker, Modal, SettingsPanel } 
 import Editor from './editor.jsx';
 import { task, defaultSystem } from './agent.js';
 import { makeProject, starters, fileNameOK } from './projects.js';
-import { cached, load, unload, forget } from './model.js';
+import { cached, load, unload, forget, backendText } from './model.js';
 import { preview, runTests } from './sandbox.js';
 
 const storageKey = 'agents.lab.v1';
@@ -214,7 +214,7 @@ function App() {
     select(list[0].name);
     notice('Imported. Review the code before running it.');
   }
-  async function choose(m) {
+  async function choose(m, device, threads) {
     if (working || download.current) return;
     const c = (download.current = new AbortController());
     setError('');
@@ -222,8 +222,14 @@ function App() {
     try {
       await unload();
       setModel(null);
-      await load(m, c.signal, (stage, bytes) => setProcess({ id: m.id, stage, bytes }));
-      setModel(m);
+      const runtime = await load(
+        m,
+        c.signal,
+        (stage, bytes) => setProcess({ id: m.id, stage, bytes }),
+        device,
+        threads,
+      );
+      setModel({ ...m, ...runtime });
       notice(m.name + ' is ready.');
       open((v) => (v === 'models' ? '' : v));
     } catch (e) {
@@ -258,8 +264,8 @@ function App() {
     controller.current?.abort();
     respond(false);
   }
-  async function onTask(goal, guided) {
-    if (process || agentBusy.current || (!guided && !model)) return;
+  async function onTask(goal) {
+    if (process || agentBusy.current || !model) return;
     const c = (controller.current = new AbortController());
     const snapshot = { files, active };
     let changed = false;
@@ -269,7 +275,7 @@ function App() {
     log({
       type: 'request',
       text: goal,
-      meta: guided ? 'Guided demo · scripted tools' : model.name + ' · Local',
+      meta: model.name + ' · ' + backendText(model),
     });
     const add = (e) => {
       stream(null);
@@ -280,7 +286,6 @@ function App() {
         project,
         system,
         mode,
-        guided,
         goal,
         signal: c.signal,
         log: add,
@@ -628,9 +633,9 @@ function App() {
           </label>
           <h3>How to try the lab</h3>
           <p className="sub">
-            Use the project menu to start fresh or open the shop from the talk. Select Guided demo for a
-            scripted repair, or download a local model and ask it to fix the failing test. Review the diff,
-            then check Tests and try the preview.
+            Choose a project, load a local model and open Tasks for five examples. Each prompt is editable.
+            Send one to watch the model choose tools and generate a change. Review the diff, then check Tests
+            and try the preview.
           </p>
           <p className="sub">
             Run refreshes index.html and runs tests.js separately. Use flat HTML, CSS and classic JavaScript
@@ -659,12 +664,33 @@ function App() {
     </div>
   );
 }
-createRoot(document.getElementById('root')).render(<App />);
-if (
-  'serviceWorker' in navigator &&
-  (location.protocol === 'https:' || location.search.includes('offline-test'))
-) {
-  navigator.serviceWorker
-    .register('./sw.js', { scope: './' })
-    .catch(() => console.warn('Offline shell unavailable'));
+async function start() {
+  // GitHub Pages cannot set COOP/COEP. The scoped service worker adds them
+  // on navigation. Reload at most once, before an editor or model is active.
+  if (
+    'serviceWorker' in navigator &&
+    (location.protocol === 'https:' || location.search.includes('offline-test'))
+  ) {
+    try {
+      const sw = navigator.serviceWorker;
+      const first = !sw.controller;
+      const install = async () => {
+        await sw.register('./sw.js', { scope: './', updateViaCache: 'none' });
+        if (first && !crossOriginIsolated) {
+          await sw.ready;
+          if (!sw.controller)
+            await new Promise((resolve) => sw.addEventListener('controllerchange', resolve, { once: true }));
+          return true;
+        }
+      };
+      if (await Promise.race([install(), new Promise((resolve) => setTimeout(() => resolve(false), 4500))])) {
+        location.reload();
+        return;
+      }
+    } catch {
+      console.warn('Using the online shell.');
+    }
+  }
+  createRoot(document.getElementById('root')).render(<App />);
 }
+start();

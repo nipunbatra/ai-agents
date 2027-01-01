@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { propose, apply, task } from './agent.js';
 import { starters, makeProject, fileNameOK } from './projects.js';
 import { models } from './model.js';
+import { readRange, search, cssContext } from './workshop.js';
 test('flat project paths and read-only agent tests', () => {
   for (const f of [
     '../../data',
@@ -43,7 +44,24 @@ test('four pinned model files across download sizes', () => {
   assert(models[0].size < 200e6);
   assert(models[1].size < 250e6);
 });
-test('an aborted guided review cannot commit', async () => {
+test('each project has five editable prompts and no scripted solutions', () => {
+  assert.equal(Object.keys(starters).length, 5);
+  for (const starter of Object.values(starters)) {
+    assert.equal(new Set(starter.prompts).size, 5);
+    assert.ok(starter.files[starter.file]);
+    assert.equal(starter.guide, undefined);
+  }
+});
+test('read and search only within the project', () => {
+  const files = { 'some file.js': 'a\nb\nc', 'theme.css': 'button { color: blue; }' };
+  assert.equal(readRange(files, 'some file.js 2-3'), '  2  b\n  3  c');
+  assert.throws(() => readRange(files, 'hidden.txt 1-5'));
+  assert.throws(() => readRange(files, 'some file.js 0-3'));
+  assert.equal(search(files, 'BLUE')[0], 'theme.css:1  button { color: blue; }');
+  assert.equal(cssContext(files['theme.css'], 'make the buttons bigger').focus, 'button');
+  assert.equal(cssContext(starters.orbit.files['style.css'], 'Animate body::before').focus, 'body::before');
+});
+test('an aborted model review cannot commit', async () => {
   const controller = new AbortController();
   let committed = false;
   await assert.rejects(
@@ -51,7 +69,7 @@ test('an aborted guided review cannot commit', async () => {
       project: makeProject('orbit'),
       signal: controller.signal,
       goal: 'Fix',
-      guided: true,
+      generate: async (label) => (label.includes('Choose the best tool') ? 'JS' : 'count -= 1;'),
       mode: 'review',
       log: () => {},
       progress: () => {},
@@ -67,4 +85,24 @@ test('an aborted guided review cannot commit', async () => {
     { name: 'AbortError' },
   );
   assert.equal(committed, false);
+});
+
+test('a motion request needs a real model to do any editing', async () => {
+  let changed = false;
+  await assert.rejects(
+    task({
+      project: makeProject('orbit'),
+      goal: 'make the planet spin around its orbit',
+      signal: new AbortController().signal,
+      log: () => {},
+      progress: () => {},
+      check: async () => [],
+      mode: 'auto',
+      commit: () => {
+        changed = true;
+      },
+    }),
+    /Choose a local model/,
+  );
+  assert.equal(changed, false);
 });

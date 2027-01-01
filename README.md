@@ -34,7 +34,7 @@ Arrows step through builds. F presents, O opens the outline, N opens notes and R
 
 ## Agent Lab in the browser
 
-[Open Agent Lab](https://nipunbatra.github.io/ai-agents/lab/) after the talk. The project menu offers a counter, the stationery shop and a blank HTML project. Guided demo uses a script and the real tools. For a model run choose Models, download Qwen 0.5B and send “Fix the failing test”. Review the proposed change, inspect the trace, then try the minus button. Undo restores the starting state.
+[Open Agent Lab](https://nipunbatra.github.io/ai-agents/lab/) after the talk. Load Qwen2.5 Coder 0.5B in **Models**, choose **Fix the failing test**, review the diff and try the minus button. Open **Tasks** for five prompts per project. Compare the same local model on WebGPU and CPU threads. The [demo guide](lab-src/README.md) covers motion, buttons, a shop, a solar dashboard, a quiz and building from scratch.
 
 The [implementation and teaching notes](lab-src/README.md) cover the four quantized model choices, local caching, test runner and browser limitations. The lab has its own static build. The standalone slide deck links to it.
 

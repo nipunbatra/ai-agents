@@ -13,6 +13,9 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class NoCache(SimpleHTTPRequestHandler):
     def end_headers(self):
+        if self.path.startswith('/lab/'):
+            self.send_header('Cross-Origin-Opener-Policy', 'same-origin')
+            self.send_header('Cross-Origin-Embedder-Policy', 'require-corp')
         self.send_header('Cache-Control', 'no-store')
         super().end_headers()
 

@@ -20,7 +20,7 @@ writeFileSync(
 <h1>Local models</h1>
 <p>Choose one model at a time. The browser downloads a four-bit GGUF file directly from Hugging Face. The model runs locally with <a href="https://github.com/ngxson/wllama">wllama</a> and WebAssembly. Your projects and prompts are not sent to a model server.</p>
 <ul>${models.map((m) => `<li><a href="${m.url.split('/resolve/')[0]}/tree/${m.rev}">${m.name} Instruct</a> · ${m.quant} · ${sizeText(m.size)}<small>${m.url.includes('bartowski') ? 'Hugging Face TB, quantized by bartowski' : 'Qwen Team'} · Apache 2.0</small></li>`).join('')}</ul>
-<h2>What to try</h2><p>Run the same task with different models. A smaller download saves bandwidth but may produce invalid code. For the two starter bugs, the lab passes a marked line and its TODO to the model. For other tasks the model selects an action from a menu and can inspect or rewrite files. The guided demo follows a fixed script and needs no download.</p>
+<h2>What to try</h2><p>Run the same task with different models. A smaller download saves bandwidth but may produce invalid code. Use Tasks to choose an editable prompt. The model selects a tool and writes its own edits. Expand the inference trace to inspect its input and output. The lab can narrow an edit to a marked line, a button or a CSS patch. Try the same request with WebGPU and CPU only, and compare the elapsed time.</p>
 <p>Start with trusted code. The preview and tests run in separate sandboxed frames. A passing test is evidence about that check only. A broken script can hang a tab. Use the export button to back up projects. Browser storage can be cleared or evicted.</p>
 <p><a href="licences.txt">Software licences</a> · <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a></p></html>`,
 );
@@ -41,7 +41,7 @@ const files=${JSON.stringify(assets)};
 const paths=new Set(files.map(p=>new URL(p,self.registration.scope).href));
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const store=await caches.open(key);
- await store.addAll(files.map(p=>new Request(p,{cache:'reload'})));
+ await store.addAll(files.filter(p=>!p.endsWith('.wasm')).map(p=>new Request(p,{cache:'reload'})));
  await self.skipWaiting();
 })()));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
@@ -54,6 +54,19 @@ self.addEventListener('fetch',event=>{
  if(url.origin!==location.origin)return;
  url.search='';
  const file=url.href===self.registration.scope?url.href+'index.html':url.href;
- if(paths.has(file))event.respondWith(caches.open(key).then(async c=>(await c.match(file))||fetch(event.request)));
+ if(!paths.has(file))return;
+ event.respondWith((async()=>{
+   const cache=await caches.open(key);
+   let response=await cache.match(file);
+   if(!response){
+     response=await fetch(event.request);
+     if(response.ok && file.endsWith('.wasm'))await cache.put(file,response.clone()).catch(()=>{});
+   }
+   if(event.request.mode!=='navigate')return response;
+   const headers=new Headers(response.headers);
+   headers.set('Cross-Origin-Opener-Policy','same-origin');
+   headers.set('Cross-Origin-Embedder-Policy','require-corp');
+   return new Response(response.body,{status:response.status,statusText:response.statusText,headers});
+ })());
 });`,
 );

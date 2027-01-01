@@ -1,1 +1,0 @@
-var e=new URL(`wllama-_zt-pXcw.wasm`,import.meta.url).href;export{e as default};
