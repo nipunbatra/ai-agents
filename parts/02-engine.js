@@ -80,14 +80,13 @@ css(`.p2-walk{display:grid;grid-template-columns:1fr 1.4fr;gap:30px;align-items:
 @media(max-width:760px){.reading .p2-walk,.reading .p2-walk.even,.reading .p2-why,.reading .p2-runs{grid-template-columns:minmax(0,1fr)}
  .reading .p2-why p,.reading .p2-run .it,.reading .p2-ask .req{font-size:18px}.reading .p2-why>div{min-height:0}}`);
 
-partBreak(2,'Inside one run',`The agent fixed the bug in ${word(A.rounds)} rounds. Now we open that run and look at what the model was given each time.`,
- ['What the model reads each round','How total input grows','The instructions we wrote','Notes that outlast a run'],
- {img:'part-engine.jpg',alt:'Illustration: a small helper reading a paper scroll that grows longer at each step',nb:nb('part-2'),
-  line:'Key question: what does the model read each round, and how does it remember anything?',
+partBreak(2,'Inside one run',{
+  nb:nb('part-2'),
+  line:'What does the model see on each call, and what does it remember?',
   ask:'Between two rounds, where does the model keep what it has found out so far?',
   expected:'Most will say “in the model”. It keeps nothing. Our code holds the conversation and sends all of it again each round.',
   point:'The model has no state of its own. Everything it knows about the task is in the text our code sends it.',
-  transition:'Start with what it reads.',source:'Illustration: generated (Gemini image model).'});
+  transition:'Start with what it reads.'});
 
 // ---------------------------------------------------------------------------------------- 2.1 what the model reads
 chap('2.1','What the model reads');

@@ -16,6 +16,8 @@ One self-contained HTML lecture, with a general route and a CS 203 route. A synt
 | [Short](https://nipunbatra.github.io/ai-agents/?short) | 25 min | [25 pages](exports/ai-agents-short.pdf) |
 | [Full reference](https://nipunbatra.github.io/ai-agents/?all) | Select individual examples | [All slides](exports/ai-agents-all.pdf) · [Every reveal](exports/ai-agents-builds.pdf) |
 
+Use the [agenda](https://nipunbatra.github.io/ai-agents/#route) or the labelled section map on a divider to jump to a part. A tick marks each earlier part. The bar at the top of teaching slides tracks progress through the selected edition, including the opening and wrap-up. The short talk skips the full-page dividers.
+
 Arrows step through builds. F presents, O opens the outline, N opens notes and R resets the current slide. Use Read for the completed slides. Read follows the selected route. Use `?all&reading` for the full reference.
 
 ## Teaching sequence

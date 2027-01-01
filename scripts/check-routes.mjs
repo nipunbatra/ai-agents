@@ -19,6 +19,23 @@ try{
    check(ids.includes('capstone')===location.search.includes('stt'),'STT scope');
    check(ids.every(id=>!id.startsWith('nb-')),'no mandatory lab');
    check(lecture.meta.sections.reduce((total,s)=>total+s.minutes,0)===lecture.meta.minutes,'planned timing');
+   const count=ids.includes('capstone')?5:4;
+   const covers=[...document.querySelectorAll('.chapter-cover')];
+   check(covers.length===(ids.includes('route')?count:0),'section count');
+   if(covers.length)check(q('#route .p0-route').children.length===count,'agenda length');
+   covers.forEach((el,i)=>{
+    const link=q('#route .p0-route').children[i];
+    check(link.hash==='#'+el.id&&el.querySelector('.part-art'),'agenda destination and illustration');
+    check(getComputedStyle(link).borderTopColor===getComputedStyle(el).backgroundColor,'matching section colours');
+    check(el.querySelector('.part-index').textContent==='Part '+(i+1)+' of '+count,'part number');
+    check(el.querySelectorAll('.act-strip .done').length===i&&el.querySelector('.act-strip [aria-current]').hash===link.hash,'map position');
+    check(el.querySelectorAll('.act-strip a').length===count,'map length');
+   });
+   const progress=[...document.querySelectorAll('.talk-progress')].map(el=>{
+    const marked=[...el.querySelectorAll('i')].reduce((sum,x)=>sum+Number(x.style.flexGrow)*parseFloat(x.firstChild.style.width)/100,0);
+    return Math.round(marked)===ids.indexOf(el.closest('.scene').id)+1;
+   });
+   check(progress.length+covers.length===ids.length&&progress.every(Boolean),'slide progress by selected route');
    const pos=ids.indexOf('permit');
    check(pos>=0&&ids.slice(pos,pos+3).join(' ')==='permit paper-prompt peer-review','permission and peer review examples');
    check(q('#paper-prompt').dataset.builds==='2'&&q('#paper-prompt .p4-extracted')&&q('#paper-prompt .prompt').textContent.includes('prompt injection'),'hidden prompt reveal');
@@ -42,7 +59,7 @@ try{
     check(!ids.some(id=>['stakes-map','early','evals','invoice-same-agent'].includes(id)),'removed comparisons');
     check(!lecture.slides.some(s=>s.section==='adopt'),'no separate Part 5');
     check(ids[pos+3]==='two-loops','peer review leads into wrap-up');
-    if(ids.includes('route'))check(q('#route .p0-route').children.length===4&&q('#part-4 .act-strip').children.length===4,'four-part outline');
+    if(ids.includes('route'))check(q('#part-4 .act-strip').children.length===4,'four-part outline');
     check(!['proof','growth','read-total','ledger','context-short'].some(id=>ids.includes(id)),'condensed section');
     if(ids.includes('reread'))check(ids[31]==='triangle'&&ids[32]==='instructions'&&q('#reread').textContent.includes('8,400'),'main sequence');
    }

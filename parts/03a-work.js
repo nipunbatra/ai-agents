@@ -81,15 +81,13 @@ css(`.p3a-q .req{font-size:32px;line-height:1.42;padding:24px 32px 26px;border-r
  .reading .p3a-orders table{font-size:15px;min-width:0}.reading .p3a-orders td,.reading .p3a-orders th{padding:6px}.reading .p3a-calls .tc code{font-size:14px}
  .reading .p3a-six code{font-size:15px}.reading .p3a-six p{font-size:16px}.reading .p3a-who{font-size:18px}.reading .p3a-jobs h3{font-size:20px}}`);
 
-partBreak(3,'The same agent, other jobs','We keep the same model, tools and loop. What changes when we give the agent a different job?',
- ['Tidy a messy folder','Recover from a failed move','Check invoices against orders',
-  detailed?'How much freedom each job should get':'Decide which cases need review'],
- {img:'part-work.jpg',alt:'Illustration: a small town with an office, a farm, a lab and a clinic, joined by thin lines to one small spark',nb:nb('part-3'),
-  line:'Key question: what else can the same four tools and loop do, and who checks the result?',
+partBreak(3,'The same agent, other jobs',{
+  nb:nb('part-3'),
+  line:'Can the tools that fixed our code also sort files and check invoices?',
   ask:'Which job in your week is mostly opening files, reading them and filing them?',
   expected:'Expense claims, supplier paperwork, a shared drive, a monthly report. Keep one in mind: the next two jobs are of that kind.',
   point:'The agent from Part 1 was not built for code. It can do any job that can be done by reading files, writing files and running commands.',
-  transition:'The first job is a folder nobody has sorted.',source:'Illustration: generated (Gemini image model).'});
+  transition:'The first job is a folder nobody has sorted.'});
 
 // ---------------------------------------------------------------------------------------- 3.1 tidy a messy folder
 chap('3.1','Tidy a folder');

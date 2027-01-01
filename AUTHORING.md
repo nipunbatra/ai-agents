@@ -40,9 +40,9 @@ to them by name. You may look at your own slide screenshots in `qa/parts/NN/` (s
 
 ## 3. The shape of a part
 
-1. `partBreak(k, title, lead, how, {line, ask, expected, transition, img, alt, nb})`: the aim in one sentence
-   (`line`), a one or two sentence `lead`, three or four steps `how`, and the part's illustration
-   (`img: 'part-what.jpg'`, already generated). Its id is `part-k`.
+1. Use `partBreak(k, title, {line, ask, expected, point, transition, nb})` to open a part. Its id is `part-k`.
+   Keep the title short and use one guiding question for `line`. The vector illustrations and progress bar are in
+   `sections.js`. The section colours live in `lecture.css`, and the labels in `kit.js` follow the selected edition.
 2. Content slides (`S_`, or `app()` in Part 3), with the ids in `plan/outline.md`. Before each group, name the chapter:
    `chap('2.1','A real run')`. The kicker shows it.
 3. `recap(k, did, next, {card, hi, ask, expected, point, transition})`: two or three lines of what the part did, beside

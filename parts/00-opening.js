@@ -32,8 +32,9 @@ css(`.p0-cover{display:grid;grid-template-columns:1fr 1.12fr;gap:40px;align-item
 .p0-watch .state-slot{align-items:center}.p0-watch .state-slot>div{display:flex;flex-direction:column;gap:16px}
 .reveal-hidden .p0-calls .tc{animation:none}
 .p0-route{display:grid;grid-template-columns:repeat(${PARTS.length},minmax(0,1fr));gap:14px}
-.p0-route>div{border:2px solid var(--line);border-top:6px solid var(--q);border-radius:16px;background:#fff;padding:22px 18px 18px;min-width:0;display:flex;flex-direction:column;gap:12px;min-height:250px}
-.p0-route b{font-size:16px;letter-spacing:1px;text-transform:uppercase;color:var(--q)}
+.p0-route>a{color:inherit;text-decoration:none;border:2px solid var(--line);border-top:6px solid var(--part);border-radius:16px;background:#fff;padding:22px 18px 18px;min-width:0;display:flex;flex-direction:column;gap:12px;min-height:250px}
+.p0-route>a:hover,.p0-route>a:focus-visible{border-color:var(--part)}
+.p0-route b{font-size:16px;letter-spacing:1px;text-transform:uppercase;color:var(--part)}
 .p0-route p{font-size:26px;line-height:1.25;font-weight:650;text-wrap:balance}.p0-route small{font-size:18px;color:var(--muted);margin-top:auto}
 .p0-nb{display:flex;align-items:center;gap:14px;font-size:24px;line-height:1.35;margin-top:26px;color:#374151}
 @media(max-width:760px){.reading .p0-cover,.reading .p0-route{grid-template-columns:minmax(0,1fr)}.reading .p0-cover h1{font-size:44px}.reading .p0-q .req{font-size:24px;padding:18px 20px}.reading .p0-calls .tc code{white-space:pre-wrap;font-size:14px}}`);
@@ -90,8 +91,8 @@ S_('watch','open',`${num(A.seconds,0)} s of model time, the tests pass`,{builds:
 const ICON=['spark','zap','building','alert','approve'];
 const mins=meta.sections.filter(s=>PARTS.some(pp=>pp[0]===s.id)).map(s=>s.minutes);
 S_('route','open','Today’s plan',{builds:1,nb:nb('part-0','▶ The notebook'),
- body:`<div class="p0-route">${PARTS.map(([,name],i)=>`<div>${iconHTML(ICON[i],COL.guess,40)}<b>Part ${i+1}</b><p>${name}</p><small>${mins[i]} minutes</small></div>`).join('')}</div>
-  <p class="p0-nb">${iconHTML('code',COL.target,30)}<span>Follow every step here. The optional lab lets you run the code yourself.</span></p>`,
+ body:`<div class="p0-route">${PARTS.map(([id,name],i)=>`<a href="#part-${i+1}" data-section="${id}">${iconHTML(ICON[i],'var(--part)',40)}<b>Part ${i+1}</b><p>${name}</p><small>${mins[i]} minutes</small></a>`).join('')}</div>
+  <p class="p0-nb">${iconHTML('code',COL.target,30)}<span>Select a part to jump ahead. The optional lab lets you run the code yourself.</span></p>`,
  lines:['We will predict the next action, inspect the result and decide what counts as success.'],
  ask:['Which part matters most for your work?'],
  expected:['Invite one example. Return to it at the end and ask what evidence would count as success.'],

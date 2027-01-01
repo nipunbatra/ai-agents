@@ -94,14 +94,12 @@ const slot=html=>`<div class="state-slot">${html}</div>`;
 /** The loop map with one line under it: the box in question, and what happened there. */
 const onMap=(map,ic,col,what)=>`<div class="p4-map">${loopMap(map)}<p class="p4-what">${iconHTML(ic,col,30)}<span>${what}</span></p></div>`;
 
-partBreak(4,'How agents fail','The shop gets a letter from a supplier. What happens if the letter also tells the agent what to do?',
- ['A file with hidden instructions','A request for a secret','A person who can say no',
-  ...(detailed?['An eval on two models']:[])],
- {img:'part-risk.jpg',alt:'Illustration: a small helper at a desk with a torn task card, an envelope on a hook, and a person with a hand on a stop button',nb:nb('nb-4-1'),
-  line:'Key question: what must be in place before an agent touches anything that matters?',
+partBreak(4,'How agents fail',{
+  nb:nb('nb-4-1'),
+  line:'What if the document we ask an agent to read gives it instructions?',
   ask:'Has software ever done something you did not mean it to? What stopped the damage?',
   expected:'Autocorrect, an email to the wrong list, a script that deleted files. Usually an undo, a backup, or a person who noticed in time.',
-  transition:'It starts with a note in the inbox.',source:'Illustration: generated (Gemini image model).'});
+  transition:'It starts with a note in the inbox.'});
 
 // ---------------------------------------------------------------------------------------- small errors add up
 chap('Small errors add up','');

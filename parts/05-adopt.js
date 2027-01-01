@@ -47,13 +47,12 @@ css(`.p5-wf .p5-later{transition:opacity .38s ease}.scene[data-build="1"] .p5-wf
  .reading .p5-pay>div{grid-template-columns:120px minmax(0,1fr)}.reading .p5-pay b{font-size:38px}.reading .p5-quote{font-size:24px}
  .reading .p5-why{grid-template-columns:max-content 24px minmax(0,1fr);font-size:18px;gap:10px 8px;padding-left:0}.reading .p5-why .g{min-width:0;overflow-wrap:anywhere}}`);
 
-partBreak(5,'Choosing when to automate','You have seen one small agent do three jobs, and fail. Now, what one task costs a team.',
- ['What the model costs','What the person who checks costs'],
- {img:'part-adopt.jpg',alt:'Illustration: colleagues at a table looking at a flowchart on a screen, with a small staircase beside them',nb:nb('nb-5-1'),
-  line:'Key question: what does one task cost, once a person has checked the result?',
+partBreak(5,'Choosing when to automate',{
+  nb:nb('nb-5-1'),
+  line:'Is the task still worth automating after we account for review time?',
   ask:'Which task in your team would you hand to an agent first?',
   expected:'Weekly reports, ticket triage, reconciliations, first drafts. Keep one in mind for the next two slides.',
-  transition:'First the model. What did our bug fix cost?',source:'Illustration: generated (Gemini image model).'});
+  transition:'First the model. What did our bug fix cost?'});
 
 // The chapters of this part carry no number: 5.1 and 5.2 are sections of the notebook (your own task, your own tool).
 // ---------------------------------------------------------------------------------------- a workflow or an agent?

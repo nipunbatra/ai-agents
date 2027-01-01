@@ -42,12 +42,11 @@ css(`.p1-two{display:grid;grid-template-columns:.9fr 1.1fr;gap:34px;align-items:
 .p1-edit .dif .dl.reveal-hidden{display:none}.p1-edit .dif .win-body{min-height:calc(6.2em + 30px)}
 @media(max-width:760px){.reading .p1-two,.reading .p1-tools,.reading .p1-checks>div,.reading .p1-walk{grid-template-columns:minmax(0,1fr)}.reading .p1-tools code{font-size:19px}.reading .p1-tools p,.reading .p1-said{font-size:18px}.reading .p1-alone .sa p{font-size:22px}.reading .p1-needs span{font-size:18px}}`);
 
-partBreak(1,'From a model to an agent','The opening run used an ordinary language model. Now we build what was around it.',
- ['What a model does on its own','A tool, and a request for it','Four tools and a loop','Our run, round by round'],
- {img:'part-what.jpg',alt:'Illustration: a small helper reaching for tools on a desk',nb:nb('nb-1-1'),
-  line:'What turns a model that only writes text into something that fixes code?',
+partBreak(1,'From a model to an agent',{
+  nb:nb('nb-1-1'),
+  line:'How can a model that writes text fix a bug in our code?',
   ask:'In your own words, what is an AI agent?',expected:'Answers vary: a bot that does tasks, an assistant that uses apps. Collect two or three; we sharpen them by the end of this part.',
-  transition:'Start with what a model is on its own.',source:'Illustration: generated (Gemini image model).'});
+  transition:'Start with what a model is on its own.'});
 
 // ---------------------------------------------------------------------------------------- 1.1 the model alone
 chap('1.1','The model on its own');

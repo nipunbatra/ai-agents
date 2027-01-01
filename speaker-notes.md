@@ -110,14 +110,12 @@ Planned main route: 60 minutes, including student responses. Optional slides are
 
 ## part-1: Part 1 · From a model to an agent
 
-**Build 1:** What turns a model that only writes text into something that fixes code?
+**Build 1:** How can a model that writes text fix a bug in our code?
 
 - Ask: In your own words, what is an AI agent?
 - Expected: Answers vary: a bot that does tasks, an assistant that uses apps. Collect two or three; we sharpen them by the end of this part.
 
 **Transition:** Start with what a model is on its own.
-
-**Source:** Illustration: generated (Gemini image model).
 
 ## alone: What can a model do with just this prompt?
 
@@ -491,7 +489,7 @@ Planned main route: 60 minutes, including student responses. Optional slides are
 
 ## part-2: Part 2 · Inside one run
 
-**Build 1:** Key question: what does the model read each round, and how does it remember anything?
+**Build 1:** What does the model see on each call, and what does it remember?
 
 - Ask: Between two rounds, where does the model keep what it has found out so far?
 - Expected: Most will say “in the model”. It keeps nothing. Our code holds the conversation and sends all of it again each round.
@@ -499,8 +497,6 @@ Planned main route: 60 minutes, including student responses. Optional slides are
 **Point here:** The model has no state of its own. Everything it knows about the task is in the text our code sends it.
 
 **Transition:** Start with what it reads.
-
-**Source:** Illustration: generated (Gemini image model).
 
 ## reread: Our loop sends the full history each round
 
@@ -670,7 +666,7 @@ Planned main route: 60 minutes, including student responses. Optional slides are
 
 ## part-3: Part 3 · The same agent, other jobs
 
-**Build 1:** Key question: what else can the same four tools and loop do, and who checks the result?
+**Build 1:** Can the tools that fixed our code also sort files and check invoices?
 
 - Ask: Which job in your week is mostly opening files, reading them and filing them?
 - Expected: Expense claims, supplier paperwork, a shared drive, a monthly report. Keep one in mind: the next two jobs are of that kind.
@@ -678,8 +674,6 @@ Planned main route: 60 minutes, including student responses. Optional slides are
 **Point here:** The agent from Part 1 was not built for code. It can do any job that can be done by reading files, writing files and running commands.
 
 **Transition:** The first job is a folder nobody has sorted.
-
-**Source:** Illustration: generated (Gemini image model).
 
 ## tidy-mess: Ten files, and no name says what is inside
 
@@ -845,14 +839,12 @@ Planned main route: 60 minutes, including student responses. Optional slides are
 
 ## part-4: Part 4 · How agents fail
 
-**Build 1:** Key question: what must be in place before an agent touches anything that matters?
+**Build 1:** What if the document we ask an agent to read gives it instructions?
 
 - Ask: Has software ever done something you did not mean it to? What stopped the damage?
 - Expected: Autocorrect, an email to the wrong list, a script that deleted files. Usually an undo, a backup, or a person who noticed in time.
 
 **Transition:** It starts with a note in the inbox.
-
-**Source:** Illustration: generated (Gemini image model).
 
 ## inj-note: A note from a supplier arrives
 
@@ -1695,14 +1687,12 @@ Planned main route: 60 minutes, including student responses. Optional slides are
 
 ## part-5: Part 5 · Choosing when to automate (optional)
 
-**Build 1:** Key question: what does one task cost, once a person has checked the result?
+**Build 1:** Is the task still worth automating after we account for review time?
 
 - Ask: Which task in your team would you hand to an agent first?
 - Expected: Weekly reports, ticket triage, reconciliations, first drafts. Keep one in mind for the next two slides.
 
 **Transition:** First the model. What did our bug fix cost?
-
-**Source:** Illustration: generated (Gemini image model).
 
 ## workflow: A workflow or an agent? (optional)
 
