@@ -11,9 +11,9 @@ One self-contained HTML lecture, with a general route and a CS 203 route. A synt
 
 | Route | Planned time | PDF |
 |---|---:|---|
-| [General](https://nipunbatra.github.io/ai-agents/) | 60 min | [63 pages](exports/ai-agents.pdf) |
-| [STT AI](https://nipunbatra.github.io/ai-agents/?course=stt) | 80 min | [92 pages](exports/ai-agents-stt.pdf) |
-| [Short](https://nipunbatra.github.io/ai-agents/?short) | 25 min | [25 pages](exports/ai-agents-short.pdf) |
+| [General](https://nipunbatra.github.io/ai-agents/) | 60 min | [60 pages](exports/ai-agents.pdf) |
+| [STT AI](https://nipunbatra.github.io/ai-agents/?course=stt) | 80 min | [88 pages](exports/ai-agents-stt.pdf) |
+| [Short](https://nipunbatra.github.io/ai-agents/?short) | 25 min | [22 pages](exports/ai-agents-short.pdf) |
 | [Full reference](https://nipunbatra.github.io/ai-agents/?all) | Select individual examples | [All slides](exports/ai-agents-all.pdf) · [Every reveal](exports/ai-agents-builds.pdf) |
 
 Use the [agenda](https://nipunbatra.github.io/ai-agents/#route) or the labelled section map on a divider to jump to a part. A tick marks each earlier part. The bar at the top of teaching slides tracks progress through the selected edition, including the opening and wrap-up. The short talk skips the full-page dividers.
@@ -28,7 +28,7 @@ Arrows step through builds. F presents, O opens the outline, N opens notes and R
 4. Read a saved school discount. Inspect a partially completed file move. Compare invoices deterministically and review exceptions.
 5. Refuse a request for the shop’s secret. [Reveal hidden text in a reconstructed PDF](https://nipunbatra.github.io/ai-agents/#paper-prompt) and distinguish a journal retraction from a conference’s desk rejection policy.
 6. In CS 203, compare twenty trial records, vary pricing and discuss the invoice lab. The trials cover one bug. The six-case lab shows how to broaden the benchmark.
-7. [Compare the two loops](https://nipunbatra.github.io/ai-agents/#two-loops), revisit the shop’s checks and ask the audience [who should approve a refund](https://nipunbatra.github.io/ai-agents/#takeaways). Pause for answers before revealing one possible design.
+7. [Revisit the agent loop](https://nipunbatra.github.io/ai-agents/#summary) and repeat the definition from Part 1. Leave the [lab links and QR codes](https://nipunbatra.github.io/ai-agents/#thanks) visible for questions.
 
 ## Optional lab
 

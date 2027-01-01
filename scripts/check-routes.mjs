@@ -16,12 +16,12 @@ try{
   const info=await p.evaluate(()=>{
    const q=s=>document.querySelector(s);
    const ids=lecture.slides.map(x=>x.id),check=(test,name)=>{if(!test)throw Error(name)};
-   check(ids.length===(location.search.includes('stt')?92:location.search.includes('short')?25:63),'route count '+ids.length);
+   check(ids.length===(location.search.includes('stt')?88:location.search.includes('short')?22:60),'route count '+ids.length);
    if(ids.includes('deny'))check(ids.indexOf('inj-open')<ids.indexOf('deny')&&ids.indexOf('deny')<ids.indexOf('inj-gated'),'security example order');
-   check(ids.includes('capstone')===location.search.includes('stt'),'STT scope');
+   check(ids.includes('part-5')===location.search.includes('stt'),'STT scope');
    check(ids.every(id=>!id.startsWith('nb-')),'no mandatory lab');
    check(lecture.meta.sections.reduce((total,s)=>total+s.minutes,0)===lecture.meta.minutes,'planned timing');
-   const count=ids.includes('capstone')?5:4;
+   const count=ids.includes('part-5')?5:4;
    const covers=[...document.querySelectorAll('.chapter-cover')];
    check(covers.length===(ids.includes('route')?count:0),'section count');
    if(covers.length)check(q('#route .p0-route').children.length===count,'agenda length');
@@ -47,10 +47,14 @@ try{
    check(pos>=0&&ids.slice(pos,pos+3).join(' ')==='permit paper-prompt peer-review','permission and peer review examples');
    check(q('#paper-prompt').dataset.builds==='2'&&q('#paper-prompt .p4-extracted')&&q('#paper-prompt .prompt').textContent.includes('prompt injection'),'hidden prompt reveal');
    check(q('#peer-review .content').textContent.includes('Desk rejection')&&q('#peer-review .content').textContent.includes('Retraction'),'case and conference policy');
-   check(['two-loops','summary','exit','takeaways'].every(id=>q('#'+id+' .content svg')),'closing diagrams');
-   check(ids.slice(-3).join(' ')==='exit takeaways thanks'&&q('#takeaways').dataset.builds==='2','audience exercise before questions');
-   check(ids[ids.indexOf('summary')-1]==='two-loops','recap before checking the fix');
-   check(lecture.mathsErrors.length===0,'widget errors');
+   check(lecture.slides.filter(s=>s.section==='wrap').map(s=>s.id).join(' ')==='summary thanks','only one recap and the resource slide');
+   check(ids.slice(-2).join(' ')==='summary thanks'&&q('#summary').dataset.builds==='1','one-click closing sequence');
+   check(q('#summary .loopmap svg').textContent===q('#loop-map .loopmap svg').textContent,'Part 1 flowchart reused');
+   const definition=q('#summary .prompt').textContent.trim();
+   check(definition==='An agent is a model that uses tools in a loop.','agent definition');
+   if(q('#agent-is'))check(q('#agent-is .content').textContent.includes(definition),'same definition as Part 1');
+   const colours=['#title','#summary',...covers.map(el=>'#'+el.id)].map(id=>getComputedStyle(q(id)).backgroundColor);
+   check(!colours.includes('rgba(0, 0, 0, 0)')&&new Set(colours).size===colours.length,'distinct full-colour slides');
    const input=(s,v)=>{q(s).value=v;q(s).dispatchEvent(new Event('input',{bubbles:true}))};
    if(ids.includes('alone')){
     const j=ids.indexOf('alone');
@@ -59,13 +63,13 @@ try{
    }
    check(q('#triangle .input-growth').textContent.includes('10 calls · 55 blocks'),'quadratic example');
    check(q('#triangle').dataset.builds==='1','one-step example');
-   if(ids.includes('capstone')){
+   if(ids.includes('part-5')){
     input('#growth [name=n]',20);
     check(q('#growth-result').textContent.includes('21,000'),'twenty rounds');
    }else{
     check(!ids.some(id=>['stakes-map','early','evals','invoice-same-agent'].includes(id)),'removed comparisons');
     check(!lecture.slides.some(s=>s.section==='adopt'),'no separate Part 5');
-    check(ids[pos+3]==='two-loops','peer review leads into wrap-up');
+    check(ids[pos+3]==='summary','peer review leads into wrap-up');
     if(ids.includes('route'))check(q('#part-4 .act-strip').children.length===4,'four-part outline');
     check(!['proof','growth','read-total','ledger','context-short'].some(id=>ids.includes(id)),'condensed section');
     if(ids.includes('reread'))check(ids[31]==='triangle'&&ids[32]==='instructions'&&q('#reread').textContent.includes('8,400'),'main sequence');

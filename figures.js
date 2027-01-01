@@ -139,7 +139,10 @@ export function loopFig({W=620,H=470,at={},tools=['search','database','mail','co
 // ---------------------------------------------------------------------------------------- the loop as a flowchart
 // Keep the same positions on the introductory, permission and closing slides.
 // Each arrow has a destination. Only the independent check uses green.
-export function loopMap({hi=[],guards=false}={}){
+export function loopMap({hi=[],guards=false,onDark=false}={}){
+ // Preserve the graph and node labels on the coloured recap. Only the contrast changes.
+ const edge=onDark?'#f0f9ff':'#48566b',caption=onDark?'#fff':DARK;
+ const repeat=onDark?'#98eff1':COL.data,limit=onDark?'#ffdea0':COL.loss;
  const active=[hi].flat();
  const text=(x,y,t,c=COL.ink,size=24,weight=650)=>label(x,y,t,{fill:c,size,weight,anchor:'middle'});
  const step=(id,x,y,w,h,c,a,b)=>{
@@ -148,7 +151,7 @@ export function loopMap({hi=[],guards=false}={}){
   return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="15" fill="${focus?c+'14':'#fff'}" stroke="${c}" stroke-width="${focus?5:2.6}"/>`+
    text(cx,cy-6,a,c,24,730)+text(cx,cy+24,b,COL.ink,21,520);
  };
- const link=(x,y,u,v,c='#48566b')=>arrow(x,y,u,v,{stroke:c,w:3.4,head:13});
+ const link=(x,y,u,v,c=edge)=>arrow(x,y,u,v,{stroke:c,w:3.4,head:13});
  const focus=active.includes('ask');
  let g=step('goal',8,47,180,94,COL.amber,'Set a goal','Fix the tests')+
   step('model',247,47,239,94,COL.guess,'Call the model','Send the history')+
@@ -159,11 +162,11 @@ export function loopMap({hi=[],guards=false}={}){
   step('tool',546,263,296,102,COL.target,guards?'Check permission':'Handle the request',guards?'Run or refuse the call':'Run if allowed')+
   step('result',247,263,239,102,COL.data,'Append result','Output or refusal')+
   step('limit',8,263,180,102,COL.loss,'Stop','Report the limit');
- g+=link(192,94,242,94)+link(490,94,552,94)+link(834,94,907,94)+text(870,78,'No',DARK,22)+
-  link(694,179,694,257)+text(727,223,'Yes',DARK,22)+link(541,314,491,314)+
-  link(366,258,366,147,COL.data)+text(433,211,'Repeat',COL.data,21)+
-  link(242,314,193,314,COL.loss)+text(215,246,'At round limit',COL.loss,20)+
-  link(1028,146,1028,257)+text(1080,210,'Verify',DARK,21);
+ g+=link(192,94,242,94)+link(490,94,552,94)+link(834,94,907,94)+text(870,78,'No',caption,22)+
+  link(694,179,694,257)+text(727,223,'Yes',caption,22)+link(541,314,491,314)+
+  link(366,258,366,147,repeat)+text(433,211,'Repeat',repeat,21)+
+  link(242,314,193,314,limit)+text(215,246,'At round limit',limit,20)+
+  link(1028,146,1028,257)+text(1080,210,'Verify',caption,21);
  return fig(1152,387,g,'Give the model a goal. No tool request ends the loop. Check the work independently. For a tool request, check permission, add the result or refusal, then repeat unless the round limit was reached.','loopmap');
 }
 

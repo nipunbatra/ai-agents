@@ -24,7 +24,7 @@ Planned main route: 60 minutes, including student responses. Optional slides are
 
 **Transition:** Start with a real problem.
 
-**Source:** The terminal replays our recorded run (Gemma 4 (12B), 24 November 2026). Slides and notebook: github.com/nipunbatra/ai-agents
+**Source:** Recorded with Gemma 4 (12B) · 24 November 2026 · github.com/nipunbatra/ai-agents
 
 ## broken: A small project, and two failing tests
 
@@ -966,74 +966,29 @@ Planned main route: 60 minutes, including student responses. Optional slides are
 
 **Common misconception:** That CVPR handled the published article. The journal and conference examples are separate.
 
-**Transition:** Both the letter and the paper tried to influence a model. What changes when it can also act?
+**Transition:** Let’s follow the billing example once around the agent loop.
 
 **Source:** Retraction reported by Retraction Watch, 19 Nov 2026 · CVPR 2027 reviewer guidelines and author guidelines
 
-## two-loops: How does a model go from words to actions?
+## summary: The agent loop
 
-**Build 1:** The model writes a request one token at a time. The program decides whether to act on it.
+**Build 1:** An agent is a model that uses tools in a loop.
 
-- Ask: What comes back to the model in each loop?
-- Expected: A new token extends the text. A tool result or refusal gives the next model call new information.
+- Ask: What gets sent back to the model when a tool finishes?
+- Expected: The program adds the result or refusal to the history. The model can then ask for another tool or reply.
 
-**Point here:** Each model call can generate many tokens. When a program resends the full history with equal additions, total input across calls grows quadratically.
+**Point here:** Trace the billing example once around the loop. The test failure guided the edit. The next test run supplied evidence for the final reply.
 
-**Transition:** If the program allows an edit and the model stops asking for tools, how do we know the fix worked?
-
-## summary: Who decides whether the job is done?
-
-**Build 1:** The program checks each request. The next model call sees the history plus the result or refusal.
-
-- Ask: What if the model edits the expected answer instead of the discount?
-- Expected: Protect the test file and return a refusal. The model can try a different edit within the round limit.
-
-**Build 2:** A final reply ends the loop. The diff and the original tests tell us whether to accept the fix.
-
-- Ask: Would you accept a confident reply without a diff?
-- Expected: Inspect the changed files, rerun the original tests and check a fresh example.
-
-**Point here:** The program controls permission. An independent check tells us whether the outcome meets the goal. A round limit can also stop the run.
-
-**Transition:** What would count as evidence for the other two jobs?
-
-## exit: Same loop, different permissions and checks
-
-**Build 1:** We let the agent flag an invoice mismatch. Who should decide whether money changes hands?
-
-- Ask: Which step would you still want to approve yourself?
-- Expected: For invoices, use code to compare values and let the agent explain the mismatches. Keep the payment decision with a person.
-
-**Point here:** These are recommended limits for the three jobs. The examples used a controlled workspace with synthetic files.
-
-**Transition:** Let’s apply those same checks to a customer who wants a refund.
-
-## takeaways: Three questions before you delegate a task
-
-**Build 1:** A customer asks for a refund. What would you let an agent do before you step in?
-
-- Ask: Would this email alone justify sending money?
-- Expected: No. Treat the email as a claim to investigate. Check the order and payment records before deciding anything.
-
-**Build 2:** For your first task, set the access limits and decide how to check the result before you run the agent.
-
-- Ask: What if one charge is still pending?
-- Expected: Check whether both payments actually settled. If the records are ambiguous, stop and ask a person to investigate.
-
-**Point here:** Choose a narrow first task. Limit access to relevant records and put a person in charge of consequential actions.
-
-**Transition:** Think of a task from your own week. Where would you want the agent to stop?
-
-**Source:** Illustrative scenario · synthetic customer message
+**Transition:** Follow the recorded result on the next slide.
 
 ## thanks: Thank you. Questions?
 
-**Build 1:** Run Setup and sections 1.5 to 1.7. Which tests fail when the agent says “done” too soon?
+**Build 1:** To try the billing example, open the notebook and run Setup and sections 1.5 to 1.7.
 
-- Ask: If the agent stopped before editing the billing rule, how would you find out?
-- Expected: The discounted orders fail, including the full discount case. The last assertion in section 1.7 tries a policy that immediately says “done” and checks that the verifier catches it.
+- Ask: What questions would you like to discuss?
+- Expected: Leave the links and QR codes visible while answering questions.
 
-**Point here:** The default lab uses a replay and an in-memory shop. Leave it on replay to practise without an API key. Invite questions and leave the links on screen.
+**Point here:** The default lab uses a replay and an in-memory shop. The final assertion in section 1.7 shows how the tests catch an early reply.
 
 **Source:** Code and data · github.com/nipunbatra/ai-agents &nbsp; · &nbsp; Photo · Sustainability Lab, February 2026
 
@@ -1845,36 +1800,6 @@ Planned main route: 60 minutes, including student responses. Optional slides are
 **Point here:** Every decision of this part lands on the agent card: the model, the guardrails and the person.
 
 **Transition:** To close: the talk in one slide.
-
-## capstone: Where did we use the rest of STT AI? (optional)
-
-**Build 1:** Lab · submit an invoice report, a failure trace and independent checks.
-
-- Ask: What extra tool should your agent have?
-- Expected: Propose the smallest useful function, its inputs, permission and verifier.
-
-**Point here:** Lab · submit an invoice report, a failure trace and independent checks.
-
-## monday: Three things to try on Monday (optional)
-
-**Build 1:** Run the offline lab. The reference traces are embedded.
-
-- Ask: Who has a laptop open? Scan the code and run the first cell now.
-- Expected: A few will open it. Promise help after the session.
-
-**Build 2:** Adapt the invoice challenge to a synthetic example from your own work.
-
-- Ask: Which task from your week would you type in?
-- Expected: Reconciliations, weekly reports, sorting a shared folder, checking one document against another.
-
-**Build 3:** But before you run it, write down how you will check the result. Those checks are your first evals.
-
-- Ask: For that task, what would a correct result look like?
-- Expected: A total that matches, a test that passes, a list with nothing missing. If nobody can say, the task is not ready for an agent.
-
-**Point here:** Three next steps, none of which needs a budget: run the notebook, give the agent your own task, and write the checks first.
-
-**Transition:** Thank you.
 
 ## glossary: Glossary: the agent (optional)
 

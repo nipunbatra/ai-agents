@@ -7,5 +7,10 @@ const one=new URLSearchParams(location.search).get('part');
 if(one&&!FILES.some(f=>f.startsWith(one+'-')))throw new Error('No part '+one);
 for(const f of FILES)if(!one||f.startsWith(one+'-'))await import(`./parts/${f}.js`);
 const studio=one?null:await import('./studio.js');
+// Links to the former wrap-up exercises open the single recap in every edition.
+function redirectWrap(){
+ if(/^#(?:two-loops|exit|takeaways|capstone|monday)(?:\/\d+)?$/.test(location.hash))history.replaceState(null,'','#summary');
+}
+if(!one){redirectWrap();addEventListener('hashchange',redirectWrap);}
 export {meta,slides};
 export const mount=(stage,ctx)=>{mountProgress(stage,slides,PARTS,meta);mountWidgets(stage,ctx,{});studio?.bind(stage,ctx)};

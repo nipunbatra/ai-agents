@@ -18,10 +18,29 @@ export function failRows(s,{at=0,cmd=s.args.command}={}){
  return rows.length?[{cmd,at},...rows,base.at(-1)]:[{cmd,at},...base.slice(1)];
 }
 
-css(`.p0-cover{display:grid;grid-template-columns:1fr 1.12fr;gap:40px;align-items:center}
-.p0-cover h1{font-size:76px;line-height:1;letter-spacing:-2.6px;margin-bottom:16px}
-.p0-cover .sub{font-size:30px;line-height:1.3;color:var(--q);text-wrap:balance}.p0-cover .term .out.dim{opacity:.9}.p0-cover .who{font-size:21px;color:var(--muted);margin-top:30px;line-height:1.5}
-.scene#title>header h2{display:none}
+css(`.p0-cover{display:grid;grid-template-columns:1fr 1.13fr;gap:44px;align-items:center}
+.p0-cover h1{font-size:102px;font-weight:700;letter-spacing:-4px;line-height:1.04;margin-bottom:24px}
+.p0-cover .sub{font-size:35px;font-weight:550;line-height:1.25;color:#ffe589;text-wrap:balance}
+.p0-cover .who{font-size:27px;font-weight:630;margin-top:48px;line-height:1.3}
+.p0-cover .who small{display:block;font-size:21px;font-weight:500;color:#e4e8ff;margin-top:5px}
+.p0-cover .term{border:2px solid #a5b5ff;box-shadow:9px 10px 0 #141769}
+.p0-cover .term .out.dim{color:#bfcae0}
+.p0-cover .win-bar{padding:14px 18px}
+.p0-cover .term.win.s .win-body{padding:18px 21px 20px;font-size:19px}
+.p0-terminal{position:relative;min-width:0}
+.p0-terminal>svg{position:absolute;top:-62px;right:12px;width:94px}
+@media screen and (max-width:1080px){
+ .reading .p0-cover h1{font-size:68px}
+ .reading .p0-cover .sub{font-size:27px}
+ .reading .p0-cover .term.win.s .win-body{font-size:15px}
+}
+@media screen and (max-width:760px){
+ .reading .p0-cover .who{margin-top:23px;font-size:23px}
+ .reading .p0-cover .who small{font-size:18px}
+ .reading .p0-cover .sub{font-size:22px}
+ .reading .p0-terminal>svg{display:none}
+ .reading .p0-cover .term.win.s .win-body{padding:12px;font-size:14px}
+}
 .p0-broken{align-items:stretch}.p0-broken .win{flex:1;display:flex;flex-direction:column}.p0-broken .win-body{flex:1}
 .p0-q{display:flex;justify-content:center}
 .p0-q .req{width:fit-content;max-width:900px;font-size:46px;line-height:1.25;padding:34px 44px 38px;border-radius:30px 30px 30px 8px;gap:18px;text-wrap:balance}.p0-q .req b{font-size:17px;margin-bottom:8px}.p0-q .req>svg{width:34px;height:34px;margin-top:0}
@@ -44,14 +63,17 @@ const replay=[{cmd:'python -m pytest -q'},{out:testRows(fail).at(-1).out,kind:'b
  ...A.steps.map(s=>({out:'  → '+callText(s.name,s.args,34),kind:'dim'})),{out:testRows(pass).at(-1).out,kind:'ok'}];
 S_('title','open',meta.title,{builds:1,
  body:`<div class="p0-cover"><div><h1>${meta.title}</h1><p class="sub">${meta.subtitle}</p>
-  <p class="who">Nipun Batra · IIT Gandhinagar<br>${meta.kicker.includes("203")?meta.series:"Language models that use tools in a loop"}</p></div>
-  ${term(replay,{title:'a real run, replayed',size:'s'})}</div>`,
+  <p class="who">Nipun Batra<small>${meta.kicker.includes("203")?meta.series:"nipunbatra.github.io/ai-agents"}</small></p></div>
+  <div class="p0-terminal"><svg viewBox="0 0 94 62" aria-hidden="true">
+   <path fill="#ffe589" d="M58 0Q60 27 87 29Q60 31 58 58Q56 31 29 29Q56 27 58 0"/>
+   <path fill="#82efd3" d="M17 19Q18 35 34 36Q18 37 17 53Q16 37 0 36Q16 35 17 19"/></svg>
+   ${term(replay,{title:'Recorded billing fix',size:'s'})}</div></div>`,
  lines:['What would you let a model do on your computer to fix these tests?'],
  ask:['Who here has used ChatGPT, Gemini or Claude this week? Who has let one of them finish a whole task for them?'],
  expected:['Most hands go up for the first question and few for the second. That gap is what today is about.'],
  point:'Follow one recorded repair from the failing tests through an independent check.',
  transition:'Start with a real problem.',
- source:`The terminal replays our recorded run (${esc(T.model)}, ${T.date_text}). Slides and notebook: github.com/nipunbatra/ai-agents`});
+ source:`Recorded with ${esc(T.model)} · ${T.date_text} · github.com/nipunbatra/ai-agents`});
 
 // ---------------------------------------------------------------------------------------- a real problem
 S_('broken','open','A small project, and two failing tests',{builds:2,

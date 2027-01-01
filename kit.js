@@ -71,6 +71,7 @@ export const ps=s=>`<p class="small">${s}</p>`;
 export const small=s=>`<p class="caption">${s}</p>`;
 /** Colour a word by its role: a person (amber), the model (purple), tools and the world (teal), risk (red), a checked result (green). */
 export const kY=s=>`<span class="kY">${s}</span>`,kA=s=>`<span class="kA">${s}</span>`,kT=s=>`<span class="kT">${s}</span>`,kR=s=>`<span class="kR">${s}</span>`,kG=s=>`<span class="kG">${s}</span>`;
+export const agentDefinition=`An agent is a ${kA('model')} that uses ${kT('tools')} in a ${kY('loop')}.`;
 /** Code that appears a line per click: rows of [build, line]; build 0 shows the line from the start. */
 export const codeSteps=rows=>`<pre class="code code-steps"><code>${rows.map(([b,l])=>`<span class="cl"${b?` data-at="${b}"`:''}>${highlight(l)||' '}</span>`).join('')}</code></pre>`;
 export const takeaway=s=>`<div class="takeaway"><b>Takeaway.</b> ${s}</div>`;

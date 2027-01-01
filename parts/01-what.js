@@ -3,7 +3,7 @@
 // then our recorded run round by round on the terminal, editor and diff screens, and a check of its work.
 // Each "In the notebook" slide is a live run; the slide after it shows the recorded run (data/traces.json).
 import {S_,ps,small,request,at,only,data,need,css,esc,word,Word,num,big,kY,kA,kT,kR,kG,
- fig,label,arrow,path,gat,gonly,COL,MUTED,icon,iconHTML,chip,loopMap,agentCard,nb,nbRun,partBreak,recap,chap,
+ fig,label,arrow,path,gat,gonly,COL,MUTED,icon,iconHTML,chip,loopMap,agentDefinition,agentCard,nb,nbRun,partBreak,recap,chap,
  editor,term,diff,tree,toolCall,toolBack,says,statement,loopStrip,callText,tailLines,isTest,bashRows,testRows,firstSentence} from '../kit.js';
 import {PROJECT,failRows} from './00-opening.js';
 
@@ -403,7 +403,7 @@ S_('same-model','what','The same model, two outcomes',{builds:1,
  source:`Both runs are real (${esc(T.model)}, ${T.date_text}, notebook 1.1 and 1.6).`});
 
 S_('agent-is','what','What is an agent?',{builds:1,
- body:statement(`An agent is a ${kA('model')} that uses ${kT('tools')} in a ${kY('loop')}.`,'The model writes requests. The program checks permission and returns each result so the model can choose the next step.'),
+ body:statement(agentDefinition,'The model writes requests. The program checks permission and returns each result so the model can choose the next step.'),
  lines:['This is our working definition. The loop can also stop at a budget limit or request human help.'],
  ask:['Which of the three did we write ourselves?'],
  expected:['The tools and the loop: about sixty lines of Python. The model we downloaded.'],

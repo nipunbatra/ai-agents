@@ -19,7 +19,7 @@ for(const s of slides){
  if(s.id.startsWith('nb-')){s.optional=true;s.prompts=['The reference lab replays this example. No live model or notebook is needed to follow the result.']}
  if(s.notes.transition?.match(/notebook|Colab/i))s.notes.transition='Follow the recorded result on the next slide.';
  if(['workflow','should-agent','freedom','notes-write','tidy-reads','stakes-map'].includes(s.id))s.optional=false;
- if(['recap-1','recap-2','app-coding','app-support','app-evolve','app-clinic','work-real','who-checks','tidy-ask','invoice-ask','invoice-did','monday'].includes(s.id))s.optional=true;
+ if(['recap-1','recap-2','app-coding','app-support','app-evolve','app-clinic','work-real','who-checks','tidy-ask','invoice-ask','invoice-did'].includes(s.id))s.optional=true;
  if(course&&['guard-code','compound-q','recap-1','recap-2'].includes(s.id))s.optional=false;
 }
 find('watch').title='The tests pass in this recorded run';
@@ -172,10 +172,6 @@ after('cost','rates','What would a cache hit change?',
  split(slider('inputRate','New input · $ per million',0,10,H.usd_in,.05)+slider('cachedRate','Cached input · $ per million',0,10,.1,.05)+slider('outputRate','Output · $ per million',0,30,H.usd_out,.05)+slider('share','Assumed cached input (%)',0,100,0,5),'<div id="estimate"></div>'),
  'A hypothetical quote for the same token counts. A different model may tokenize differently or take other steps.',
  'Is this the actual cost of running on a laptop?','No. Local hardware, electricity and review time are separate.',true,'Illustration · ai.google.dev/gemini-api/docs/pricing · initial rates from '+H.checked);
-after('summary','capstone','Where did we use the rest of STT AI?',
- list(['APIs + Python','Describe the request. Execute a Python function.'],['Validation + labels','Validate inputs. Compare results with labels.'],['Git + tests','Review the patch, protect the test suite and reproduce the failure.'],['Profiling + tracking','Log tokens, latency and task success by model and configuration.'],['Deployment','Preview changes and allow refusal.']),
- 'Lab · submit an invoice report, a failure trace and independent checks.',
- 'What extra tool should your agent have?','Propose the smallest useful function, its inputs, permission and verifier.',true);
 // Keep the class exercises and their supporting data in the course and reference.
 if(!course){
  for(const s of slides){
@@ -184,13 +180,13 @@ if(!course){
 }
 if(!detailed){
  find('validator').notes.transition='We asked the agent to read invoices. What if a supplier includes instructions in a file?';
- find('summary').notes.transition=brief?'How should we verify the repair and the invoice report?':'What would count as evidence for the other two jobs?';
+ find('peer-review').notes.transition='Let’s follow the billing example once around the agent loop.';
 }
 // Reserve the longer derivation and calculator for the course and full reference.
 if(!course)for(const id of ['proof','growth','read-total','ledger','context-short'])find(id).optional=true;
 if(brief){
  triangle.notes.transition='Now change the goal and check the shop’s invoices.';
- const keep=new Set('title broken the-ask access compare watch calc tool-call actors loop-map run-edit check triangle invoice-job invoice-found validator inj-note permit paper-prompt peer-review two-loops summary exit takeaways thanks'.split(' '));
+ const keep=new Set('title broken the-ask access compare watch calc tool-call actors loop-map run-edit check triangle invoice-job invoice-found validator inj-note permit paper-prompt peer-review summary thanks'.split(' '));
  slides.forEach(s=>s.optional=!keep.has(s.id));
 }
 find('inj-open').notes.transition='Replay the decision. Does a price summary need this file?';
@@ -200,9 +196,7 @@ find('early').chapter=find('evals').chapter;
 find('early').notes.transition='Compare all ten attempts for each model.';
 if(course){
  find('guard-code').notes.transition='Permissions limit the damage. How do we find out whether the task succeeded?';
- find('cost-person').notes.transition='We counted the model calls and the time spent checking. What do those calls actually do?';
- find('summary').notes.transition='Where did our software tools help us make that decision?';
- find('capstone').notes.transition='How do those checks change across the three shop tasks?';
+ find('cost-person').notes.transition='Let’s finish with one pass around the agent loop.';
 }
 find('the-ask').notes.transition='What can each kind of chat or agent actually see and change?';
 find('loop-map').notes.expected[1]='A reply with no tool request ends this loop. A round limit also bounds the run. Check success separately.';

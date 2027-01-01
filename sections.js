@@ -84,6 +84,8 @@ export function mountProgress(stage,slides,parts,meta){
   el.dataset.section=section;
   const opener=el.querySelector('.part-copy');
   const kicker=el.querySelector('.kicker');
+  if(el.id==='title')kicker.textContent=meta.kicker==='AI agents'?'IIT Gandhinagar':`IIT Gandhinagar · ${meta.kicker}`;
+  if(el.id==='summary')kicker.textContent='Wrap-up';
   if(opener){
    el.classList.add('chapter-cover');
    kicker.textContent=meta.kicker;

@@ -47,9 +47,9 @@
       "minutes": 0
     }
   ],
-  "coreSlides": 63,
-  "optionalSlides": 67,
-  "totalStates": 206,
+  "coreSlides": 60,
+  "optionalSlides": 65,
+  "totalStates": 197,
   "slides": [
     {
       "id": "title",
@@ -956,52 +956,12 @@
       "optional": true
     },
     {
-      "id": "two-loops",
-      "title": "How does a model go from words to actions?",
-      "section": "wrap",
-      "chapter": "",
-      "builds": 1,
-      "optional": false
-    },
-    {
       "id": "summary",
-      "title": "Who decides whether the job is done?",
-      "section": "wrap",
-      "chapter": "",
-      "builds": 2,
-      "optional": false
-    },
-    {
-      "id": "capstone",
-      "title": "Where did we use the rest of STT AI?",
-      "section": "wrap",
-      "chapter": "",
-      "builds": 1,
-      "optional": true
-    },
-    {
-      "id": "exit",
-      "title": "Same loop, different permissions and checks",
+      "title": "The agent loop",
       "section": "wrap",
       "chapter": "",
       "builds": 1,
       "optional": false
-    },
-    {
-      "id": "takeaways",
-      "title": "Three questions before you delegate a task",
-      "section": "wrap",
-      "chapter": "",
-      "builds": 2,
-      "optional": false
-    },
-    {
-      "id": "monday",
-      "title": "Three things to try on Monday",
-      "section": "wrap",
-      "chapter": "",
-      "builds": 3,
-      "optional": true
     },
     {
       "id": "thanks",
