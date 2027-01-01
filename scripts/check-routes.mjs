@@ -11,6 +11,8 @@ try{
  for(const query of ['','?reading','?course=stt','?short','?course=stt&reading','?short&reading']){
   await p.goto(base+'/'+query);
   await p.waitForFunction(()=>window.deckReady);
+  // The deck can finish mounting before this image has loaded on a cold visit.
+  await p.$eval('#thanks .w6-lab img',photo=>photo.decode());
   const info=await p.evaluate(()=>{
    const q=s=>document.querySelector(s);
    const ids=lecture.slides.map(x=>x.id),check=(test,name)=>{if(!test)throw Error(name)};
