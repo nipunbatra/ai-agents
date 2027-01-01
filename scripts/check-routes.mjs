@@ -14,7 +14,7 @@ try{
   const info=await p.evaluate(()=>{
    const q=s=>document.querySelector(s);
    const ids=lecture.slides.map(x=>x.id),check=(test,name)=>{if(!test)throw Error(name)};
-   check(ids.length===(location.search.includes('stt')?87:location.search.includes('short')?21:58),'route count '+ids.length);
+   check(ids.length===(location.search.includes('stt')?89:location.search.includes('short')?21:60),'route count '+ids.length);
    if(ids.includes('deny'))check(ids.indexOf('inj-open')<ids.indexOf('deny')&&ids.indexOf('deny')<ids.indexOf('inj-gated'),'security example order');
    check(ids.includes('capstone')===location.search.includes('stt'),'STT scope');
    check(ids.every(id=>!id.startsWith('nb-')),'no mandatory lab');
@@ -22,6 +22,12 @@ try{
    check(q('#summary svg')&&q('#exit svg'),'closing diagrams');
    check(lecture.mathsErrors.length===0,'widget errors');
    const input=(s,v)=>{q(s).value=v;q(s).dispatchEvent(new Event('input',{bubbles:true}))};
+   if(ids.includes('alone')){
+    const j=ids.indexOf('alone');
+    check(ids.slice(j,j+4).join(' ')==='alone next-token token-to-tool alone-said','token sequence');
+    check(q('#next-token').dataset.builds==='3'&&q('#token-to-tool').dataset.builds==='2','token builds');
+    check(q('#token-to-tool').textContent.includes('2 failed, 2 passed')&&q('#token-to-tool').textContent.includes('billing.py'),'recorded evidence');
+   }
    check(q('#triangle .input-growth').textContent.includes('10 calls · 55 blocks'),'quadratic example');
    check(q('#triangle').dataset.builds==='1','one-step example');
    if(ids.includes('capstone')){
@@ -33,7 +39,7 @@ try{
     check(ids.slice(-4).join(' ')==='permit summary exit thanks','permission decision leads into wrap-up');
     if(ids.includes('route'))check(q('#route .p0-route').children.length===4&&q('#part-4 .act-strip').children.length===4,'four-part outline');
     check(!['proof','growth','read-total','ledger','context-short'].some(id=>ids.includes(id)),'condensed section');
-    if(ids.includes('reread'))check(ids[30]==='triangle'&&ids[31]==='instructions'&&q('#reread').textContent.includes('8,400'),'main sequence');
+    if(ids.includes('reread'))check(ids[32]==='triangle'&&ids[33]==='instructions'&&q('#reread').textContent.includes('8,400'),'main sequence');
    }
    for(const mode of ['upload','connected','manual']){
     q('[data-mode='+mode+']').click();q('#compare [data-step=play]').click();

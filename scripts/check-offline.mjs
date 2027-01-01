@@ -8,7 +8,7 @@ p.on('pageerror',e=>{errors.push(e.message);console.log(e.message.slice(0,250))}
 p.on('requestfailed',r=>{if(!r.url().startsWith('blob:'))errors.push(r.url().slice(0,100))});
 await p.setViewport({width:1280,height:720});await p.setOfflineMode(true);
 const url=pathToFileURL('exports/ai-agents.html').href;
-for(const [route,n] of [['',58],['?course=stt',87],['?reading',58]]){
+for(const [route,n] of [['',60],['?course=stt',89],['?reading',60]]){
  await p.goto(url+route);await p.waitForFunction(()=>window.deckReady,{timeout:4500});
  const output=await p.evaluate(()=>[lecture.meta.kicker,lecture.slides.length,lecture.mathsErrors,[...document.images].filter(i=>!i.naturalWidth).length]);
  console.log(route,output);assert.equal(output[1],n);assert.equal(output[2].length+output[3],0);

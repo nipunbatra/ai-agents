@@ -128,9 +128,50 @@ Planned main route: 60 minutes, including student responses. Optional slides are
 
 **Point here:** A language model is a text predictor. Everything an agent adds comes from outside the model.
 
-**Transition:** Let us try it: the same request, sent to the model with nothing else.
+**Transition:** Let us slow down and watch a reply form, one token at a time.
 
-## alone-said: It asks us to paste the code
+## next-token: A language model predicts one token at a time
+
+**Build 1:** A token can be a word, part of a word or punctuation. What might come after “The tests”?
+
+- Ask: Could “failed” also fit?
+- Expected: Yes. The model gives many possible continuations a probability. The decoder can sample one or pick the most likely.
+
+**Build 2:** We picked “passed”. Given the longer reply, the model now predicts a period is most likely.
+
+- Ask: What changed between predictions?
+- Expected: The selected token joined the context. The same model predicted again using the longer sequence.
+
+**Build 3:** The model chose an end token. We have a plausible sentence. Has anyone run the tests?
+
+- Ask: Does this prove that the tests passed?
+- Expected: No. We generated the sentence without running a test. A program can also stop generation at a length limit.
+
+**Point here:** This feedback loop is called autoregressive generation. The full input includes the prompt. We show just the end of the reply.
+
+**Transition:** What evidence would settle the question? Look at the test output from our earlier repair.
+
+**Source:** Illustration only. A token may be a word, part of a word or punctuation. Spaces omitted. Purple marks the selected token.
+
+## token-to-tool: Did the tests actually pass?
+
+**Build 1:** The model generates a request, token by token. If allowed, the program runs the test.
+
+- Ask: Where did the failure count come from?
+- Expected: The program ran pytest in the project and returned the output. The model generated the request.
+
+**Build 2:** The result guides the next request. These tools also help sort files and check invoices.
+
+- Ask: How does this loop differ from predicting the next token?
+- Expected: Within one reply the model adds tokens. Between replies the program adds results from the workspace, so the model can choose another action.
+
+**Point here:** The file read and test run are two consecutive steps in the original repair. The same tools can read an invoice, write a report or organize an inbox.
+
+**Transition:** Take those tools away. What did the model actually say when we sent the request alone?
+
+**Source:** Recorded billing repair, rounds 2 and 3 · Gemma 4 (12B) · Requests abbreviated, outputs excerpted.
+
+## alone-said: Without tools, it asks us to paste the code
 
 **Build 1:** Our run: 290 polite words, and not one about our code.
 

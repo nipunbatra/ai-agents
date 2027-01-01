@@ -3,7 +3,7 @@
 // then our recorded run round by round on the terminal, editor and diff screens, and a check of its work.
 // Each "In the notebook" slide is a live run; the slide after it shows the recorded run (data/traces.json).
 import {S_,ps,small,request,at,only,data,need,css,esc,word,Word,num,big,kY,kA,kT,kR,kG,
- fig,label,arrow,gat,COL,MUTED,icon,iconHTML,chip,loopMap,agentCard,nb,nbRun,partBreak,recap,chap,
+ fig,label,arrow,path,gat,gonly,COL,MUTED,icon,iconHTML,chip,loopMap,agentCard,nb,nbRun,partBreak,recap,chap,
  editor,term,diff,tree,toolCall,toolBack,says,statement,loopStrip,callText,tailLines,isTest,bashRows,testRows,firstSentence} from '../kit.js';
 import {PROJECT,failRows} from './00-opening.js';
 
@@ -70,7 +70,104 @@ chap('1.1','The model on its own');
   ask:['So what happens if we send it our one-sentence request about the failing tests?'],
   expected:['It can only write text back. It has no way to open a file or run a test. Let us try it.'],
   point:'A language model is a text predictor. Everything an agent adds comes from outside the model.',
-  transition:'Let us try it: the same request, sent to the model with nothing else.'});
+  transition:'Let us slow down and watch a reply form, one token at a time.'});
+}
+
+// Two nested loops. The token example is illustrative. The tool example
+// uses consecutive steps from the repair, including the original command.
+{
+ const ink=COL.ink, grey='#465570', purple=COL.guess, blue=COL.data, teal=COL.target;
+ const txt=(x,y,t,fill=ink,size=24,weight=600,anchor='middle')=>
+  label(x,y,esc(t),{size,fill,weight,anchor});
+ const rect=(x,y,w,h,fill,stroke='none',r=12)=>
+  `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}" stroke-width="2.4"/>`;
+ const link=(a,b,y,c=grey)=>arrow(a,y,b,y,{stroke:c,head:13,w:3});
+ const mono=s=>`<g style="font-family:var(--mono,Menlo,monospace)">${s}</g>`;
+
+ // One click adds the previous choice to the prefix. Keep every settled
+ // state legible with motion disabled, on paper and in the reading view.
+ const predictions=[
+  [['passed',50],['failed',30],['are',12],['Other',8]],
+  [['.',62],['on',18],['in',11],['Other',9]],
+  [['End of reply',70],['Now',15],['All',8],['Other',7]]
+ ];
+ const prefix=[['The',0,83],['tests',92,105],['passed',206,136],['.',351,43]];
+ const tokenStep=(choices,i)=>{
+  const tokens=prefix.slice(0,i+2).map(([s,x,w],j)=>{
+   const added=j>=2,latest=added&&j===i+1;
+   const tile=rect(x,156,w,68,added?'#f1e6ff':'#e5edff',added?'#cea2f5':'#adc7fb')+
+    txt(x+w/2,199,s,added?'#7020b6':'#1e4388',30,680);
+   return latest?`<g class="p1-carry" style="--start:${936-x-w/2}px;--turn:${197-x-w/2}px">${tile}</g>`:tile;
+  }).join('');
+  const bars=choices.map(([s,p],j)=>{
+   const y=102+j*59,selected=j===0;
+   const c=selected?purple:grey;
+   return (selected?rect(704,y-32,445,49,'#f1e6ff'):'')+
+    txt(718,y,s,c,21,selected?700:540,'start')+
+    rect(870,y-18,189,21,'#e2e6f0','none',5)+
+    `<g class="p1-likelihood">${rect(870,y-18,189*p/100,21,selected?purple:'#95a6c3','none',5)}</g>`+
+    txt(1134,y,p+'%',c,22,650,'end');
+  }).join('');
+  const slot=i<2?`<rect x="${prefix[i+2][1]}" y="156" width="${prefix[i+2][2]}" height="68" rx="12" fill="none" stroke="#b579eb" stroke-width="2.5" stroke-dasharray="6 6"/>`+
+    txt(prefix[i+2][1]+prefix[i+2][2]/2,199,'?',purple,29,640):'';
+  return gonly(i+1,bars+slot+tokens);
+ };
+ const tokenLoop=txt(197,90,'Reply so far',grey,24,650)+txt(197,125,'One token per tile',grey,20,510)+
+  link(412,468,190)+`<circle cx="564" cy="190" r="83" fill="#fff" stroke="${purple}" stroke-width="4"/>`+
+  icon('spark',564,171,48,purple)+txt(564,230,'Model',purple,26,700)+link(653,696,190)+
+  txt(927,38,'Next token · example probabilities',grey,23,650)+
+  path([[936,310],[936,338],[197,338]],{stroke:blue,w:3})+
+  arrow(197,338,197,237,{stroke:blue,w:3,head:14})+
+  txt(567,398,'Use each new token to predict the next one until the reply ends',blue,25,650)+
+  predictions.map(tokenStep).join('');
+ S_('next-token','what','A language model predicts one token at a time',{builds:3,
+  body:fig(1152,422,tokenLoop,'The model assigns probabilities to possible next tokens. Starting from “The tests”, we choose “passed”, then a period, then an end token. Each choice changes the next prediction.','p1-token-loop'),
+  lines:['A token can be a word, part of a word or punctuation. What might come after “The tests”?',
+   'We picked “passed”. Given the longer reply, the model now predicts a period is most likely.',
+   'The model chose an end token. We have a plausible sentence. Has anyone run the tests?'],
+  ask:['Could “failed” also fit?','What changed between predictions?','Does this prove that the tests passed?'],
+  expected:['Yes. The model gives many possible continuations a probability. The decoder can sample one or pick the most likely.',
+   'The selected token joined the context. The same model predicted again using the longer sequence.',
+   'No. We generated the sentence without running a test. A program can also stop generation at a length limit.'],
+  point:'This feedback loop is called autoregressive generation. The full input includes the prompt. We show just the end of the reply.',
+  transition:'What evidence would settle the question? Look at the test output from our earlier repair.',
+  source:'Illustration only. A token may be a word, part of a word or punctuation. Spaces omitted. Purple marks the selected token.'});
+
+ const read=reads[0];
+ const counts=fail.result.match(/\d+ failed, \d+ passed/)[0];
+ const faulty=T.check.minus[0].trim().split(' = ').at(-1);
+ const heads=txt(167,35,'Model requests',purple,25,700)+txt(573,35,'Program runs',teal,25,700)+txt(977,35,'Evidence',blue,25,700);
+ function turn(y,name,goal,action,detail,result,caption,red){
+  const c=red?COL.loss:blue;
+  const call=rect(2,y-51,332,102,'#f6efff','#dfc4fa')+
+   mono(txt(168,y-5,name+'(…)',purple,25,700))+txt(168,y+29,goal,ink,21,550);
+  const run=link(343,393,y)+rect(401,y-51,342,102,'#e8f6f3','#a1d9cf')+
+   mono(txt(572,y-6,action,teal,22,660))+mono(txt(572,y+26,detail,ink,21,550));
+  const observation=link(751,799,y)+rect(807,y-51,342,102,red?'#fff0f3':'#edf3ff',red?'#efafba':'#b4ccfc')+
+   mono(txt(978,y-4,result,c,red?24:19,680))+txt(978,y+28,caption,ink,20,550);
+  return call+`<g class="p1-run">${run}</g><g class="p1-observe">${observation}</g>`;
+ }
+ const command=fail.args.command,splitAt=command.lastIndexOf(' ');
+ const first=turn(118,fail.name,'Run the billing tests',command.slice(0,splitAt),command.slice(splitAt+1),counts,'Both failures involve discounts.',true);
+ const back=path([[978,174],[978,210],[168,210]],{stroke:blue,w:3})+
+  arrow(168,210,168,247,{stroke:blue,w:3,head:14})+
+  rect(348,188,451,44,'#fafafb')+txt(574,218,'Add the result to the next model input',blue,22,650);
+ const second=turn(304,read.name,'Inspect the calculation','Open',read.args.path,faulty,'The code subtracts a flat amount.',false);
+ const tools=['read_file','write_file','edit_file','bash'].map((s,j)=>mono(txt([338,567,795,977][j],420,s,teal,22,660))).join('');
+ S_('token-to-tool','what','Did the tests actually pass?',{builds:2,nochap:true,
+  body:fig(1152,440,heads+first+
+   gonly(1,txt(576,291,'Which file should the model ask to see next?',ink,29,640))+
+   gat(2,`<g class="p1-feedback">${back}</g><g class="p1-follow">${second}</g>`)+
+   txt(118,420,'Available tools',grey,21,640)+tools,
+   'The model requests a test run. The program runs pytest and returns two failures. The model uses those failures to request billing.py, where the discount is subtracted as a fixed amount.','p1-evidence'),
+  lines:['The model generates a request, token by token. If allowed, the program runs the test.',
+   'The result guides the next request. These tools also help sort files and check invoices.'],
+  ask:['Where did the failure count come from?','How does this loop differ from predicting the next token?'],
+  expected:['The program ran pytest in the project and returned the output. The model generated the request.',
+   'Within one reply the model adds tokens. Between replies the program adds results from the workspace, so the model can choose another action.'],
+  point:'The file read and test run are two consecutive steps in the original repair. The same tools can read an invoice, write a report or organize an inbox.',
+  transition:'Take those tools away. What did the model actually say when we sent the request alone?',
+  source:`Recorded billing repair, rounds ${fail.round} and ${read.round} · ${esc(T.model)} · Requests abbreviated, outputs excerpted.`});
 }
 
 nbRun('nb-alone','what','1.1','The model on its own',{
@@ -82,7 +179,7 @@ nbRun('nb-alone','what','1.1','The model on its own',{
  transition:'Here is what it said when we ran it.'});
 
 {
- S_('alone-said','what','It asks us to paste the code',{builds:2,
+ S_('alone-said','what','Without tools, it asks us to paste the code',{builds:2,
   body:`<div class="p1-alone">${says(`${aloneLead}<span class="p1-needs">${needs}</span>`,{who:'The model, on its own'})}
    ${at(2,`<p class="p1-said" style="font-size:32px;align-items:center">${iconHTML('eye',COL.loss,36)}<span>${kR('It cannot see the folder')}, or run the tests.</span></p>`)}</div>`,
   lines:[`Our run: ${big(T.alone.words)} polite words, and not one about our code.`,'It needs two things it does not have: a way to look, and a way to act.'],

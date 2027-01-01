@@ -47,9 +47,9 @@
       "minutes": 0
     }
   ],
-  "coreSlides": 58,
+  "coreSlides": 60,
   "optionalSlides": 67,
-  "totalStates": 197,
+  "totalStates": 202,
   "slides": [
     {
       "id": "title",
@@ -124,6 +124,22 @@
       "optional": false
     },
     {
+      "id": "next-token",
+      "title": "A language model predicts one token at a time",
+      "section": "what",
+      "chapter": "1.1 The model on its own",
+      "builds": 3,
+      "optional": false
+    },
+    {
+      "id": "token-to-tool",
+      "title": "Did the tests actually pass?",
+      "section": "what",
+      "chapter": "",
+      "builds": 2,
+      "optional": false
+    },
+    {
       "id": "nb-alone",
       "title": "Optional lab · recorded example",
       "section": "what",
@@ -133,7 +149,7 @@
     },
     {
       "id": "alone-said",
-      "title": "It asks us to paste the code",
+      "title": "Without tools, it asks us to paste the code",
       "section": "what",
       "chapter": "1.1 The model on its own",
       "builds": 2,
