@@ -11,8 +11,8 @@ One self-contained HTML lecture, with a general route and a CS 203 route. A synt
 
 | Route | Planned time | PDF |
 |---|---:|---|
-| [General](https://nipunbatra.github.io/ai-agents/) | 60 min | [60 pages](exports/ai-agents.pdf) |
-| [STT AI](https://nipunbatra.github.io/ai-agents/?course=stt) | 80 min | [89 pages](exports/ai-agents-stt.pdf) |
+| [General](https://nipunbatra.github.io/ai-agents/) | 60 min | [59 pages](exports/ai-agents.pdf) |
+| [STT AI](https://nipunbatra.github.io/ai-agents/?course=stt) | 80 min | [88 pages](exports/ai-agents-stt.pdf) |
 | [Short](https://nipunbatra.github.io/ai-agents/?short) | 25 min | [21 pages](exports/ai-agents-short.pdf) |
 | [Full reference](https://nipunbatra.github.io/ai-agents/?all) | Select individual examples | [All slides](exports/ai-agents-all.pdf) · [Every reveal](exports/ai-agents-builds.pdf) |
 
@@ -21,7 +21,7 @@ Arrows step through builds. F presents, O opens the outline, N opens notes and R
 ## Teaching sequence
 
 1. Compare pasting an error, uploading a copy and connecting a workspace. Select a mode and play the [illustrated sequences](exports/clips/). These are synthetic illustrations. The actual billing actions and token counts come from recorded model traces.
-2. Build [a reply one token at a time](https://nipunbatra.github.io/ai-agents/#next-token), then [check its claim with a tool](https://nipunbatra.github.io/ai-agents/#token-to-tool). Follow the billing repair and ask what stops the loop and what proves success.
+2. Build [a reply one token at a time](https://nipunbatra.github.io/ai-agents/#next-token), then give [the same model a calculator](https://nipunbatra.github.io/ai-agents/#calc). Follow the billing repair and ask what stops the loop and what proves success.
 3. Compare the last input with the total across seven calls. One diagram shows why resending the history with equal additions gives quadratic growth. The STT AI edition retains the derivation and interactive calculator.
 4. Read a saved school discount. Inspect a partially completed file move. Compare invoices deterministically and review exceptions.
 5. Refuse an untrusted request. Trace an allowed edit and a refusal through the loop. Compare the permissions and independent checks for all three shop tasks.

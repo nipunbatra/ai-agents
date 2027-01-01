@@ -132,73 +132,55 @@ Planned main route: 60 minutes, including student responses. Optional slides are
 
 ## next-token: A language model predicts one token at a time
 
-**Build 1:** A token can be a word, part of a word or punctuation. What might come after “The tests”?
+**Build 1:** A token can be a word, part of a word or punctuation. What might come after “Paste the”?
 
-- Ask: Could “failed” also fit?
+- Ask: Could “error” also fit?
 - Expected: Yes. The model gives many possible continuations a probability. The decoder can sample one or pick the most likely.
 
-**Build 2:** We picked “passed”. Given the longer reply, the model now predicts a period is most likely.
+**Build 2:** We chose “code”. Given “Paste the code”, the model now predicts a period is most likely.
 
 - Ask: What changed between predictions?
 - Expected: The selected token joined the context. The same model predicted again using the longer sequence.
 
-**Build 3:** The model chose an end token. We have a plausible sentence. Has anyone run the tests?
+**Build 3:** An end token finishes the reply. We still have to find the file and paste the code.
 
-- Ask: Does this prove that the tests passed?
-- Expected: No. We generated the sentence without running a test. A program can also stop generation at a length limit.
+- Ask: Who has to find the code and supply it?
+- Expected: We do. A request written in text still needs someone to act on it.
 
 **Point here:** This feedback loop is called autoregressive generation. The full input includes the prompt. We show just the end of the reply.
 
-**Transition:** What evidence would settle the question? Look at the test output from our earlier repair.
+**Transition:** Here is what the model actually asked us for when we gave it the billing problem.
 
 **Source:** Illustration only. A token may be a word, part of a word or punctuation. Spaces omitted. Purple marks the selected token.
 
-## token-to-tool: Did the tests actually pass?
+## alone-said: What does the model need from us?
 
-**Build 1:** The model generates a request, token by token. If allowed, the program runs the test.
-
-- Ask: Where did the failure count come from?
-- Expected: The program ran pytest in the project and returned the output. The model generated the request.
-
-**Build 2:** The result guides the next request. These tools also help sort files and check invoices.
-
-- Ask: How does this loop differ from predicting the next token?
-- Expected: Within one reply the model adds tokens. Between replies the program adds results from the workspace, so the model can choose another action.
-
-**Point here:** The file read and test run are two consecutive steps in the original repair. The same tools can read an invoice, write a report or organize an inbox.
-
-**Transition:** Take those tools away. What did the model actually say when we sent the request alone?
-
-**Source:** Recorded billing repair, rounds 2 and 3 · Gemma 4 (12B) · Requests abbreviated, outputs excerpted.
-
-## alone-said: Without tools, it asks us to paste the code
-
-**Build 1:** Our run: 290 polite words, and not one about our code.
+**Build 1:** We asked the model to fix the billing bug. It asked us to supply the missing information.
 
 - Ask: Is that a bad answer?
 - Expected: No, it is an honest one. A model that guessed at code it had never seen would be worse.
 
-**Build 2:** This chat has no project connection. We have to supply the missing evidence.
+**Build 2:** What if the same model could send its request to a program that acts on it?
 
 - Ask: What would it need, to do the job itself?
 - Expected: A way to read our files and run our tests. In other words, tools.
 
-**Point here:** The model is not the limit here. It has no access to anything.
+**Point here:** The model can describe what it needs. A program with appropriate tools can act on that request.
 
 **Common misconception:** That a bigger model would manage. No model can read a file it was never given.
 
-**Transition:** So let us give it a way to read a file.
+**Transition:** Keep the model fixed. Start with one function that multiplies two numbers, then give it a way to read a file.
 
 **Source:** Real reply (Gemma 4 (12B), 24 November 2026, notebook 1.1): its own first request, and the three things it listed.
 
-## calc: How can we check a number?
+## calc: Can the same model use a calculator?
 
-**Build 1:** The model proposes arguments. Python computes a result we can reproduce.
+**Build 1:** The model writes a request. Our program reads the two numbers, calls the Python function and returns the result.
 
 - Ask: Could the model answer correctly without calling this function?
 - Expected: Yes. Inspect the request to verify the operands as well as the arithmetic.
 
-**Point here:** The model proposes arguments. Python computes a result we can reproduce.
+**Point here:** The model writes a request. Our program reads the two numbers, calls the Python function and returns the result.
 
 ## tool-fn: A tool is an ordinary Python function
 

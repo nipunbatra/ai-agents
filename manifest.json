@@ -47,9 +47,9 @@
       "minutes": 0
     }
   ],
-  "coreSlides": 60,
+  "coreSlides": 59,
   "optionalSlides": 67,
-  "totalStates": 202,
+  "totalStates": 200,
   "slides": [
     {
       "id": "title",
@@ -132,14 +132,6 @@
       "optional": false
     },
     {
-      "id": "token-to-tool",
-      "title": "Did the tests actually pass?",
-      "section": "what",
-      "chapter": "",
-      "builds": 2,
-      "optional": false
-    },
-    {
       "id": "nb-alone",
       "title": "Optional lab · recorded example",
       "section": "what",
@@ -149,7 +141,7 @@
     },
     {
       "id": "alone-said",
-      "title": "Without tools, it asks us to paste the code",
+      "title": "What does the model need from us?",
       "section": "what",
       "chapter": "1.1 The model on its own",
       "builds": 2,
@@ -157,7 +149,7 @@
     },
     {
       "id": "calc",
-      "title": "How can we check a number?",
+      "title": "Can the same model use a calculator?",
       "section": "what",
       "chapter": "1.1 The model on its own",
       "builds": 1,

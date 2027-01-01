@@ -24,7 +24,6 @@ for(const s of slides){
 }
 find('watch').title='The tests pass in this recorded run';
 find('watch').prompts[1]='Six tool requests led to a one-line fix. On call seven, the model returned a reply. All four tests passed.';
-find('alone-said').prompts[1]='This chat has no project connection. We have to supply the missing evidence.';
 find('route').title=detailed?'Five questions about agents':'Four questions about agents';
 const questions=['Who chooses the next step?','What does the model see?','Where else does this work?','How do we catch mistakes?','When should we automate?'];
 let i=0;find('route').body=find('route').body.replace(/<p>[^<]+<\/p>/g,()=>`<p>${questions[i++]}</p>`);
@@ -50,10 +49,10 @@ after('access','compare','Who carries the result to the next step?',
  `<div class="tools">${buttons([['manual','Paste'],['upload','Upload + run'],['connected','Connect']],'mode')}</div>`+movie('manual'),
  'Watch line 14. Which step actually changes the local file, and who runs the tests?',
  'In which case does the local checkout change automatically?','Only a connection with write access can modify it directly.');
-after('alone-said','calc','How can we check a number?',
+after('alone-said','calc','Can the same model use a calculator?',
  split(tag('The request')+note('What is 4,729 × 8,314?')+code('{"name": "multiply",\n "arguments": {\n   "a": 4729, "b": 8314\n }}'),
  tag('The program')+code('def multiply(a: int, b: int):\n    return a * b\n\nmultiply(4729, 8314)')+note(fmt(4729*8314))),
- 'The model proposes arguments. Python computes a result we can reproduce.',
+ 'The model writes a request. Our program reads the two numbers, calls the Python function and returns the result.',
  'Could the model answer correctly without calling this function?','Yes. Inspect the request to verify the operands as well as the arithmetic.');
 after('calc','choice','Which requests need a tool?',
  list(['Explain a discount','A definition can come from the model. No shop data is needed.'],
