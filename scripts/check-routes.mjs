@@ -16,7 +16,10 @@ try{
   const info=await p.evaluate(()=>{
    const q=s=>document.querySelector(s);
    const ids=lecture.slides.map(x=>x.id),check=(test,name)=>{if(!test)throw Error(name)};
-   check(ids.length===(location.search.includes('stt')?88:location.search.includes('short')?22:60),'route count '+ids.length);
+   check(ids.length===(location.search.includes('stt')?89:location.search.includes('short')?23:61),'route count '+ids.length);
+   check(ids.slice(0,3).join(' ')==='title pelicans broken','opening order');
+   check(q('#pelicans .p0-credit a').href==='https://x.com/alexalbert__/status/2135100921264971953','video credit');
+   check(document.querySelectorAll('#pelicans video[controls][poster]').length===2,'opening videos');
    if(ids.includes('deny'))check(ids.indexOf('inj-open')<ids.indexOf('deny')&&ids.indexOf('deny')<ids.indexOf('inj-gated'),'security example order');
    check(ids.includes('part-5')===location.search.includes('stt'),'STT scope');
    check(ids.every(id=>!id.startsWith('nb-')),'no mandatory lab');
@@ -72,7 +75,7 @@ try{
     check(ids[pos+3]==='summary','peer review leads into wrap-up');
     if(ids.includes('route'))check(q('#part-4 .act-strip').children.length===4,'four-part outline');
     check(!['proof','growth','read-total','ledger','context-short'].some(id=>ids.includes(id)),'condensed section');
-    if(ids.includes('reread'))check(ids[31]==='triangle'&&ids[32]==='instructions'&&q('#reread').textContent.includes('8,400'),'main sequence');
+    if(ids.includes('reread'))check(ids[ids.indexOf('reread')+1]==='triangle'&&ids[ids.indexOf('reread')+2]==='instructions'&&q('#reread').textContent.includes('8,400'),'main sequence');
    }
    for(const mode of ['upload','connected','manual']){
     q('[data-mode='+mode+']').click();q('#compare [data-step=play]').click();

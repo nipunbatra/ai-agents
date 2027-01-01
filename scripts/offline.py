@@ -22,6 +22,10 @@ def style(match):
 html=re.sub(r'<link rel="stylesheet" href="([^"]+)">',style,html)
 html=html.replace('src="shared/katex/katex.min.js"','src="'+uri(root/'shared/katex/katex.min.js')+'"')
 assets={str(p.relative_to(root)):uri(p) for folder in ['figures','exports/clips'] for p in (root/folder).glob('*') if p.suffix in ('.png','.jpg','.gif')}
+# Keep the two opening videos portable without bundling duplicate MP4s of the GIF demos.
+for clip in json.loads((root/'data/pelicans.json').read_text())['clips']:
+    p=root/'exports/clips'/(clip['file']+'.mp4')
+    assets[str(p.relative_to(root))]=uri(p)
 records={str(p.relative_to(root/'data').with_suffix('')):json.loads(p.read_text()) for p in (root/'data').rglob('*.json')}
 modules={}
 for file in [*root.glob('*.js'),*(root/'parts').glob('*.js'),*(root/'shared').glob('*.js')]:

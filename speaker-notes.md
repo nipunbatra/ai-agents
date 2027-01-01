@@ -22,9 +22,22 @@ Planned main route: 60 minutes, including student responses. Optional slides are
 
 **Point here:** Follow one recorded repair from the failing tests through an independent check.
 
-**Transition:** Start with a real problem.
+**Transition:** First, let’s look at two finished videos. What can we learn from the result alone?
 
 **Source:** Recorded with Gemma 4 (12B) · 24 November 2026 · github.com/nipunbatra/ai-agents
+
+## pelicans: One prompt, two pelicans
+
+**Build 1:** Can we tell which tools each model used just by watching the finished video?
+
+- Ask: What can you see in the result? What would you need to see to explain how it was made?
+- Expected: We can compare the animation and camera work. To identify the tools or the steps, we would need a record of the run.
+
+**Point here:** Select Play both. For a short comparison, pause when the first video ends. Alex Albert reports using the same prompt. These two examples show the outputs. They do not establish how either system produced them.
+
+**Transition:** Let’s open a project where we can follow every tool call, starting with two failing tests.
+
+**Source:** 21 December 2026 · Alex Albert reports giving both models the same prompt.
 
 ## broken: A small project, and two failing tests
 

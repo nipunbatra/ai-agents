@@ -186,7 +186,7 @@ if(!detailed){
 if(!course)for(const id of ['proof','growth','read-total','ledger','context-short'])find(id).optional=true;
 if(brief){
  triangle.notes.transition='Now change the goal and check the shop’s invoices.';
- const keep=new Set('title broken the-ask access compare watch calc tool-call actors loop-map run-edit check triangle invoice-job invoice-found validator inj-note permit paper-prompt peer-review summary thanks'.split(' '));
+ const keep=new Set('title pelicans broken the-ask access compare watch calc tool-call actors loop-map run-edit check triangle invoice-job invoice-found validator inj-note permit paper-prompt peer-review summary thanks'.split(' '));
  slides.forEach(s=>s.optional=!keep.has(s.id));
 }
 find('inj-open').notes.transition='Replay the decision. Does a price summary need this file?';

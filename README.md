@@ -11,10 +11,12 @@ One self-contained HTML lecture, with a general route and a CS 203 route. A synt
 
 | Route | Planned time | PDF |
 |---|---:|---|
-| [General](https://nipunbatra.github.io/ai-agents/) | 60 min | [60 pages](exports/ai-agents.pdf) |
-| [STT AI](https://nipunbatra.github.io/ai-agents/?course=stt) | 80 min | [88 pages](exports/ai-agents-stt.pdf) |
-| [Short](https://nipunbatra.github.io/ai-agents/?short) | 25 min | [22 pages](exports/ai-agents-short.pdf) |
+| [General](https://nipunbatra.github.io/ai-agents/) | 60 min | [61 pages](exports/ai-agents.pdf) |
+| [STT AI](https://nipunbatra.github.io/ai-agents/?course=stt) | 80 min | [89 pages](exports/ai-agents-stt.pdf) |
+| [Short](https://nipunbatra.github.io/ai-agents/?short) | 25 min | [23 pages](exports/ai-agents-short.pdf) |
 | [Full reference](https://nipunbatra.github.io/ai-agents/?all) | Select individual examples | [All slides](exports/ai-agents-all.pdf) · [Every reveal](exports/ai-agents-builds.pdf) |
+
+On [slide 2](https://nipunbatra.github.io/ai-agents/#pelicans), select **Play both** to compare the two pelican videos [shared by Alex Albert on X](https://x.com/alexalbert__/status/2135100921264971953). Both clips play silently. For the short talk, pause when the first video ends. The offline HTML includes both videos and the PDFs link to playback.
 
 Use the [agenda](https://nipunbatra.github.io/ai-agents/#route) or the labelled section map on a divider to jump to a part. A tick marks each earlier part. The bar at the top of teaching slides tracks progress through the selected edition, including the opening and wrap-up. The short talk skips the full-page dividers.
 
@@ -52,6 +54,7 @@ node scripts/density.mjs
 node scripts/export.mjs
 node scripts/check-routes.mjs
 node scripts/check-offline.mjs
+node scripts/check-opening.mjs
 ```
 
 The renderer captures the original layouts at 3× density (3456 × 1062). FFmpeg builds the GIF and MP4 independently from the lossless frames. The slides play GIFs on entry and use static results for reduced motion and PDF. Use Play and Result for playback. The first three clips also have four static checkpoints for discussing the editor and chat side by side. The notebook builder embeds data/traces and executes the CPU lab. It does not start a model. The legacy tool schema and request settings live in data/recorded-menu.json. Historical model rates are illustrative. See [sources](SOURCES.md) and [speaker notes](speaker-notes.md).

@@ -2,6 +2,10 @@
 
 The original fact check dates to 19 November 2026. The peer review examples were checked on 1 January 2027. See `plan/research/verified.md` for the evidence behind the slides.
 
+## Opening videos
+
+[Alex Albert on X, 21 December 2026](https://x.com/alexalbert__/status/2135100921264971953) shared both pelican clips. He identifies the left as Opus 4.5 and the right as Opus 5.6 and says the prompt was the same. The slide uses the full-length visual tracks with no audio. The stills come from the corresponding videos. The outputs alone do not document the tools, budget or steps used.
+
 ## Real agent runs (recorded for this talk)
 
 All runs on the slides were recorded on 19 Nov 2026 by running `notebook/agents.ipynb` with Gemini through the Gemini

@@ -47,13 +47,21 @@
       "minutes": 0
     }
   ],
-  "coreSlides": 60,
+  "coreSlides": 61,
   "optionalSlides": 65,
-  "totalStates": 197,
+  "totalStates": 198,
   "slides": [
     {
       "id": "title",
       "title": "AI agents",
+      "section": "open",
+      "chapter": "",
+      "builds": 1,
+      "optional": false
+    },
+    {
+      "id": "pelicans",
+      "title": "One prompt, two pelicans",
       "section": "open",
       "chapter": "",
       "builds": 1,

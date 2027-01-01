@@ -1,6 +1,6 @@
-// The opening: the cover (the whole run, replayed in a terminal), two failing tests, the one-sentence request, the
-// agent fixing it, and the plan. Everything shown is the recorded run: data/traces.json (scripts/sci/traces.py).
-import {S_,ps,request,at,only,data,need,meta,css,esc,word,Word,num,kG,kA,
+// The opening: the cover, Alex Albert’s videos, two failing tests, the one-sentence request, the
+// agent fixing it, and the plan. The billing example uses the recorded run in data/traces.json (scripts/sci/traces.py).
+import {S_,widget,register,ps,request,at,only,data,need,meta,css,esc,word,Word,num,kG,kA,
  COL,iconHTML,nb,PARTS,term,diff,tree,toolCall,callText,statement,tailLines,isTest,testRows,hl} from '../kit.js';
 
 const T=need(await data('traces'),'agent','check','alone','model','date_text'),A=T.agent;
@@ -72,8 +72,73 @@ S_('title','open',meta.title,{builds:1,
  ask:['Who here has used ChatGPT, Gemini or Claude this week? Who has let one of them finish a whole task for them?'],
  expected:['Most hands go up for the first question and few for the second. That gap is what today is about.'],
  point:'Follow one recorded repair from the failing tests through an independent check.',
- transition:'Start with a real problem.',
+ transition:'First, let’s look at two finished videos. What can we learn from the result alone?',
  source:`Recorded with ${esc(T.model)} · ${T.date_text} · github.com/nipunbatra/ai-agents`});
+
+// The two finished outputs in Alex Albert’s comparison. Posters also link to the live slide in PDFs.
+const comparison=await data('pelicans');
+css(`
+#pelicans .content{padding:10px 0}
+.p0-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+.p0-pair figure{margin:0}
+.p0-pair figcaption{display:flex;align-items:baseline;justify-content:space-between;font-size:28px;font-weight:650;letter-spacing:-.6px;margin-bottom:10px}
+.p0-pair time{font-size:19px;color:#566079;font-weight:500;font-variant-numeric:tabular-nums}
+.p0-pair :is(video,img){display:block;aspect-ratio:16/9;width:100%;background:#11172a;border-radius:12px}
+.p0-play{display:flex;gap:20px;align-items:center;margin-top:12px;font-size:20px}
+.p0-play button{border:0;border-radius:9px;background:#3334b8;color:white;padding:9px 19px;font-weight:600;cursor:pointer;min-width:158px}
+.p0-play button:hover{background:#22258e}
+.p0-play a,.p0-play button+button{color:#3334b8;text-decoration:underline;text-underline-offset:4px;font-weight:600}
+.p0-play button+button{background:transparent;padding:8px;min-width:0}
+.p0-play .p0-credit{margin-left:auto;color:#38445a}
+#pelicans .source{font-size:15px;color:#505a71}
+@media screen and (max-width:850px){
+ .reading .p0-pair{grid-template-columns:1fr}
+ .reading .p0-pair figcaption{font-size:22px}
+ .reading .p0-play{flex-wrap:wrap;font-size:17px;gap:10px}
+ .reading .p0-play .p0-credit{margin-left:0;width:100%}
+}`);
+register('pelicans',(el,{printing,reading})=>{
+ const asset=path=>window.assets?.[path]||path;
+ const watch='https://nipunbatra.github.io/ai-agents/#pelicans';
+ el.innerHTML=`<div class="p0-pair">${comparison.clips.map(c=>{
+  const poster=asset('exports/clips/'+c.file+'.jpg');
+  return `<figure><figcaption>${esc(c.name)}<time>${c.duration}</time></figcaption>${printing?
+   `<a href="${watch}"><img src="${poster}" alt="${esc(c.alt)}"></a>`:
+   `<video controls muted playsinline preload="none" poster="${poster}" aria-label="${esc(c.name+' · '+c.alt)}"></video>`}</figure>`;
+ }).join('')}</div><div class="p0-play">${printing?`<a href="${watch}">Watch both videos ↗</a>`:
+ '<button type="button">▶ Play both</button><button type="button">Restart</button>'}
+ <span class="p0-credit">Videos shared by <a target="_blank" rel="noopener" href="${comparison.post}">Alex Albert (@alexalbert__) ↗</a></span></div>`;
+ if(printing)return;
+ const videos=[...el.querySelectorAll('video')], [toggle,restart]=el.querySelectorAll('button');
+ const playing=()=>videos.some(v=>!v.paused&&!v.ended);
+ const update=()=>{toggle.textContent=playing()?'Pause both':videos.every(v=>v.ended)?'Replay both':'▶ Play both'};
+ const pause=()=>videos.forEach(v=>v.pause());
+ function start(reset){
+  for(const v of videos){
+   if(!reset&&v.ended)continue;
+   if(reset)v.currentTime=0;
+   v.play().catch(err=>{if(err.name!=='AbortError')toggle.textContent='Retry both'});
+  }
+ }
+ videos.forEach((v,i)=>{
+  v.src=asset('exports/clips/'+comparison.clips[i].file+'.mp4');
+  for(const event of ['play','pause','ended'])v.addEventListener(event,update);
+  v.addEventListener('keydown',e=>{if(e.key===' ')e.stopPropagation()});
+ });
+ toggle.onclick=()=>{if(playing())pause();else start(videos.every(v=>v.ended));toggle.blur()};
+ restart.onclick=()=>{start(true);restart.blur()};
+ const scene=el.closest('.scene');
+ if(!reading)new MutationObserver(()=>{if(!scene.classList.contains('current'))pause()})
+  .observe(scene,{attributes:true,attributeFilter:['class']});
+});
+S_('pelicans','open','One prompt, two pelicans',{
+ body:widget('pelicans','Compare two videos of a pelican riding a bicycle'),
+ lines:['Can we tell which tools each model used just by watching the finished video?'],
+ ask:['What can you see in the result? What would you need to see to explain how it was made?'],
+ expected:['We can compare the animation and camera work. To identify the tools or the steps, we would need a record of the run.'],
+ point:'Select Play both. For a short comparison, pause when the first video ends. Alex Albert reports using the same prompt. These two examples show the outputs. They do not establish how either system produced them.',
+ transition:'Let’s open a project where we can follow every tool call, starting with two failing tests.',
+ source:comparison.date+' · Alex Albert reports giving both models the same prompt.'});
 
 // ---------------------------------------------------------------------------------------- a real problem
 S_('broken','open','A small project, and two failing tests',{builds:2,

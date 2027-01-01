@@ -1,0 +1,18 @@
+{
+  "post": "https://x.com/alexalbert__/status/2135100921264971953",
+  "date": "21 December 2026",
+  "clips": [
+    {
+      "name": "Claude Opus 4.5",
+      "file": "opus-45",
+      "duration": "0:15",
+      "alt": "A cartoon pelican rides along a road on a red bicycle."
+    },
+    {
+      "name": "Claude Opus 5.6",
+      "file": "opus-56",
+      "duration": "1:53",
+      "alt": "A pelican learns to ride a bicycle on a pier and takes flight."
+    }
+  ]
+}
