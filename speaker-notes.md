@@ -1028,14 +1028,14 @@ Planned main route: 60 minutes, including student responses. Optional slides are
 
 ## thanks: Thank you. Questions?
 
-**Build 1:** Which task would you try first, and where would you want the agent to stop?
+**Build 1:** Run Setup and sections 1.5 to 1.7. Which tests fail when the agent says “done” too soon?
 
-- Ask: Which job in your own team would you like to talk through?
-- Expected: For the task someone suggests, ask what the agent needs to see, what it may do on its own and how they would check its work.
+- Ask: If the agent stopped before editing the billing rule, how would you find out?
+- Expected: The discounted orders fail, including the full discount case. The last assertion in section 1.7 tries a policy that immediately says “done” and checks that the verifier catches it.
 
-**Point here:** Close, and open the floor.
+**Point here:** The default lab uses a replay and an in-memory shop. Leave it on replay to practise without an API key. Invite questions and leave the links on screen.
 
-**Source:** Nipun Batra, IIT Gandhinagar · nipunbatra.github.io
+**Source:** Code and data · github.com/nipunbatra/ai-agents &nbsp; · &nbsp; Photo · Sustainability Lab, February 2026
 
 ## nb-alone: Optional lab · recorded example (optional)
 

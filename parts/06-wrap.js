@@ -1,6 +1,6 @@
 // Revisit both loops, the shop tasks and a new decision for the audience.
 // QR codes: data/qr.json (scripts/sci/qr.cjs).
-import {S_,gonly,data,need,css,esc,COL,fig,icon,arrow,line,path,label,nb,SITE,REPO} from '../kit.js';
+import {S_,gonly,data,need,css,esc,illo,COL,fig,icon,arrow,line,path,label,nb,SITE,REPO} from '../kit.js';
 
 const Q=need(await data('qr'),'slides','notebook');
 
@@ -13,7 +13,6 @@ css(`.w6-monday{display:grid;grid-template-columns:1.6fr 1fr;gap:44px;align-item
 .w6-qr{display:flex;gap:64px;justify-content:center;align-items:flex-start}
 .w6-qr figure{margin:0;text-align:center}.w6-qr svg{width:250px;height:250px;display:block;margin:0 auto 12px}
 .w6-monday .w6-qr svg{width:290px;height:290px}
-.w6-repo{text-align:center;margin-top:14px}
 .w6-qr figcaption{font-size:25px;font-weight:650;color:var(--ink)}.w6-qr figcaption small{display:block;font-size:20px;font-weight:400;color:var(--muted);margin-top:2px}
 @media(max-width:760px){.reading .w6-monday{grid-template-columns:minmax(0,1fr)}.reading .w6-qr{flex-direction:column;align-items:center}.reading .w6-mon h3{font-size:21px}.reading .w6-mon p{font-size:18px}}`);
 
@@ -163,13 +162,61 @@ S_('monday','wrap','Three things to try on Monday',{builds:3,nb:nb('part-0','▶
  point:'Three next steps, none of which needs a budget: run the notebook, give the agent your own task, and write the checks first.',
  transition:'Thank you.'});
 
-// ---------------------------------------------------------------------------------------- thanks
+// Leave both resources in reach while the audience asks questions.
+const lab='https://sustainability-lab.github.io/';
+const external=(url,text)=>`<a href="${esc(url)}" target="_blank" rel="noopener">${text}</a>`;
+const resource=(k,title,caption)=>external(Q[k].url,
+ `<figure>${qr(k)}<figcaption>${title}<small>${caption}</small></figcaption></figure>`);
+css(`
+.w6-finish{display:grid;grid-template-columns:490px 1fr;gap:35px 56px;align-items:center}
+.w6-finish a{text-decoration:none;color:#14529a;text-underline-offset:5px}
+.w6-finish a:hover,.w6-finish a:focus-visible{text-decoration:underline}
+.w6-lab .illo img{height:236px;object-fit:cover;object-position:center 38%;mix-blend-mode:normal;border-radius:12px}
+.w6-lab h3{font-size:26px;line-height:1.2;letter-spacing:-.5px;margin:15px 0 6px;color:var(--ink)}
+.w6-lab a{color:#006457}
+.w6-lab p{color:#405066;font-size:21px;line-height:1.3}
+.w6-resources{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.w6-resources figure{margin:0;text-align:center}
+.w6-resources svg{width:236px;max-width:100%;display:block;margin:0 auto 16px}
+.w6-resources figcaption{font-size:25px;font-weight:680;line-height:1.25;color:#14529a}
+.w6-resources small{display:block;font-size:18px;font-weight:500;color:#405066;margin-top:7px}
+.w6-contact{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;border-top:2px solid #d1d9e6;padding-top:21px;gap:16px;font-size:22px;color:#374151}
+.w6-contact strong{font-size:26px;color:var(--ink);font-weight:700}
+.w6-contact a{font-weight:620}
+.w6-contact b{color:var(--ink);font-weight:620;margin-right:8px}
+@media screen and (max-width:1160px){
+ .reading .w6-finish{grid-template-columns:1fr 1.2fr;gap:24px}
+ .reading .w6-contact{flex-wrap:wrap;font-size:19px}
+ .reading .w6-resources small{overflow-wrap:anywhere}
+}
+@media screen and (max-width:890px){
+ .reading .w6-finish{grid-template-columns:1fr;gap:28px}
+ .reading .w6-resources svg{max-width:100%;width:190px}
+ .reading .w6-resources figcaption{font-size:20px}
+ .reading .w6-resources small{font-size:16px}
+ .reading .w6-lab .illo img{height:auto;max-height:315px}
+ .reading .w6-contact{flex-direction:column;gap:10px;font-size:18px}
+}
+@media screen and (max-width:500px){
+ .reading .w6-resources{grid-template-columns:1fr}
+}`);
 S_('thanks','wrap','Thank you. Questions?',{builds:1,
- body:`<div class="w6-qr"><figure>${qr('slides')}<figcaption>These slides<small>${esc(SITE.replace('https://',''))}</small></figcaption></figure>
-  <figure>${qr('notebook')}<figcaption>The notebook<small>Opens in Colab</small></figcaption></figure></div>
-  <p class="caption w6-repo">Slides, notebook, data and sources: ${esc(REPO.replace('https://',''))}</p>`,
- lines:['Which task would you try first, and where would you want the agent to stop?'],
- ask:['Which job in your own team would you like to talk through?'],
- expected:['For the task someone suggests, ask what the agent needs to see, what it may do on its own and how they would check its work.'],
- point:'Close, and open the floor.',transition:'',
- source:'Nipun Batra, IIT Gandhinagar · nipunbatra.github.io'});
+ body:`<div class="w6-finish">
+  <div class="w6-lab">${illo('sustainability-lab.jpg','Members of the Sustainability Lab celebrating a PhD defence at IIT Gandhinagar in February 2026.')}
+   <h3>${external(lab,'Sustainability Lab')} · IIT Gandhinagar</h3>
+   <p>We study air quality, energy and health with AI.</p></div>
+  <div class="w6-resources">${resource('slides','These slides',esc(SITE.replace('https://','').replace(/\/$/,'')))}
+   ${resource('notebook','Try the notebook','Colab · No API key needed')}</div>
+  <div class="w6-contact">
+   ${external('https://nipunbatra.github.io/','<strong>Nipun Batra</strong>')}
+   ${external('https://x.com/nipun_batra','<b>X</b> @nipun_batra')}
+   ${external('https://www.linkedin.com/in/nipunbatra0/','<b>LinkedIn</b> /in/nipunbatra0')}
+   ${external(lab,'sustainability-lab.github.io')}
+  </div>
+ </div>`,
+ lines:['Run Setup and sections 1.5 to 1.7. Which tests fail when the agent says “done” too soon?'],
+ ask:['If the agent stopped before editing the billing rule, how would you find out?'],
+ expected:['The discounted orders fail, including the full discount case. The last assertion in section 1.7 tries a policy that immediately says “done” and checks that the verifier catches it.'],
+ point:'The default lab uses a replay and an in-memory shop. Leave it on replay to practise without an API key. Invite questions and leave the links on screen.',
+ transition:'',
+ source:`${external(REPO,'Code and data · github.com/nipunbatra/ai-agents')} &nbsp; · &nbsp; ${external(lab+'memories.html','Photo · Sustainability Lab, February 2026')}`});

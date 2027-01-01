@@ -90,8 +90,8 @@ The PDF on the slide is a reconstruction. Its visible statement and the instruct
 - Gartner on agentic AI projects (25 Jun 2025): https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027
 - Anthropic Economic Index (15 Sep 2025): https://www.anthropic.com/research/anthropic-economic-index-september-2025-report
 
-## Illustrations
+## Illustrations and lab photo
 
-The part-opening and application illustrations in `figures/part-*.jpg` and `figures/app-*.jpg` were generated with
-Google's Gemini image model (`gemini-3-pro-image`) from the prompts in `plan/images.json` (`scripts/make_images.py`).
-They are pictures, not evidence.
+The section dividers use original SVG illustrations in `sections.js`. The archived section images and the application illustrations in `figures/part-*.jpg` and `figures/app-*.jpg` were generated with Google's Gemini image model (`gemini-3-pro-image`) from prompts in `plan/images.json`.
+
+The closing photograph comes from the [Sustainability Lab gallery](https://sustainability-lab.github.io/memories.html). It shows [PhD students celebrating a defence in February 2026](https://sustainability-lab.github.io/images/memories/2026-zeel-phd-students.jpeg). The [lab website](https://sustainability-lab.github.io/) describes the research and links to Nipun Batra’s X and LinkedIn profiles.

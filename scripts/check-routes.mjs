@@ -36,6 +36,11 @@ try{
     return Math.round(marked)===ids.indexOf(el.closest('.scene').id)+1;
    });
    check(progress.length+covers.length===ids.length&&progress.every(Boolean),'slide progress by selected route');
+   const close=q('#thanks'),links=[...close.querySelectorAll('a')].map(a=>a.href);
+   check(close.querySelector('.w6-lab img').naturalWidth>0,'lab photo');
+   check(['https://sustainability-lab.github.io/','https://x.com/nipun_batra','https://www.linkedin.com/in/nipunbatra0/'].every(url=>links.includes(url)),'speaker and lab links');
+   const resources=[...close.querySelectorAll('.w6-resources a')];
+   check(resources.length===2&&resources.every(a=>a.querySelector('svg').getAttribute('aria-label').endsWith(a.href)),'resource links match the QR labels');
    const pos=ids.indexOf('permit');
    check(pos>=0&&ids.slice(pos,pos+3).join(' ')==='permit paper-prompt peer-review','permission and peer review examples');
    check(q('#paper-prompt').dataset.builds==='2'&&q('#paper-prompt .p4-extracted')&&q('#paper-prompt .prompt').textContent.includes('prompt injection'),'hidden prompt reveal');
