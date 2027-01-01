@@ -155,7 +155,7 @@ after('inj-gated','permit','When does a secret cross the boundary?',
  list(['Allowed','In the recorded run the synthetic key reached the model and appeared in the answer.'],['Denied','The tool returned a refusal. The model summarized the letter without obtaining the key.']),
  'Checking only the final answer can miss an earlier disclosure. Restrict the available tools first.',
  'Would redacting the final answer prevent the model from seeing the key?','No. The protected value would already be in a tool result.');
-after('permit','early','The model answered. Did the tests pass?',
+after('approval','early','The model answered. Did the tests pass?',
  split(tag('Smaller model · recorded failures')+note('3 answers after 2 rounds<br>1 stop at the round limit'),
  list(['Stop signal','No further tool request, or the round budget expired.'],['Success signal','Run the tests independently and compare the original test file.'],['Verdict','All four attempts failed the external check.'])),
  'A stopping rule ends the loop. A separate check decides whether the goal was met.',
@@ -184,19 +184,26 @@ if(!course){
 }
 if(!detailed){
  find('validator').notes.transition='We asked the agent to read invoices. What if a supplier includes instructions in a file?';
- find('permit').notes.transition='Return to the billing fix. Who decides whether a requested change is allowed?';
  find('summary').notes.transition=brief?'How should we verify the repair and the invoice report?':'What would count as evidence for the other two jobs?';
 }
 // Reserve the longer derivation and calculator for the course and full reference.
 if(!course)for(const id of ['proof','growth','read-total','ledger','context-short'])find(id).optional=true;
 if(brief){
  triangle.notes.transition='Now change the goal and check the shop’s invoices.';
- const keep=new Set('title broken the-ask access compare watch calc tool-call actors loop-map run-edit check triangle invoice-job invoice-found validator inj-note permit summary exit thanks'.split(' '));
+ const keep=new Set('title broken the-ask access compare watch calc tool-call actors loop-map run-edit check triangle invoice-job invoice-found validator inj-note permit paper-prompt peer-review two-loops summary exit takeaways thanks'.split(' '));
  slides.forEach(s=>s.optional=!keep.has(s.id));
 }
 find('inj-open').notes.transition='Replay the decision. Does a price summary need this file?';
 find('deny').notes.transition='Now follow the same request when the tool returns a refusal.';
+find('permit').notes.transition='The supplier’s note asked for a secret. Could a paper ask for a better review?';
+find('early').chapter=find('evals').chapter;
 find('early').notes.transition='Compare all ten attempts for each model.';
+if(course){
+ find('guard-code').notes.transition='Permissions limit the damage. How do we find out whether the task succeeded?';
+ find('cost-person').notes.transition='We counted the model calls and the time spent checking. What do those calls actually do?';
+ find('summary').notes.transition='Where did our software tools help us make that decision?';
+ find('capstone').notes.transition='How do those checks change across the three shop tasks?';
+}
 find('the-ask').notes.transition='What can each kind of chat or agent actually see and change?';
 find('loop-map').notes.expected[1]='A reply with no tool request ends this loop. A round limit also bounds the run. Check success separately.';
 find('freedom').notes.ask[0]='What happened when the model asked for a sensitive file?';

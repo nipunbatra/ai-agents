@@ -1,8 +1,6 @@
 # Sources
 
-Every published number in the talk, with its source. Checked on 19 November 2026; the full table, with quotes and the
-status of each check, is in `plan/research/verified.md`. Where only a secondary source could be read, the slide's
-source line says "reported by".
+The original fact check dates to 19 November 2026. The peer review examples were checked on 1 January 2027. See `plan/research/verified.md` for the evidence behind the slides.
 
 ## Real agent runs (recorded for this talk)
 
@@ -70,6 +68,16 @@ API (`gemini-flash-latest`, which ran **Gemini 3.8 Flash** that day, and `gemini
   https://divisionofresearch.kaiserpermanente.org/ai-assisted-notetaking-gains-steady-support-from-kaiser-permanente-physicians/
 
 ## Part 4 and 5
+
+### Hidden instructions in research papers
+
+The PDF on the slide is a reconstruction. Its visible statement and the instruction are paraphrased. The cases below are independent.
+
+- **Published paper.** A researcher flagged a hidden request for a favourable review. The authors confirmed including a prompt. The publisher investigated and retracted the paper. The report does not establish that a reviewer used AI or that the prompt affected a decision. [Retraction Watch, 19 November 2026](https://retractionwatch.com/2026/11/19/prompt-injection-ai-llm-peer-review-published-papers/) and [journal record](https://doi.org/10.1080/10255842.2026.2751469).
+- **Conference policy.** CVPR asks reviewers to flag suspected manipulation to the chairs for investigation. Its author policy specifies desk rejection for deliberate prompt injection. [CVPR 2027 reviewer guidelines](https://cvpr.thecvf.com/Conferences/2027/ReviewerGuidelines) and [author guidelines](https://cvpr.thecvf.com/Conferences/2027/AuthorGuidelines).
+- **Separate example in the notes.** NUS reported that a manuscript was withdrawn from review and the preprint was corrected. [CNA, July 2025](https://www.channelnewsasia.com/singapore/nus-researchers-hidden-ai-prompt-arxiv-5231211).
+
+### Other examples
 
 - Replit production database deletion (Jul 2025), reported by The Register,
   https://www.theregister.com/2025/07/22/replit_saastr_response/

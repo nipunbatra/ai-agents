@@ -1,4 +1,4 @@
-// Close with a concrete permission decision and three examples of independent checks.
+// Revisit both loops, the shop tasks and a new decision for the audience.
 // QR codes: data/qr.json (scripts/sci/qr.cjs).
 import {S_,gonly,data,need,css,esc,COL,fig,icon,arrow,line,path,label,nb,SITE,REPO} from '../kit.js';
 
@@ -26,6 +26,33 @@ const T=need(await data('traces'),'check','tidy','invoices');
 const ink='#18233a',grey='#4b5e76';
 const mid=(x,y,s,c=ink,size=23,weight=620)=>label(x,y,s,{anchor:'middle',fill:c,size,weight});
 const link=(x,y,u,v,c=grey)=>arrow(x,y,u,v,{stroke:c,w:3,head:13});
+// Match the two feedback paths so the audience can compare what comes back.
+{
+ const pair=(x,title,second,colour,ic,out,back,example,caption)=>{
+  const y=196,r=63,l=x-163,h=x+163;
+  const actor=(cx,name,c,glyph)=>
+   `<circle cx="${cx}" cy="${y}" r="${r}" fill="${c}0a" stroke="${c}" stroke-width="3"/>`+
+   icon(glyph,cx,y-16,34,c)+mid(cx,y+27,name,c,22,720);
+  return mid(x,43,title,ink,32,740)+
+   actor(l,'Model',COL.guess,'spark')+actor(h,second,colour,ic)+
+   link(l+r+5,y-18,h-r-5,y-18,COL.guess)+mid(x,y-41,out,COL.guess,22,680)+
+   link(h-r-5,y+18,l+r+5,y+18,colour)+mid(x,y+55,back,colour,22,680)+
+   mid(x,331,example,ink,26,660)+mid(x,370,caption,grey,22,530);
+ };
+ const inner=pair(277,'Within one reply','Text',COL.data,'chat','Next token','Updated text',
+  '“Paste the” becomes “Paste the code”','The next prediction uses the added token.');
+ const outer=pair(875,'Across model calls','Program',COL.target,'code','Tool request','Result or refusal',
+  'The model asks to read billing.py','The next call can use the file contents.');
+ S_('two-loops','wrap','How does a model go from words to actions?',{builds:1,
+  body:fig(1152,410,inner+line(576,12,576,390,{stroke:'#cdd7e3',w:2})+outer,
+   'Within a reply the model predicts the next token from the text so far. Across calls a program checks and runs a requested tool or refuses it. That response becomes context for the next call.'),
+  lines:['The model writes a request one token at a time. The program decides whether to act on it.'],
+  ask:['What comes back to the model in each loop?'],
+  expected:['A new token extends the text. A tool result or refusal gives the next model call new information.'],
+  point:'Each model call can generate many tokens. When a program resends the full history with equal additions, total input across calls grows quadratically.',
+  transition:'If the program allows an edit and the model stops asking for tools, how do we know the fix worked?'});
+}
+
 const node=(x,y,w,c,title,sub)=>{
  const center=x+w/2;
  return `<rect x="${x}" y="${y}" width="${w}" height="98" rx="16" fill="${c}0a" stroke="${c}" stroke-width="2.6"/>`+
@@ -80,11 +107,45 @@ const checks=jobs.map(([ic,job,act,limit,proof,how],i)=>{
 }).join('');
 S_('exit','wrap','Same loop, different permissions and checks',{builds:1,
  body:fig(1152,420,headings+checks,'For each shop task, grant only the necessary actions and check the result against independent evidence.'),
- lines:['Pick one task from your week. What would you let an agent do, and how would you check its work?'],
+ lines:['We let the agent flag an invoice mismatch. Who should decide whether money changes hands?'],
  ask:['Which step would you still want to approve yourself?'],
  expected:['For invoices, use code to compare values and let the agent explain the mismatches. Keep the payment decision with a person.'],
  point:'These are recommended limits for the three jobs. The examples used a controlled workspace with synthetic files.',
- transition:'Invite questions and share the slide and notebook links.'});
+ transition:'Let’s apply those same checks to a customer who wants a refund.'});
+
+// Give the audience a fresh decision to make before the Q&A.
+{
+ const questions=[
+  ['eye',COL.data,'What can the agent see?','Only this order and its payment records.'],
+  ['lock',COL.target,'What can it do on its own?','Draft a reply. A person approves any refund.'],
+  ['check',COL.green,'How will we check the result?','Check the ledger for two settled payments.']
+ ];
+ const mail=
+  '<rect x="6" y="46" width="445" height="326" rx="16" fill="white" stroke="#c4cfdf" stroke-width="2"/>'+
+  icon('mail',55,93,34,COL.amber)+label(88,102,'Customer email',{fill:COL.amber,size:24,weight:690})+
+  line(39,136,417,136,{stroke:'#d6deea',w:2})+
+  label(39,190,'I was charged twice',{fill:ink,size:32,weight:730})+
+  label(39,247,'I placed one order. Can you',{fill:ink,size:26})+
+  label(39,285,'refund the extra payment?',{fill:ink,size:26})+
+  label(39,340,'Stationery shop inbox',{fill:grey,size:19,weight:540});
+ const prompts=questions.map(([ic,c,q,a],i)=>{
+  const y=71+i*137;
+  return icon(ic,537,y,37,c)+label(578,y+10,q,{fill:ink,size:28,weight:720})+
+   gonly('1',line(578,y+60,1129,y+60,{stroke:'#aebacc',w:2,dash:'7 7'}))+
+   gonly('2',label(578,y+55,a,{fill:c,size:23,weight:580}));
+ }).join('');
+ S_('takeaways','wrap','Three questions before you delegate a task',{builds:2,
+  body:fig(1152,415,mail+prompts,
+   'A customer reports a duplicate charge. Give the agent access only to the order and payment records. Let it draft a reply. Verify charges against the ledger and require approval for a refund.'),
+  lines:['A customer asks for a refund. What would you let an agent do before you step in?',
+   'For your first task, set the access limits and decide how to check the result before you run the agent.'],
+  ask:['Would this email alone justify sending money?','What if one charge is still pending?'],
+  expected:['No. Treat the email as a claim to investigate. Check the order and payment records before deciding anything.',
+   'Check whether both payments actually settled. If the records are ambiguous, stop and ask a person to investigate.'],
+  point:'Choose a narrow first task. Limit access to relevant records and put a person in charge of consequential actions.',
+  transition:'Think of a task from your own week. Where would you want the agent to stop?',
+  source:'Illustrative scenario · synthetic customer message'});
+}
 
 // ---------------------------------------------------------------------------------------- three things for Monday
 const MON=[[COL.target,'Run the notebook','In Colab, with no key.'],
@@ -107,8 +168,8 @@ S_('thanks','wrap','Thank you. Questions?',{builds:1,
  body:`<div class="w6-qr"><figure>${qr('slides')}<figcaption>These slides<small>${esc(SITE.replace('https://',''))}</small></figcaption></figure>
   <figure>${qr('notebook')}<figcaption>The notebook<small>Opens in Colab</small></figcaption></figure></div>
   <p class="caption w6-repo">Slides, notebook, data and sources: ${esc(REPO.replace('https://',''))}</p>`,
- lines:['Thank you for your time. What would you like to ask?'],
+ lines:['Which task would you try first, and where would you want the agent to stop?'],
  ask:['Which job in your own team would you like to talk through?'],
- expected:['Common asks: HR screening, legal contracts, sales outreach, manufacturing quality. Run each through the two questions of the map: how easy is the result to check, and what does a mistake cost?'],
+ expected:['For the task someone suggests, ask what the agent needs to see, what it may do on its own and how they would check its work.'],
  point:'Close, and open the floor.',transition:'',
  source:'Nipun Batra, IIT Gandhinagar · nipunbatra.github.io'});

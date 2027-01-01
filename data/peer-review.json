@@ -1,0 +1,24 @@
+{
+  "report": {
+    "year": "2026",
+    "label": "Retraction Watch, 19 Nov 2026",
+    "url": "https://retractionwatch.com/2026/11/19/prompt-injection-ai-llm-peer-review-published-papers/"
+  },
+  "article": {
+    "label": "Journal record",
+    "url": "https://doi.org/10.1080/10255842.2026.2751469"
+  },
+  "reviewers": {
+    "label": "CVPR 2027 reviewer guidelines",
+    "url": "https://cvpr.thecvf.com/Conferences/2027/ReviewerGuidelines"
+  },
+  "authors": {
+    "venue": "CVPR 2027",
+    "label": "author guidelines",
+    "url": "https://cvpr.thecvf.com/Conferences/2027/AuthorGuidelines"
+  },
+  "withdrawal": {
+    "label": "CNA, July 2025",
+    "url": "https://www.channelnewsasia.com/singapore/nus-researchers-hidden-ai-prompt-arxiv-5231211"
+  }
+}

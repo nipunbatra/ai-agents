@@ -11,9 +11,9 @@ One self-contained HTML lecture, with a general route and a CS 203 route. A synt
 
 | Route | Planned time | PDF |
 |---|---:|---|
-| [General](https://nipunbatra.github.io/ai-agents/) | 60 min | [59 pages](exports/ai-agents.pdf) |
-| [STT AI](https://nipunbatra.github.io/ai-agents/?course=stt) | 80 min | [88 pages](exports/ai-agents-stt.pdf) |
-| [Short](https://nipunbatra.github.io/ai-agents/?short) | 25 min | [21 pages](exports/ai-agents-short.pdf) |
+| [General](https://nipunbatra.github.io/ai-agents/) | 60 min | [63 pages](exports/ai-agents.pdf) |
+| [STT AI](https://nipunbatra.github.io/ai-agents/?course=stt) | 80 min | [92 pages](exports/ai-agents-stt.pdf) |
+| [Short](https://nipunbatra.github.io/ai-agents/?short) | 25 min | [25 pages](exports/ai-agents-short.pdf) |
 | [Full reference](https://nipunbatra.github.io/ai-agents/?all) | Select individual examples | [All slides](exports/ai-agents-all.pdf) · [Every reveal](exports/ai-agents-builds.pdf) |
 
 Arrows step through builds. F presents, O opens the outline, N opens notes and R resets the current slide. Use Read for the completed slides. Read follows the selected route. Use `?all&reading` for the full reference.
@@ -24,8 +24,9 @@ Arrows step through builds. F presents, O opens the outline, N opens notes and R
 2. Build [a reply one token at a time](https://nipunbatra.github.io/ai-agents/#next-token), then give [the same model a calculator](https://nipunbatra.github.io/ai-agents/#calc). Follow the billing repair and ask what stops the loop and what proves success.
 3. Compare the last input with the total across seven calls. One diagram shows why resending the history with equal additions gives quadratic growth. The STT AI edition retains the derivation and interactive calculator.
 4. Read a saved school discount. Inspect a partially completed file move. Compare invoices deterministically and review exceptions.
-5. Refuse an untrusted request. Trace an allowed edit and a refusal through the loop. Compare the permissions and independent checks for all three shop tasks.
-6. For CS 203, pause at the pair exercise. Compare twenty trial records, vary pricing and finish with the invoice lab. The trial data cover one bug. The six-case lab harness demonstrates how to broaden the benchmark.
+5. Refuse a request for the shop’s secret. [Reveal hidden text in a reconstructed PDF](https://nipunbatra.github.io/ai-agents/#paper-prompt) and distinguish a journal retraction from a conference’s desk rejection policy.
+6. In CS 203, compare twenty trial records, vary pricing and discuss the invoice lab. The trials cover one bug. The six-case lab shows how to broaden the benchmark.
+7. [Compare the two loops](https://nipunbatra.github.io/ai-agents/#two-loops), revisit the shop’s checks and ask the audience [who should approve a refund](https://nipunbatra.github.io/ai-agents/#takeaways). Pause for answers before revealing one possible design.
 
 ## Optional lab
 

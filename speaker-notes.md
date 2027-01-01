@@ -928,7 +928,7 @@ Planned main route: 60 minutes, including student responses. Optional slides are
 
 **Notebook:** Replay the two stored outcomes in section 4.1. No shell command runs.
 
-**Transition:** A person limits the damage. How do we know the agent works at all?
+**Transition:** At what point did the model first have access to the secret?
 
 **Source:** Our recorded run: notebook 4.1, 24 November 2026 (Gemma 4 (12B)). A stand-in for the person answered no; the question is the one ask_human prints. The summary is cut after its first sentence.
 
@@ -941,7 +941,53 @@ Planned main route: 60 minutes, including student responses. Optional slides are
 
 **Point here:** Checking only the final answer can miss an earlier disclosure. Restrict the available tools first.
 
-**Transition:** Return to the billing fix. Who decides whether a requested change is allowed?
+**Transition:** The supplier’s note asked for a secret. Could a paper ask for a better review?
+
+## paper-prompt: What does the model read in this PDF?
+
+**Build 1:** A supplier’s note asked for a secret. Could a paper ask for a favourable review?
+
+- Ask: Would you notice anything unusual in this data statement?
+- Expected: The line appears empty on a white background. Extracting text can reveal characters that a reader would miss.
+
+**Build 2:** The request can reach the model when software extracts the text. This is prompt injection.
+
+- Ask: Should a request inside the paper affect its score?
+- Expected: No. The reviewer applies the venue’s criteria. Treat the request as evidence of possible manipulation and report it.
+
+**Point here:** The authors used tiny white text in a data availability statement. A document can try to steer a model even if the system cannot access any other file.
+
+**Common misconception:** That finding a hidden prompt proves an AI wrote the review. We know someone tried to influence it. Its effect is unknown.
+
+**Transition:** A researcher found this request after publication. What happened when he reported it?
+
+**Source:** Reconstructed PDF · Prompt paraphrased from the case reported by Retraction Watch, 19 Nov 2026 · Journal record
+
+## peer-review: What happens when someone flags it?
+
+**Build 1:** A journal can retract a published paper. A conference can reject a submission before full review.
+
+- Ask: What can the chairs do once a reviewer reports a hidden prompt?
+- Expected: A report lets the chairs examine the evidence and apply the same rules to everyone. Hidden formatting alone does not establish intent.
+
+**Point here:** The journal case is a documented retraction. The conference example describes a policy. In another case, NUS reported a withdrawal from review and a corrected preprint (CNA, July 2025).
+
+**Common misconception:** That CVPR handled the published article. The journal and conference examples are separate.
+
+**Transition:** Both the letter and the paper tried to influence a model. What changes when it can also act?
+
+**Source:** Retraction reported by Retraction Watch, 19 Nov 2026 · CVPR 2027 reviewer guidelines and author guidelines
+
+## two-loops: How does a model go from words to actions?
+
+**Build 1:** The model writes a request one token at a time. The program decides whether to act on it.
+
+- Ask: What comes back to the model in each loop?
+- Expected: A new token extends the text. A tool result or refusal gives the next model call new information.
+
+**Point here:** Each model call can generate many tokens. When a program resends the full history with equal additions, total input across calls grows quadratically.
+
+**Transition:** If the program allows an edit and the model stops asking for tools, how do we know the fix worked?
 
 ## summary: Who decides whether the job is done?
 
@@ -961,21 +1007,39 @@ Planned main route: 60 minutes, including student responses. Optional slides are
 
 ## exit: Same loop, different permissions and checks
 
-**Build 1:** Pick one task from your week. What would you let an agent do, and how would you check its work?
+**Build 1:** We let the agent flag an invoice mismatch. Who should decide whether money changes hands?
 
 - Ask: Which step would you still want to approve yourself?
 - Expected: For invoices, use code to compare values and let the agent explain the mismatches. Keep the payment decision with a person.
 
 **Point here:** These are recommended limits for the three jobs. The examples used a controlled workspace with synthetic files.
 
-**Transition:** Follow the recorded result on the next slide.
+**Transition:** Let’s apply those same checks to a customer who wants a refund.
+
+## takeaways: Three questions before you delegate a task
+
+**Build 1:** A customer asks for a refund. What would you let an agent do before you step in?
+
+- Ask: Would this email alone justify sending money?
+- Expected: No. Treat the email as a claim to investigate. Check the order and payment records before deciding anything.
+
+**Build 2:** For your first task, set the access limits and decide how to check the result before you run the agent.
+
+- Ask: What if one charge is still pending?
+- Expected: Check whether both payments actually settled. If the records are ambiguous, stop and ask a person to investigate.
+
+**Point here:** Choose a narrow first task. Limit access to relevant records and put a person in charge of consequential actions.
+
+**Transition:** Think of a task from your own week. Where would you want the agent to stop?
+
+**Source:** Illustrative scenario · synthetic customer message
 
 ## thanks: Thank you. Questions?
 
-**Build 1:** Thank you for your time. What would you like to ask?
+**Build 1:** Which task would you try first, and where would you want the agent to stop?
 
 - Ask: Which job in your own team would you like to talk through?
-- Expected: Common asks: HR screening, legal contracts, sales outreach, manufacturing quality. Run each through the two questions of the map: how easy is the result to check, and what does a mistake cost?
+- Expected: For the task someone suggests, ask what the agent needs to see, what it may do on its own and how they would check its work.
 
 **Point here:** Close, and open the floor.
 
@@ -1512,17 +1576,6 @@ Planned main route: 60 minutes, including student responses. Optional slides are
 
 **Source:** A drawing of the conversation in round 3 of our run. The words on the red block are from the note.
 
-## early: The model answered. Did the tests pass? (optional)
-
-**Build 1:** A stopping rule ends the loop. A separate check decides whether the goal was met.
-
-- Ask: Which failure would be easiest to overlook?
-- Expected: An ordinary final answer can sound confident even when the tests still fail.
-
-**Point here:** A stopping rule ends the loop. A separate check decides whether the goal was met.
-
-**Transition:** Compare all ten attempts for each model.
-
 ## guard-code: Where does the program check permission? (optional)
 
 **Build 1:** The question came from a check in our loop. It sits between the model’s request and our code, and the model cannot skip it.
@@ -1575,6 +1628,17 @@ Planned main route: 60 minutes, including student responses. Optional slides are
 **Transition:** Guards limit the damage. How do we know the agent works at all?
 
 **Source:** Our recorded run: notebook 4.2, 24 November 2026 (Gemma 4 (12B)). Nobody was at the keyboard when we recorded, so a stand-in said yes and logged the question.
+
+## early: The model answered. Did the tests pass? (optional)
+
+**Build 1:** A stopping rule ends the loop. A separate check decides whether the goal was met.
+
+- Ask: Which failure would be easiest to overlook?
+- Expected: An ordinary final answer can sound confident even when the tests still fail.
+
+**Point here:** A stopping rule ends the loop. A separate check decides whether the goal was met.
+
+**Transition:** Compare all ten attempts for each model.
 
 ## evals: The same bug, ten attempts per model (optional)
 

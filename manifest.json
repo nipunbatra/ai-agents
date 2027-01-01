@@ -47,9 +47,9 @@
       "minutes": 0
     }
   ],
-  "coreSlides": 59,
+  "coreSlides": 63,
   "optionalSlides": 67,
-  "totalStates": 200,
+  "totalStates": 206,
   "slides": [
     {
       "id": "title",
@@ -804,12 +804,20 @@
       "optional": false
     },
     {
-      "id": "early",
-      "title": "The model answered. Did the tests pass?",
+      "id": "paper-prompt",
+      "title": "What does the model read in this PDF?",
+      "section": "risk",
+      "chapter": "4.1 Hidden instructions",
+      "builds": 2,
+      "optional": false
+    },
+    {
+      "id": "peer-review",
+      "title": "What happens when someone flags it?",
       "section": "risk",
       "chapter": "4.1 Hidden instructions",
       "builds": 1,
-      "optional": true
+      "optional": false
     },
     {
       "id": "guard-code",
@@ -833,6 +841,14 @@
       "section": "risk",
       "chapter": "4.2 Ask before a risky command",
       "builds": 2,
+      "optional": true
+    },
+    {
+      "id": "early",
+      "title": "The model answered. Did the tests pass?",
+      "section": "risk",
+      "chapter": "4.3 Evals",
+      "builds": 1,
       "optional": true
     },
     {
@@ -940,6 +956,14 @@
       "optional": true
     },
     {
+      "id": "two-loops",
+      "title": "How does a model go from words to actions?",
+      "section": "wrap",
+      "chapter": "",
+      "builds": 1,
+      "optional": false
+    },
+    {
       "id": "summary",
       "title": "Who decides whether the job is done?",
       "section": "wrap",
@@ -961,6 +985,14 @@
       "section": "wrap",
       "chapter": "",
       "builds": 1,
+      "optional": false
+    },
+    {
+      "id": "takeaways",
+      "title": "Three questions before you delegate a task",
+      "section": "wrap",
+      "chapter": "",
+      "builds": 2,
       "optional": false
     },
     {

@@ -14,12 +14,18 @@ try{
   const info=await p.evaluate(()=>{
    const q=s=>document.querySelector(s);
    const ids=lecture.slides.map(x=>x.id),check=(test,name)=>{if(!test)throw Error(name)};
-   check(ids.length===(location.search.includes('stt')?88:location.search.includes('short')?21:59),'route count '+ids.length);
+   check(ids.length===(location.search.includes('stt')?92:location.search.includes('short')?25:63),'route count '+ids.length);
    if(ids.includes('deny'))check(ids.indexOf('inj-open')<ids.indexOf('deny')&&ids.indexOf('deny')<ids.indexOf('inj-gated'),'security example order');
    check(ids.includes('capstone')===location.search.includes('stt'),'STT scope');
    check(ids.every(id=>!id.startsWith('nb-')),'no mandatory lab');
    check(lecture.meta.sections.reduce((total,s)=>total+s.minutes,0)===lecture.meta.minutes,'planned timing');
-   check(q('#summary svg')&&q('#exit svg'),'closing diagrams');
+   const pos=ids.indexOf('permit');
+   check(pos>=0&&ids.slice(pos,pos+3).join(' ')==='permit paper-prompt peer-review','permission and peer review examples');
+   check(q('#paper-prompt').dataset.builds==='2'&&q('#paper-prompt .p4-extracted')&&q('#paper-prompt .prompt').textContent.includes('prompt injection'),'hidden prompt reveal');
+   check(q('#peer-review .content').textContent.includes('Desk rejection')&&q('#peer-review .content').textContent.includes('Retraction'),'case and conference policy');
+   check(['two-loops','summary','exit','takeaways'].every(id=>q('#'+id+' .content svg')),'closing diagrams');
+   check(ids.slice(-3).join(' ')==='exit takeaways thanks'&&q('#takeaways').dataset.builds==='2','audience exercise before questions');
+   check(ids[ids.indexOf('summary')-1]==='two-loops','recap before checking the fix');
    check(lecture.mathsErrors.length===0,'widget errors');
    const input=(s,v)=>{q(s).value=v;q(s).dispatchEvent(new Event('input',{bubbles:true}))};
    if(ids.includes('alone')){
@@ -35,7 +41,7 @@ try{
    }else{
     check(!ids.some(id=>['stakes-map','early','evals','invoice-same-agent'].includes(id)),'removed comparisons');
     check(!lecture.slides.some(s=>s.section==='adopt'),'no separate Part 5');
-    check(ids.slice(-4).join(' ')==='permit summary exit thanks','permission decision leads into wrap-up');
+    check(ids[pos+3]==='two-loops','peer review leads into wrap-up');
     if(ids.includes('route'))check(q('#route .p0-route').children.length===4&&q('#part-4 .act-strip').children.length===4,'four-part outline');
     check(!['proof','growth','read-total','ledger','context-short'].some(id=>ids.includes(id)),'condensed section');
     if(ids.includes('reread'))check(ids[31]==='triangle'&&ids[32]==='instructions'&&q('#reread').textContent.includes('8,400'),'main sequence');
