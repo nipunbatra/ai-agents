@@ -44,6 +44,7 @@ try{
    const close=q('#thanks'),links=[...close.querySelectorAll('a')].map(a=>a.href);
    check(close.querySelector('.w6-lab img').naturalWidth>0,'lab photo');
    check(['https://sustainability-lab.github.io/','https://x.com/nipun_batra','https://www.linkedin.com/in/nipunbatra0/'].every(url=>links.includes(url)),'speaker and lab links');
+   check(links.includes('https://nipunbatra.github.io/ai-agents/lab/'),'browser lab on the final slide');
    const resources=[...close.querySelectorAll('.w6-resources a')];
    check(resources.length===2&&resources.every(a=>a.querySelector('svg').getAttribute('aria-label').endsWith(a.href)),'resource links match the QR labels');
    const pos=ids.indexOf('permit');

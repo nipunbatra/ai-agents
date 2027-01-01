@@ -1,0 +1,38 @@
+{
+  "name": "lab-src",
+  "version": "1.0.0",
+  "description": "In-browser coding lab for AI agents",
+  "scripts": {
+    "build": "vite build && node release.js",
+    "dev": "vite",
+    "test": "node --test *.test.js"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "module",
+  "private": true,
+  "dependencies": {
+    "@codemirror/commands": "6.11.2",
+    "@codemirror/lang-css": "6.3.1",
+    "@codemirror/lang-html": "6.4.12",
+    "@codemirror/lang-javascript": "6.2.5",
+    "@codemirror/lang-json": "6.0.2",
+    "@codemirror/language": "6.13.1",
+    "@codemirror/state": "6.7.6",
+    "@codemirror/view": "6.44.5",
+    "@fontsource-variable/inter": "6.0.3",
+    "@fontsource/jetbrains-mono": "6.0.3",
+    "@lezer/highlight": "1.2.5",
+    "@wllama/wllama": "2.4.0",
+    "codemirror": "6.0.2",
+    "diff": "10.0.1",
+    "fflate": "0.8.4",
+    "lucide": "1.98.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "vite": "8.4.6"
+  },
+  "devDependencies": {
+    "prettier": "3.10.3"
+  }
+}

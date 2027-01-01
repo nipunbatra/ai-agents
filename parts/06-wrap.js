@@ -19,7 +19,7 @@ const external=(url,text)=>`<a href="${esc(url)}" target="_blank" rel="noopener"
 const resource=(k,title,caption)=>external(Q[k].url,
  `<figure>${qr(k)}<figcaption>${title}<small>${caption}</small></figcaption></figure>`);
 css(`
-.w6-finish{display:grid;grid-template-columns:490px 1fr;gap:35px 56px;align-items:center}
+#thanks .prompt a{color:#194ea2;text-underline-offset:4px;font-weight:620}\n.w6-finish{display:grid;grid-template-columns:490px 1fr;gap:35px 56px;align-items:center}
 .w6-finish a{text-decoration:none;color:#14529a;text-underline-offset:5px}
 .w6-finish a:hover,.w6-finish a:focus-visible{text-decoration:underline}
 .w6-lab .illo img{height:236px;object-fit:cover;object-position:center 38%;mix-blend-mode:normal;border-radius:12px}
@@ -65,9 +65,9 @@ S_('thanks','wrap','Thank you. Questions?',{builds:1,
    ${external(lab,'sustainability-lab.github.io')}
   </div>
  </div>`,
- lines:['To try the billing example, open the notebook and run Setup and sections 1.5 to 1.7.'],
+ lines:[`Try a local coding agent in your browser · ${external(SITE+'lab/', 'nipunbatra.github.io/ai-agents/lab/ ↗')}`],
  ask:['What questions would you like to discuss?'],
  expected:['Leave the links and QR codes visible while answering questions.'],
- point:'The default lab uses a replay and an in-memory shop. The final assertion in section 1.7 shows how the tests catch an early reply.',
+ point:'Open Agent Lab for a live repair. Choose Qwen 0.5B or use the scripted Guided demo. For the separate billing notebook, run Setup and sections 1.5 to 1.7.',
  transition:'',
  source:`${external(REPO,'Code and data · github.com/nipunbatra/ai-agents')} &nbsp; · &nbsp; ${external(lab+'memories.html','Photo · Sustainability Lab, February 2026')}`});

@@ -32,7 +32,13 @@ Arrows step through builds. F presents, O opens the outline, N opens notes and R
 6. In CS 203, compare twenty trial records, vary pricing and discuss the invoice lab. The trials cover one bug. The six-case lab shows how to broaden the benchmark.
 7. [Revisit the agent loop](https://nipunbatra.github.io/ai-agents/#summary) and repeat the definition from Part 1. Leave the [lab links and QR codes](https://nipunbatra.github.io/ai-agents/#thanks) visible for questions.
 
-## Optional lab
+## Agent Lab in the browser
+
+[Open Agent Lab](https://nipunbatra.github.io/ai-agents/lab/) after the talk. The project menu offers a counter, the stationery shop and a blank HTML project. Guided demo uses a script and the real tools. For a model run choose Models, download Qwen 0.5B and send “Fix the failing test”. Review the proposed change, inspect the trace, then try the minus button. Undo restores the starting state.
+
+The [implementation and teaching notes](lab-src/README.md) cover the four quantized model choices, local caching, test runner and browser limitations. The lab has its own static build. The standalone slide deck links to it.
+
+## Optional notebook
 
 Open [agents.ipynb](notebook/agents.ipynb) in Jupyter and run all on a CPU. The default path works offline with standard Python. A fast path needs Setup followed by 1.5, 1.6, 1.7 and 2.1. The replay reads embedded observations. The hands-on loop uses an in-memory project, a bounded registry and independent checks. It never runs a recorded shell command. The scripted lab policy and measured agent trace are labelled separately.
 

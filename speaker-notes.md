@@ -996,12 +996,12 @@ Planned main route: 60 minutes, including student responses. Optional slides are
 
 ## thanks: Thank you. Questions?
 
-**Build 1:** To try the billing example, open the notebook and run Setup and sections 1.5 to 1.7.
+**Build 1:** Try a local coding agent in your browser · nipunbatra.github.io/ai-agents/lab/ ↗
 
 - Ask: What questions would you like to discuss?
 - Expected: Leave the links and QR codes visible while answering questions.
 
-**Point here:** The default lab uses a replay and an in-memory shop. The final assertion in section 1.7 shows how the tests catch an early reply.
+**Point here:** Open Agent Lab for a live repair. Choose Qwen 0.5B or use the scripted Guided demo. For the separate billing notebook, run Setup and sections 1.5 to 1.7.
 
 **Source:** Code and data · github.com/nipunbatra/ai-agents &nbsp; · &nbsp; Photo · Sustainability Lab, February 2026
 
