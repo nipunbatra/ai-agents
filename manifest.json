@@ -9,17 +9,17 @@
     {
       "id": "open",
       "title": "Opening",
-      "minutes": 6
+      "minutes": 5
     },
     {
       "id": "what",
       "title": "Part 1 · From a model to an agent",
-      "minutes": 21
+      "minutes": 20
     },
     {
       "id": "engine",
       "title": "Part 2 · Inside one run",
-      "minutes": 10
+      "minutes": 9
     },
     {
       "id": "work",
@@ -39,7 +39,7 @@
     {
       "id": "wrap",
       "title": "Wrap-up",
-      "minutes": 5
+      "minutes": 8
     },
     {
       "id": "optional",
@@ -47,9 +47,9 @@
       "minutes": 0
     }
   ],
-  "coreSlides": 61,
+  "coreSlides": 69,
   "optionalSlides": 65,
-  "totalStates": 198,
+  "totalStates": 214,
   "slides": [
     {
       "id": "title",
@@ -969,6 +969,70 @@
       "section": "wrap",
       "chapter": "",
       "builds": 1,
+      "optional": false
+    },
+    {
+      "id": "quiz-1",
+      "title": "Which file did the tests check?",
+      "section": "wrap",
+      "chapter": "Question 1 of 8",
+      "builds": 2,
+      "optional": false
+    },
+    {
+      "id": "quiz-2",
+      "title": "How can the model use a test failure?",
+      "section": "wrap",
+      "chapter": "Question 2 of 8",
+      "builds": 2,
+      "optional": false
+    },
+    {
+      "id": "quiz-3",
+      "title": "Would you accept this fix?",
+      "section": "wrap",
+      "chapter": "Question 3 of 8",
+      "builds": 2,
+      "optional": false
+    },
+    {
+      "id": "quiz-4",
+      "title": "How many blocks go into the model in total?",
+      "section": "wrap",
+      "chapter": "Question 4 of 8",
+      "builds": 2,
+      "optional": false
+    },
+    {
+      "id": "quiz-5",
+      "title": "Did the saved note make a difference?",
+      "section": "wrap",
+      "chapter": "Question 5 of 8",
+      "builds": 2,
+      "optional": false
+    },
+    {
+      "id": "quiz-6",
+      "title": "What should the agent do before retrying?",
+      "section": "wrap",
+      "chapter": "Question 6 of 8",
+      "builds": 2,
+      "optional": false
+    },
+    {
+      "id": "quiz-7",
+      "title": "Where should the program block the leak?",
+      "section": "wrap",
+      "chapter": "Question 7 of 8",
+      "builds": 2,
+      "optional": false
+    },
+    {
+      "id": "quiz-8",
+      "title": "Is the planet orbiting or spinning in place?",
+      "section": "wrap",
+      "chapter": "Question 8 of 8",
+      "builds": 2,
       "optional": false
     },
     {

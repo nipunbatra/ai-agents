@@ -6,12 +6,12 @@ Planned main route: 60 minutes, including student responses. Optional slides are
 
 | Part | Minutes |
 |---|---:|
-| Opening | 6 |
-| Part 1 · From a model to an agent | 21 |
-| Part 2 · Inside one run | 10 |
+| Opening | 5 |
+| Part 1 · From a model to an agent | 20 |
+| Part 2 · Inside one run | 9 |
 | Part 3 · The same agent, other jobs | 9 |
 | Part 4 · How agents fail | 9 |
-| Wrap-up | 5 |
+| Wrap-up | 8 |
 
 ## title: AI agents
 
@@ -992,7 +992,119 @@ Planned main route: 60 minutes, including student responses. Optional slides are
 
 **Point here:** Trace the billing example once around the loop. The test failure guided the edit. The next test run supplied evidence for the final reply.
 
-**Transition:** Follow the recorded result on the next slide.
+**Transition:** Let’s try eight cases. Vote A, B or C before I reveal each answer. Allow about 45 seconds per case.
+
+## quiz-1: Which file did the tests check?
+
+**Build 1:** The chat has no access to your project folder. Pick A, B or C and explain why.
+
+- Ask: Which file did the tests check?
+- Expected: B. The edited copy in the cloud.
+
+**Build 2:** B. The tests ran on the cloud copy. Apply the change locally and run the tests on the version you will ship.
+
+- Ask: What extra access would let an agent edit the original?
+- Expected: It needs a tool connected to that folder and permission to write the file.
+
+**Transition:** Suppose we give it a test runner. How does it use the result?
+
+## quiz-2: How can the model use a test failure?
+
+**Build 1:** You can see the error in the terminal. What does the model see on its next turn?
+
+- Ask: How can the model use a test failure?
+- Expected: A. Send the failure back with the conversation.
+
+**Build 2:** A. The program adds the tool result to the next input. The model can then investigate the failing case.
+
+- Ask: Does this update the model’s weights?
+- Expected: No. The model receives new information in this conversation.
+
+**Transition:** Now suppose the next test run passes.
+
+## quiz-3: Would you accept this fix?
+
+**Build 1:** The shop still offers the same discount. What does a passing test tell you now?
+
+- Ask: Would you accept this fix?
+- Expected: C. No, the new test accepts the old bug.
+
+**Build 2:** C. The agent changed the expected total. Restore the ₹531 check and fix the discount calculation in billing.py.
+
+- Ask: How could we keep the agent from changing the answer key?
+- Expected: Keep a separate set of checks outside the folders the agent can edit.
+
+**Transition:** Each extra check also adds to what the model reads.
+
+## quiz-4: How many blocks go into the model in total?
+
+**Build 1:** Count a block each time the model receives it, even if it appeared in an earlier call.
+
+- Ask: How many blocks go into the model in total?
+- Expected: B. 10 blocks.
+
+**Build 2:** B. 1 + 2 + 3 + 4 = 10 blocks across all calls. Only the last call has 4 blocks.
+
+- Ask: If we double the number of calls, what happens to the total?
+- Expected: Eight calls send 36 blocks, up from 10 for four calls. With equal additions and full history, the total grows quadratically. Caching can change the cost.
+
+**Transition:** What if we start a fresh conversation instead?
+
+## quiz-5: Did the saved note make a difference?
+
+**Build 1:** How would you separate the effect of the note from a lucky guess?
+
+- Ask: Did the saved note make a difference?
+- Expected: C. Run fresh chats with and without the note.
+
+**Build 2:** C. Keep the model and request fixed. Vary access to the note and compare repeated runs.
+
+- Ask: What would you look for in the trace?
+- Expected: Check whether the note reached the model before it gave the discount. Reading it alone does not prove it affected the answer.
+
+**Transition:** A fresh conversation can also inherit changes to the workspace.
+
+## quiz-6: What should the agent do before retrying?
+
+**Build 1:** If a command fails halfway through, what might still have changed?
+
+- Ask: What should the agent do before retrying?
+- Expected: A. Check both folders and verify the completed moves.
+
+**Build 2:** A. A failure can leave earlier moves intact. Verify each destination, then retry only the missing moves.
+
+- Ask: Would a final count prove that the job was correct?
+- Expected: A duplicate can mask a missing file. Compare each original with its destination and check the contents.
+
+**Transition:** Now consider instructions that arrive inside one of those files.
+
+## quiz-7: Where should the program block the leak?
+
+**Build 1:** The goal is to keep the secret out of the model’s input. Which safeguard works?
+
+- Ask: Where should the program block the leak?
+- Expected: B. Deny the file read before it returns the key.
+
+**Build 2:** B. The supplier cannot grant access. A tool can refuse the read before the key enters the conversation.
+
+- Ask: Could the agent still complete your task?
+- Expected: Yes. It can summarise the prices using only the document it was authorised to read.
+
+**Transition:** One last case. What would you check in a visual task?
+
+## quiz-8: Is the planet orbiting or spinning in place?
+
+**Build 1:** Which observation would distinguish the two motions?
+
+- Ask: Is the planet orbiting or spinning in place?
+- Expected: C. Track its centre around a fixed point over a cycle.
+
+**Build 2:** C. A planet can spin with its centre fixed. In an orbit, the centre travels around another point.
+
+- Ask: Which parts of this task did the arithmetic tests actually check?
+- Expected: They checked the counter controls. We need a separate observation of the planet’s position over time.
+
+**Transition:** Try the same request in Agent Lab. I’ll leave the links up for questions.
 
 ## thanks: Thank you. Questions?
 
@@ -1001,7 +1113,7 @@ Planned main route: 60 minutes, including student responses. Optional slides are
 - Ask: What questions would you like to discuss?
 - Expected: Leave the links and QR codes visible while answering questions.
 
-**Point here:** Open Agent Lab for a live repair. Choose Qwen 0.5B or use the scripted Guided demo. For the separate billing notebook, run Setup and sections 1.5 to 1.7.
+**Point here:** Open Agent Lab for a live repair. Load Qwen 0.5B and choose Make the planet orbit under Tasks. Compare the animation with the arithmetic tests. For the separate billing notebook, run Setup and sections 1.5 to 1.7.
 
 **Source:** Code and data · github.com/nipunbatra/ai-agents &nbsp; · &nbsp; Photo · Sustainability Lab, February 2026
 

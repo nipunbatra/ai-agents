@@ -27,8 +27,8 @@ export const meta={
   {id:'wrap',title:'Wrap-up',minutes:3},
   {id:'optional',title:'Appendix · More depth',minutes:0},
  ]};
-const timings=brief?[3,8,4,3,4,0,3,0]:course?[6,23,14,8,12,10,7,0]:
- detailed?[5,20,10,7,10,5,3,0]:[6,21,10,9,9,0,5,0];
+const timings=brief?[3,8,4,3,4,0,3,0]:course?[6,22,14,8,12,10,8,0]:
+ detailed?[5,19,9,6,9,4,8,0]:[5,20,9,9,9,0,8,0];
 meta.sections.forEach((s,i)=>s.minutes=timings[i]);
 const allParts=[['what','Model and tools'],['engine','Context'],['work','Other tasks'],['risk','Failures'],['adopt','Automation']];
 export const PARTS=allParts.slice(0,detailed?5:4);

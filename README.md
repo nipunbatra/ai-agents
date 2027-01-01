@@ -11,8 +11,8 @@ One self-contained HTML lecture, with a general route and a CS 203 route. A synt
 
 | Route | Planned time | PDF |
 |---|---:|---|
-| [General](https://nipunbatra.github.io/ai-agents/) | 60 min | [61 pages](exports/ai-agents.pdf) |
-| [STT AI](https://nipunbatra.github.io/ai-agents/?course=stt) | 80 min | [89 pages](exports/ai-agents-stt.pdf) |
+| [General](https://nipunbatra.github.io/ai-agents/) | 60 min | [69 pages](exports/ai-agents.pdf) |
+| [STT AI](https://nipunbatra.github.io/ai-agents/?course=stt) | 80 min | [97 pages](exports/ai-agents-stt.pdf) |
 | [Short](https://nipunbatra.github.io/ai-agents/?short) | 25 min | [23 pages](exports/ai-agents-short.pdf) |
 | [Full reference](https://nipunbatra.github.io/ai-agents/?all) | Select individual examples | [All slides](exports/ai-agents-all.pdf) · [Every reveal](exports/ai-agents-builds.pdf) |
 
@@ -30,7 +30,7 @@ Arrows step through builds. F presents, O opens the outline, N opens notes and R
 4. Read a saved school discount. Inspect a partially completed file move. Compare invoices deterministically and review exceptions.
 5. Refuse a request for the shop’s secret. [Reveal hidden text in a reconstructed PDF](https://nipunbatra.github.io/ai-agents/#paper-prompt) and distinguish a journal retraction from a conference’s desk rejection policy.
 6. In CS 203, compare twenty trial records, vary pricing and discuss the invoice lab. The trials cover one bug. The six-case lab shows how to broaden the benchmark.
-7. [Revisit the agent loop](https://nipunbatra.github.io/ai-agents/#summary) and repeat the definition from Part 1. Leave the [lab links and QR codes](https://nipunbatra.github.io/ai-agents/#thanks) visible for questions.
+7. [Revisit the agent loop](https://nipunbatra.github.io/ai-agents/#summary) and repeat the definition from Part 1. In the general and STT AI talks, allow six minutes for [eight questions](https://nipunbatra.github.io/ai-agents/#quiz-1). Ask for a show of hands for A, B or C. Press **→** once to reveal the answer and its explanation, then again for the next question. **N** opens the follow-up prompts. **End** skips to the [lab links and QR codes](https://nipunbatra.github.io/ai-agents/#thanks).
 
 ## Agent Lab in the browser
 

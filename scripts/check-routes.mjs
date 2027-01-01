@@ -16,7 +16,7 @@ try{
   const info=await p.evaluate(()=>{
    const q=s=>document.querySelector(s);
    const ids=lecture.slides.map(x=>x.id),check=(test,name)=>{if(!test)throw Error(name)};
-   check(ids.length===(location.search.includes('stt')?89:location.search.includes('short')?23:61),'route count '+ids.length);
+   check(ids.length===(location.search.includes('stt')?97:location.search.includes('short')?23:69),'route count '+ids.length);
    check(ids.slice(0,3).join(' ')==='title pelicans broken','opening order');
    check(q('#pelicans .p0-credit a').href==='https://x.com/alexalbert__/status/2135100921264971953','video credit');
    check(document.querySelectorAll('#pelicans video[controls][poster]').length===2,'opening videos');
@@ -51,8 +51,15 @@ try{
    check(pos>=0&&ids.slice(pos,pos+3).join(' ')==='permit paper-prompt peer-review','permission and peer review examples');
    check(q('#paper-prompt').dataset.builds==='2'&&q('#paper-prompt .p4-extracted')&&q('#paper-prompt .prompt').textContent.includes('prompt injection'),'hidden prompt reveal');
    check(q('#peer-review .content').textContent.includes('Desk rejection')&&q('#peer-review .content').textContent.includes('Retraction'),'case and conference policy');
-   check(lecture.slides.filter(s=>s.section==='wrap').map(s=>s.id).join(' ')==='summary thanks','only one recap and the resource slide');
-   check(ids.slice(-2).join(' ')==='summary thanks'&&q('#summary').dataset.builds==='1','one-click closing sequence');
+   const quiz=location.search.includes('short')?[]:Array.from({length:8},(_,i)=>'quiz-'+(i+1));
+   const closing=['summary',...quiz,'thanks'].join(' ');
+   check(lecture.slides.filter(s=>s.section==='wrap').map(s=>s.id).join(' ')===closing,'wrap-up order');
+   check(ids.slice(-quiz.length-2).join(' ')===closing&&q('#summary').dataset.builds==='1','final slides');
+   for(const id of quiz){
+    const el=q('#'+id);
+    check(el.dataset.builds==='2'&&el.querySelectorAll('.w6-picks li').length===3&&el.querySelectorAll('.w6-key').length===1,id+' choices');
+    if(location.search.includes('reading'))check(el.dataset.build==='2'&&el.querySelector('.w6-key [data-at]:not(.reveal-hidden)')&&el.querySelector('.prompt [data-only="2"]:not(.reveal-hidden)'),id+' reading answer');
+   }
    check(q('#summary .loopmap svg').textContent===q('#loop-map .loopmap svg').textContent,'Part 1 flowchart reused');
    const definition=q('#summary .prompt').textContent.trim();
    check(definition==='An agent is a model that uses tools in a loop.','agent definition');
@@ -98,6 +105,23 @@ try{
    }
    return [ids.length,lecture.meta.minutes];
   });
+  if(!query.includes('reading')&&!query.includes('short')){
+   await p.evaluate(()=>{document.activeElement.blur();lecture.goTo('summary')});
+   for(const [i,key] of Array.from('BACBCABC').entries()){
+    for(const build of [1,2]){
+     await p.keyboard.press('ArrowRight');
+     const state=await p.$eval('.scene.current',s=>{
+      const visible=selector=>getComputedStyle(s.querySelector(selector)).visibility==='visible';
+      return [s.id,Number(s.dataset.build),s.querySelector('.w6-key .w6-letter').textContent,
+       visible('.w6-key [data-at]'),visible('.prompt [data-only="1"]'),visible('.prompt [data-only="2"]'),
+       s.querySelector('.prompt [data-only="2"] strong').textContent];
+     });
+     assert.deepEqual(state,['quiz-'+(i+1),build,key,build===2,build===1,build===2,key+'.']);
+    }
+   }
+   await p.keyboard.press('ArrowRight');
+   assert.equal(await p.$eval('.scene.current',s=>s.id),'thanks');
+  }
   console.log(query||'general',info);
  }
  assert.deepEqual(errors,[]);
